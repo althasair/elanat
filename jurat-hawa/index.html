@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جرعة هواء فيها الدواء · مدرسة الشيماء</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400..800&family=Tajawal:wght@400;500;700&family=Amiri:wght@400;700&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0B1A30;overflow:hidden;font-family:'Tajawal',Tahoma,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;display:none!important;overflow:hidden}
+#stage>section.on{display:flex!important}
+.orb{border-radius:50%;background:#A51C2A;box-shadow:0 0 120px rgba(165,28,42,.6)}
+section {
+  padding: 128px;
+  direction: rtl;
+  text-align: right;
+  background: #F7F1E3;
+  color: #13294B;
+  font-family: 'Tajawal', Tahoma, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+section h1, section h2, section h3 {
+  font-family: 'Noto Kufi Arabic', Tahoma, sans-serif;
+  margin: 0;
+  color: #13294B;
+}
+section h1 { font-size: 104px; font-weight: 800; line-height: 1.35; }
+section h2 { font-size: 64px; font-weight: 700; line-height: 1.4; }
+section h3 { font-size: 36px; font-weight: 700; line-height: 1.4; }
+section p { margin: 0; font-size: 32px; line-height: 1.7; color: #3B4A63; }
+section li { font-size: 34px; line-height: 1.7; color: #3B4A63; }
+
+.eyebrow { font-size: 28px; font-weight: 700; color: #A67C2E; letter-spacing: 0; }
+.lead { font-size: 40px; line-height: 1.6; }
+
+section.dark { background: #13294B; color: #F7F1E3; }
+section.dark h1, section.dark h2, section.dark h3 { color: #F7F1E3; }
+section.dark p, section.dark li { color: #D6DEEA; }
+section.dark .eyebrow { color: #E2C27D; }
+
+section.accent { background: #A51C2A; justify-content: center; }
+section.accent h2 { color: #FBF6EC; font-size: 88px; line-height: 1.4; }
+section.accent p { color: #F6DCDC; font-size: 44px; }
+
+.cover { justify-content: center; }
+.orb { position: absolute; left: 150px; top: 330px; width: 420px; height: 420px; }
+
+.verse { font-family: 'Amiri', 'Times New Roman', serif; font-size: 64px; line-height: 1.8; color: #13294B; text-align: center; }
+.ref { font-size: 28px; color: #A67C2E; text-align: center; }
+.panel { background: #FBF8F0; border: 2px solid #E3D3AE; border-radius: 28px; padding: 48px 56px; }
+.panel p { font-size: 32px; }
+.value { font-size: 30px; font-weight: 700; color: #A51C2A; }
+
+.row { display: flex; flex-direction: row; gap: 36px; }
+.stat { flex: 1; background: #FBF8F0; border: 2px solid #E3D3AE; border-radius: 28px; padding: 44px 40px; display: flex; flex-direction: column; gap: 12px; }
+.stat .num { font-family: 'Noto Kufi Arabic', Tahoma, sans-serif; font-size: 72px; font-weight: 800; color: #13294B; line-height: 1.3; }
+.stat .num.warn { color: #A51C2A; }
+.stat .num.good { color: #1F6B4A; }
+.stat .cap { font-size: 30px; line-height: 1.5; color: #3B4A63; }
+.note { font-size: 26px; color: #6B7488; }
+
+.col { flex: 1; border-radius: 28px; padding: 48px 52px; display: flex; flex-direction: column; gap: 20px; }
+.col.myth { background: #F3E3E3; border: 2px solid #D9A9AD; }
+.col.fact { background: #E4EEE8; border: 2px solid #A9CDB9; }
+.col .tag { font-size: 28px; font-weight: 700; }
+.col.myth .tag { color: #A51C2A; }
+.col.fact .tag { color: #1F6B4A; }
+.col h3 { font-size: 40px; }
+.col p { font-size: 30px; }
+
+.grid5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; }
+.habit { background: #FBF8F0; border: 2px solid #E3D3AE; border-top: 10px solid #A67C2E; border-radius: 24px; padding: 36px 30px; display: flex; flex-direction: column; gap: 16px; }
+.habit .n { font-family: 'Noto Kufi Arabic', Tahoma, sans-serif; font-size: 48px; font-weight: 800; color: #A67C2E; }
+.habit h3 { font-size: 32px; }
+.habit p { font-size: 26px; line-height: 1.6; }
+
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.step { background: #1D3A66; border-radius: 24px; padding: 40px 34px; display: flex; flex-direction: column; gap: 14px; }
+.step .n { font-family: 'Noto Kufi Arabic', Tahoma, sans-serif; font-size: 56px; font-weight: 800; color: #E2C27D; }
+.step p { font-size: 30px; color: #F7F1E3; line-height: 1.6; }
+.safety { font-size: 26px; color: #E2C27D; }
+
+.close { justify-content: center; align-items: center; text-align: center; }
+.close h2 { font-size: 80px; text-align: center; }
+.close .verse { color: #F7F1E3; }
+.close .ref { color: #E2C27D; }
+.slogan { font-family: 'Noto Kufi Arabic', Tahoma, sans-serif; font-size: 40px; font-weight: 700; color: #FBF6EC; background: #A51C2A; border-radius: 60px; padding: 18px 56px; }
+
+.rise { animation: rise 0.7s ease-out both; }
+.d1 { animation-delay: 0.15s; }
+.d2 { animation-delay: 0.3s; }
+.d3 { animation-delay: 0.45s; }
+.d4 { animation-delay: 0.6s; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+section.orig { padding: 0; background: #13294B; }
+.orig .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.steps.steps3 { grid-template-columns: repeat(3, 1fr); }
+.split { display: flex; flex-direction: row; gap: 64px; align-items: center; flex: 1; }
+.split .txt { flex: 1; display: flex; flex-direction: column; gap: 28px; }
+.split .txt .n { font-family: 'Noto Kufi Arabic', Tahoma, sans-serif; font-size: 72px; font-weight: 800; color: #A67C2E; line-height: 1.2; }
+.split .txt p { font-size: 34px; }
+.pic { width: 960px; height: 540px; object-fit: contain; border-radius: 28px; }
+.mini { display: flex; flex-direction: column; gap: 22px; }
+.mini p { font-size: 30px; line-height: 1.55; }
+.mini b { color: #13294B; }
+
+#bar{position:fixed;bottom:10px;left:10px;opacity:.55;display:flex;gap:10px;align-items:center;background:rgba(19,41,75,.85);color:#F7F1E3;padding:8px 14px;border-radius:30px;font-size:15px;z-index:9;direction:ltr}
+#bar button{background:none;border:0;color:#E2C27D;font-size:22px;cursor:pointer;padding:2px 8px}
+</style></head><body>
+<div id="stage">
+<section id="o01" class="orig"><img src="img/p-01.jpg" alt="شريحة" class="full"></section>
+<section id="o02" class="orig"><img src="img/p-02.jpg" alt="شريحة" class="full"></section>
+<section id="o03" class="orig"><img src="img/p-03.jpg" alt="شريحة" class="full"></section>
+<section id="o04" class="orig"><img src="img/p-04.jpg" alt="شريحة" class="full"></section>
+<section id="o05" class="orig"><img src="img/p-05.jpg" alt="شريحة" class="full"></section>
+<section id="o06" class="orig"><img src="img/p-06.jpg" alt="شريحة" class="full"></section>
+<section id="o07" class="orig"><img src="img/p-07.jpg" alt="شريحة" class="full"></section>
+<section id="o08" class="orig"><img src="img/p-08.jpg" alt="شريحة" class="full"></section>
+<section id="o09" class="orig"><img src="img/p-09.jpg" alt="شريحة" class="full"></section>
+<section id="o10" class="orig"><img src="img/p-10.jpg" alt="شريحة" class="full"></section>
+<section id="o11" class="orig"><img src="img/p-11.jpg" alt="شريحة" class="full"></section>
+<section id="o12" class="orig"><img src="img/p-12.jpg" alt="شريحة" class="full"></section>
+<section id="o13" class="orig"><img src="img/p-13.jpg" alt="شريحة" class="full"></section>
+<section id="o14" class="orig"><img src="img/p-14.jpg" alt="شريحة" class="full"></section>
+<section id="o15" class="orig"><img src="img/p-15.jpg" alt="شريحة" class="full"></section>
+<section id="o16" class="orig"><img src="img/p-16.jpg" alt="شريحة" class="full"></section>
+<section id="o17" class="orig"><img src="img/p-17.jpg" alt="شريحة" class="full"></section>
+<section id="o18" class="orig"><img src="img/p-18.jpg" alt="شريحة" class="full"></section>
+<section id="o19" class="orig"><img src="img/p-19.jpg" alt="شريحة" class="full"></section>
+<section id="o20" class="orig"><img src="img/p-20.jpg" alt="شريحة" class="full"></section>
+<section id="o21" class="orig"><img src="img/p-21.jpg" alt="شريحة" class="full"></section>
+<section id="o22" class="orig"><img src="img/p-22.jpg" alt="شريحة" class="full"></section>
+<section id="o23" class="orig"><img src="img/p-23.jpg" alt="شريحة" class="full"></section>
+<section id="o24" class="orig"><img src="img/p-24.jpg" alt="شريحة" class="full"></section>
+<section id="massage" dir="rtl" data-transition="fade">
+<p class="eyebrow">إثراء: المساج والتنفس</p>
+<h2>لمسةٌ تُرخي العضلات… فيتّسع النفَس</h2>
+<div class="row">
+<div class="stat rise d1"><h3>العضلات المشدودة</h3><p class="cap">التوتر يشدّ عضلات الرقبة والكتفين وما بين الأضلاع، فيضيق النفَس ويصير صدريًّا سطحيًّا.</p></div>
+<div class="stat rise d2"><h3>37 دراسة</h3><p class="cap">جلسة مساج واحدة خفّضت القلق وضغط الدم ونبض القلب.</p></div>
+<div class="stat rise d3"><h3>زرّ التهدئة</h3><p class="cap">الضغط المعتدل يزيد نشاط العصب الحائر المسؤول عن تهدئة الجسم.</p></div>
+</div>
+<div class="panel rise d4">
+<p class="value">المساج لا يُغني عن التنفس الصحيح… لكنه يمهّد له الطريق.</p>
+</div>
+
+</section>
+<section id="massage-map" dir="rtl" data-transition="fade">
+<p class="eyebrow">إثراء: المساج والتنفس</p>
+<h2>خمس مناطق للمساج والتنفس</h2>
+<div class="grid5">
+<div class="habit rise d1"><p class="n">١</p><h3>الكتفان وأعلى الظهر</h3><p>مخزن التوتر الأول. ضغط دائري بأطراف الأصابع.</p></div>
+<div class="habit rise d1"><p class="n">٢</p><h3>مؤخرة الرقبة</h3><p>عند قاعدة الجمجمة. ضغط لطيف بالإبهامين مع الزفير.</p></div>
+<div class="habit rise d2"><p class="n">٣</p><h3>أعلى الصدر</h3><p>تحت عظمة الترقوة. دوائر بطيئة تفتح الصدر.</p></div>
+<div class="habit rise d2"><p class="n">٤</p><h3>حافة الأضلاع السفلية</h3><p>حيث يعمل الحجاب الحاجز. ضغط خفيف مع الزفير.</p></div>
+<div class="habit rise d3"><p class="n">٥</p><h3>الفك والصدغان</h3><p>يتجمع فيهما التوتر دون أن نشعر. دوائر هادئة.</p></div>
+</div>
+<p>المنطقتان الثانية والثالثة فيهما عضلات التنفس المساعدة، وهي أول ما يشتدّ حين يصير النفَس سطحيًّا.</p>
+
+</section>
+<section id="massage-apply" dir="rtl" data-transition="fade">
+<p class="eyebrow">تطبيق ثنائي: زميلة جالسة وزميلة خلفها</p>
+<h2>مساجٌ يقود النفَس</h2>
+<div class="split">
+<div class="txt rise">
+<p class="n">١</p>
+<h3>الكتفان مع الزفير</h3>
+<p>كفّان على الكتفين، وضغطٌ هادئ للأسفل مع زفيرها، ثم إرخاء مع شهيقها. تتكرر 3 مرات.</p>
+<p class="note">فوق الملابس، بضغطٍ تحدده هي، بلا ضغط على العمود الفقري أو مقدمة الرقبة. للمعلمات فيما بينهن، لا يُطبَّق على الطالبات.</p>
+</div>
+<img class="pic rise d2" src="img/step1.jpg" alt="معلمة تضع كفيها على كتفي زميلتها الجالسة أثناء الزفير">
+</div>
+
+</section>
+<section id="massage-step2" dir="rtl" data-transition="fade">
+<p class="eyebrow">تطبيق ثنائي: زميلة جالسة وزميلة خلفها</p>
+<h2>مساجٌ يقود النفَس</h2>
+<div class="split">
+<div class="txt rise">
+<p class="n">٢</p>
+<h3>دوائر أعلى الكتفين</h3>
+<p>عجنٌ لطيف بالإبهامين في دوائر بطيئة على أعلى الكتفين قرب قاعدة الرقبة، ثلاثين ثانية، وهي تتنفس بهدوء.</p>
+</div>
+<img class="pic rise d2" src="img/step2.jpg" alt="معلمة تحرك إبهاميها في دوائر على أعلى كتفي زميلتها">
+</div>
+
+</section>
+<section id="massage-step3" dir="rtl" data-transition="fade">
+<p class="eyebrow">تطبيق ثنائي: زميلة جالسة وزميلة خلفها</p>
+<h2>مساجٌ يقود النفَس</h2>
+<div class="split">
+<div class="txt rise">
+<p class="n">٣</p>
+<h3>كفٌّ تدلّ النفَس</h3>
+<p>كفٌّ ثابتة بين لوحي الكتف، وتتنفس الزميلة لتدفع اليد بنفَسها. 3 أنفاس عميقة هادئة.</p>
+<p class="value">اليد تدلّ الجسم على مكان النفَس، فيتجه إلى الظهر بدل أعلى الصدر.</p>
+</div>
+<img class="pic rise d2" src="img/step3.jpg" alt="معلمة تضع كفها بين لوحي كتف زميلتها وهي تتنفس">
+</div>
+
+</section>
+<section id="massage-result" dir="rtl" data-transition="fade">
+<p class="eyebrow">قيسي الأثر بنفسكِ</p>
+<h2>قبل وبعد… الفرق نشعر به</h2>
+<div class="split">
+<div class="txt mini rise">
+<p><b>١. درجة الشدّ:</b> من 1 إلى 10، كم الشدّ في كتفيكِ ورقبتكِ؟</p>
+<p><b>٢. عدد الأنفاس:</b> تعدّها الزميلة دقيقة كاملة. النفَس الأهدأ أقل عددًا.</p>
+<p><b>٣. أين يتحرك النفَس؟</b> يدٌ على الصدر وأخرى على البطن.</p>
+<p class="value">حين ترى المعلمة الفرق بالأرقام، تصدّق الفكرة وتنقلها إلى صفها.</p>
+</div>
+<img class="pic rise d2" src="img/selfcheck.jpg" alt="معلمة تضع يدًا على صدرها وأخرى على بطنها والبطن يتحرك أكثر">
+</div>
+
+</section>
+<section id="o25" class="orig"><img src="img/p-25.jpg" alt="شريحة" class="full"></section>
+<section id="cover" dir="rtl" class="dark cover" data-transition="fade">
+<div class="orb"></div>
+<p class="eyebrow">جرعة هواء فيها الدواء · المحور الثالث</p>
+<h1>نَفَسُ المعلمة…<br>تركيزُ الطالبة</h1>
+<p class="lead">من هواء الصف إلى انتباه البنات:<br>حقائق علمية وعادات صفية بسيطة</p>
+
+</section>
+<section id="verse" dir="rtl" data-transition="fade">
+<h2>ضيقُ الصدر… وصفٌ قرآني دقيق</h2>
+<p class="verse rise">﴿وَمَن يُرِدْ أَن يُضِلَّهُ يَجْعَلْ صَدْرَهُ ضَيِّقًا حَرَجًا كَأَنَّمَا يَصَّعَّدُ فِي السَّمَاءِ﴾</p>
+<p class="ref">[الأنعام: 125]</p>
+<div class="panel rise d2">
+<p>كلما صعد الإنسان في طبقات الجو قلّ ضغط الهواء وقلّ ما يصل إلى رئتيه من الأكسجين، فيضيق نفَسه ويثقل صدره. حقيقةٌ لم يعرفها الناس إلا بعد صعود الطائرات والجبال الشاهقة، ونزل بها القرآن قبل قرون.</p>
+<p class="value">والدلالة لنا: الهواء نعمةٌ تستحق الشكر، وحفظُ نقائه في الصف جزءٌ من هذا الشكر.</p>
+</div>
+
+</section>
+<section id="question" dir="rtl" class="accent" data-transition="fade">
+<h2>لماذا تنعس طالباتنا<br>في الحصة السادسة؟</h2>
+<p class="rise d2">ليس كسلًا دائمًا… أحيانًا يكون السبب هواءَ الصف.</p>
+
+</section>
+<section id="co2" dir="rtl" data-transition="fade">
+<p class="eyebrow">حقيقة علمية ١</p>
+<h2>ماذا يحدث لهواء الصف المغلق؟</h2>
+<div class="row">
+<div class="stat rise d1"><p class="num good">≈ 420</p><p class="cap">جزءًا في المليون من ثاني أكسيد الكربون في الهواء الخارجي</p></div>
+<div class="stat rise d2"><p class="num">600 – 1000</p><p class="cap">المعتاد في الصفوف الدراسية</p></div>
+<div class="stat rise d3"><p class="num warn">+3000</p><p class="cap">قد يصل إليه في الصفوف سيئة التهوية</p></div>
+</div>
+<p>مع كل زفير تُخرج الطالبات ثاني أكسيد الكربون، وكلما طال إغلاق الصف ارتفع تركيزه، ومعه يضعف الانتباه ويظهر النعاس.</p>
+
+</section>
+<section id="errors" dir="rtl" data-transition="fade">
+<p class="eyebrow">حقيقة علمية ٢</p>
+<h2>الهواء الراكد يرفع الأخطاء</h2>
+<div class="row">
+<div class="stat rise d1"><p class="num warn">≈ 2100</p><p class="cap">صف ضعيف التهوية: أخطاء أكثر في المهام</p></div>
+<div class="stat rise d2"><p class="num good">≈ 1000</p><p class="cap">الصف نفسه بتهوية جيدة: أخطاء أقل</p></div>
+</div>
+<div class="panel rise d3">
+<p>في دراسة على 20 صفًا دراسيًا، لم يتغير تركيز الطلبة العام كثيرًا، لكن نسبة أخطائهم ارتفعت حين ارتفع ثاني أكسيد الكربون.</p>
+<p class="value">الدلالة لنا: تهوية الصف قبل حصص الحل والتقويم والاختبارات.</p>
+</div>
+
+</section>
+<section id="nose" dir="rtl" data-transition="fade">
+<p class="eyebrow">حقيقة علمية ٣</p>
+<h2>الأنفُ بوابةُ الذاكرة</h2>
+<div class="row">
+<div class="stat rise d1"><h3>إيقاع يحرّك الدماغ</h3><p class="cap">الشهيق من الأنف يولّد نشاطًا كهربائيًا في مراكز الذاكرة والانفعال بالدماغ (الحُصَين واللوزة).</p></div>
+<div class="stat rise d2"><h3>تذكّر أفضل</h3><p class="cap">تذكّر المشاركون المعلومات أفضل حين عُرضت عليهم أثناء الشهيق.</p></div>
+<div class="stat rise d3"><h3>الفم لا يكفي</h3><p class="cap">يضعف هذا الأثر حين يكون التنفس من الفم.</p></div>
+</div>
+<p class="value">دقةٌ في الخلق تدعونا إلى التأمل، وإلى احترام العلم والعلماء الذين كشفوها.</p>
+
+</section>
+<section id="myth" dir="rtl" data-transition="fade">
+<p class="eyebrow">تصحيح علمي</p>
+<h2>ماذا يفعل التنفس العميق حقًّا؟</h2>
+<div class="row">
+<div class="col myth rise d1">
+<p class="tag">الشائع (غير دقيق)</p>
+<h3>«يملأ الدماغ بالأكسجين»</h3>
+<p>دم الإنسان السليم مشبَّع بالأكسجين أصلًا بين 95% و100%، والإفراط في التنفس السريع يُخرج ثاني أكسيد الكربون بكثرة فتضيق أوعية الدماغ ويشعر الإنسان بالدوخة.</p>
+</div>
+<div class="col fact rise d2">
+<p class="tag">الحقيقة</p>
+<h3>«يُهدّئ الجهاز العصبي»</h3>
+<p>التنفس البطيء الهادئ، مع زفير أطول من الشهيق، يخفف التوتر ويهدّئ الجسم، فيصفو الذهن ويسهل التركيز.</p>
+</div>
+</div>
+<p class="value">الأمانة العلمية: ننقل لطالباتنا المعلومة كما أثبتها العلم، بلا تهويل.</p>
+
+</section>
+<section id="habits" dir="rtl" data-transition="fade">
+<p class="eyebrow">من الورشة إلى الصف</p>
+<h2>خمس عادات صفية: هواءٌ أنقى وذهنٌ أصفى</h2>
+<div class="grid5">
+<div class="habit rise d1"><p class="n">١</p><h3>تهوية دقيقتين</h3><p>فتح الباب أو النافذة بين الحصص.</p></div>
+<div class="habit rise d1"><p class="n">٢</p><h3>وقفة نفَس</h3><p>في منتصف الحصة حين يظهر الفتور.</p></div>
+<div class="habit rise d2"><p class="n">٣</p><h3>نفَس الطمأنينة</h3><p>قبل الاختبار: زفير أطول من الشهيق.</p></div>
+<div class="habit rise d2"><p class="n">٤</p><h3>جلسة مستقيمة</h3><p>الانحناء على الطاولة يقيّد حركة الحجاب الحاجز.</p></div>
+<div class="habit rise d3"><p class="n">٥</p><h3>نفَس المعلمة</h3><p>هدوء نفَسها ينعكس على صفها كله.</p></div>
+</div>
+
+</section>
+<section id="pause" dir="rtl" class="dark" data-transition="fade">
+<p class="eyebrow">تطبيق حيّ مع الحضور</p>
+<h2>وقفة النفَس… دقيقة واحدة</h2>
+<div class="steps">
+<div class="step rise d1"><p class="n">١</p><p>قفي وتمدّدي برفق.</p></div>
+<div class="step rise d2"><p class="n">٢</p><p>شهيق هادئ من الأنف، والبطن يرتفع (4 ثوانٍ).</p></div>
+<div class="step rise d3"><p class="n">٣</p><p>زفير بطيء أطول من الشهيق (6 ثوانٍ).</p></div>
+<div class="step rise d4"><p class="n">٤</p><p>كرّريها ثلاث مرات، ثم نعود للدرس.</p></div>
+</div>
+<p class="safety">بلا تسرّع ولا عدّ صارم، ومن تشعر بدوخة تعود إلى تنفسها الطبيعي.</p>
+
+</section>
+<section id="challenge" dir="rtl" data-transition="fade">
+<p class="eyebrow">أثر الورشة</p>
+<h2>تحدّي الأسبوع</h2>
+<div class="row">
+<div class="stat rise d1"><p class="num">١</p><h3>طبّقي</h3><p class="cap">التهوية ووقفة النفَس خمسة أيام متتالية.</p></div>
+<div class="stat rise d2"><p class="num">٢</p><h3>لاحظي</h3><p class="cap">النعاس، والأخطاء، والمشاركة في الحصص.</p></div>
+<div class="stat rise d3"><p class="num">٣</p><h3>شاركي</h3><p class="cap">ملاحظة واحدة مع زميلاتك في القسم.</p></div>
+</div>
+<p>بهذا تنتقل الورشة من معلومة نسمعها إلى ممارسة نقيس أثرها في تعلّم طالباتنا.</p>
+
+</section>
+<section id="close" dir="rtl" class="dark close" data-transition="fade">
+<p class="verse rise">﴿وَالصُّبْحِ إِذَا تَنَفَّسَ﴾</p>
+<p class="ref">[التكوير: 18]</p>
+<h2 class="rise d2">الصفُّ أمانة… وهواؤه جزءٌ منها</h2>
+<p class="slogan rise d3">اتنفّس صح… تعيشها صح</p>
+
+</section>
+<section id="o26" class="orig"><img src="img/p-26.jpg" alt="شريحة" class="full"></section>
+</div>
+<div id="bar"><button id="nx" aria-label="التالي">‹</button><span id="pg"></span><button id="pv" aria-label="السابق">›</button><button id="fs" aria-label="ملء الشاشة">⤢</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')];let i=0;
+const st=document.getElementById('stage'),pg=document.getElementById('pg');
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='translate(-50%,-50%) scale('+k+')';}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));pg.textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));}
+addEventListener('resize',fit);fit();
+go((parseInt(location.hash.slice(1))||1)-1);
+addEventListener('keydown',e=>{if(['ArrowLeft','ArrowDown','PageDown',' '].includes(e.key))go(i+1);if(['ArrowRight','ArrowUp','PageUp'].includes(e.key))go(i-1);});
+document.getElementById('nx').onclick=()=>go(i+1);document.getElementById('pv').onclick=()=>go(i-1);
+document.getElementById('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();};
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX);addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx>0?i+1:i-1);x0=null;});
+st.addEventListener('click',e=>{go(e.clientX<innerWidth/2?i+1:i-1);});
+</script></body></html>

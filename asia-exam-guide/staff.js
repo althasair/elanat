@@ -37,13 +37,14 @@
     const ic = (k, sw = 1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${SV[k] || ''}</svg>`;
     const depIcon = d => d.glyph ? `<span class="gl">${esc(d.glyph)}</span>` : ic(d.icon || 'user');
     const SCHOOL = '<svg viewBox="0 0 48 48" fill="none"><path d="M14 33V22a10 10 0 0 1 20 0v11" stroke="currentColor" stroke-width="2.6"/><path d="M19 33v-9a5 5 0 0 1 10 0v9" stroke="currentColor" stroke-width="2"/><path d="M10 33h28" stroke="currentColor" stroke-width="2.6"/></svg>';
-    const SMILE = `<svg class="smile" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="sg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".7" stop-color="#f1c45c"/><stop offset="1" stop-color="#d9a43a"/></radialGradient></defs><circle cx="60" cy="60" r="54" fill="url(#sg)" stroke="#b8862c" stroke-width="2"/><path d="M38 50q6-8 12 0M70 50q6-8 12 0" fill="none" stroke="#5a1530" stroke-width="5" stroke-linecap="round"/><path d="M36 68q24 26 48 0" fill="#7a2142" stroke="#5a1530" stroke-width="4" stroke-linejoin="round"/><path d="M44 74q16 10 32 0" fill="#f6a5a5"/><circle cx="32" cy="66" r="7" fill="#f3a07a" opacity=".55"/><circle cx="88" cy="66" r="7" fill="#f3a07a" opacity=".55"/></svg>`;
+    const SMILE = `<svg class="smile" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="sg" cx="38%" cy="32%" r="72%"><stop offset="0" stop-color="#fff1c4"/><stop offset=".65" stop-color="#f6cf6b"/><stop offset="1" stop-color="#dfa940"/></radialGradient><radialGradient id="sb" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f59aa8" stop-opacity=".75"/><stop offset="1" stop-color="#f59aa8" stop-opacity="0"/></radialGradient></defs><circle cx="60" cy="60" r="54" fill="url(#sg)" stroke="#c9963a" stroke-width="1.6"/><ellipse cx="60" cy="24" rx="22" ry="8" fill="#fff" opacity=".35"/><g fill="#3a1424"><ellipse cx="42" cy="54" rx="7.5" ry="10"/><ellipse cx="78" cy="54" rx="7.5" ry="10"/></g><g fill="#fff"><circle cx="44.5" cy="50" r="3.2"/><circle cx="80.5" cy="50" r="3.2"/><circle cx="40" cy="58.5" r="1.4"/><circle cx="76" cy="58.5" r="1.4"/></g><g fill="none" stroke="#3a1424" stroke-width="2.4" stroke-linecap="round"><path d="M35.5 47.5l-5-3.5M37 44.2l-3.8-4.6M40.4 42.6l-1.8-5.4"/><path d="M84.5 47.5l5-3.5M83 44.2l3.8-4.6M79.6 42.6l1.8-5.4"/><path d="M33 36q9-6 17-1M70 35q8-5 17 1" stroke-width="2.2" opacity=".75"/></g><ellipse cx="29" cy="70" rx="10" ry="6.5" fill="url(#sb)"/><ellipse cx="91" cy="70" rx="10" ry="6.5" fill="url(#sb)"/><path d="M45 73q15 15 30 0q-15 6-30 0z" fill="#8a2346"/><path d="M52 79q8 4 16 0q-8-3-16 0z" fill="#f49aa5"/><path d="M45 73q15 15 30 0" fill="none" stroke="#5a1530" stroke-width="2.2" stroke-linecap="round"/></svg>`;
 
     /* ---------- أنماط إضافية ---------- */
     const css = document.createElement('style');
     css.textContent = `
 #stBody .lockc{background:#fff;border:1.5px solid var(--g);border-radius:20px;padding:22px 16px;text-align:center;margin:10px 0}
 #stBody .lockc svg{width:46px;height:46px;color:var(--m)}#stBody .lockc b{display:block;font-size:19px;color:var(--m);margin:6px 0 2px}#stBody .lockc span{color:var(--mut);font-weight:700}
+.dua{margin:4px auto 2px;max-width:440px;font-size:15.5px;line-height:1.9;font-weight:700;color:var(--m)}
 .wmsg{background:#fff;border:1.5px solid var(--g);border-radius:18px;padding:14px 16px;margin:12px auto;max-width:460px;text-align:start}
 .wmsg h3{margin:0 0 6px;font-size:18px;color:var(--m)}.wmsg p{margin:4px 0;line-height:1.75;font-size:15px}
 .wmsg.early{border-color:#d4a64a;background:#fffaf0}.wmsg.late{border-color:#c0392b;background:#fff6f4}
@@ -295,18 +296,25 @@
     const insHTML = () => INS.length ? `<details class="ins"><summary>${ic('clock')}تعليمات المراقبة</summary><ol>${INS.map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>` : '';
     const lockHTML = s => `<div class="lockc">${ic('lock', 1.7)}<b>مغلق من الأدمن</b><span>يفتح ${esc(dayTxt(s))} الساعة 6:00 صباحًا</span></div>`;
 
+    const dayIdx = () => Math.max(0, DAYS.findIndex(d => d.date === day));
     function welcomeHTML(p, time) {
       if (!WEL || !time) return '';
       const band = WEL.bands.find(b => time <= b.until) || WEL.bands[WEL.bands.length - 1];
       const host = p.external ? WEL.hostGuest : WEL.hostHome;
-      return `<div class="wmsg ${band.kind}"><h3>أهلًا وسهلًا بكِ أ. ${esc(short(p.name))}</h3>${band.lines.map(l => `<p>${esc(l.replace('{host}', host))}</p>`).join('')}<div class="ph">${ic('phone')}${esc(WEL.phone)}</div></div>`;
+      const gi = dayIdx(), gr = (WEL.greetings || [])[gi % ((WEL.greetings || []).length || 1)];
+      const head = gr ? gr.replace('{n}', short(p.name)) : `أهلًا وسهلًا بكِ أ. ${short(p.name)}`;
+      /* مع التحية اليومية لا تتكرر «صبّحكِ الله بالخير» لمعلمات الشيماء */
+      const lines = band.lines.map(l => (gr && !p.external) ? l.replace(/^\{host\}[.،]\s*/, '').replace('{host}', host) : l.replace('{host}', host)).filter(Boolean);
+      return `<div class="wmsg ${band.kind}"><h3>${esc(head)}</h3>${lines.map(l => `<p>${esc(l.charAt(0) === 'و' && l.startsWith('وشكرًا') ? l.slice(1) : l)}</p>`).join('')}<div class="ph">${ic('phone')}${esc(WEL.phone)}</div></div>`;
     }
 
     function renderIn() {
       const v = view, sh = sheet(), ps = people(sh), open = isOpen(sh.date);
       if (v.s === 'done') {
         const p = ps.find(p => p.name === v.name) || { name: v.name, duties: [] }, t = isIn(v.name), n = comDays(v.name);
+        const dua = ((WEL || {}).duas || [])[dayIdx() % ((((WEL || {}).duas) || []).length || 1)];
         body.innerHTML = `<div class="ok">${SMILE}
+          ${dua ? `<p class="dua">${esc(dua)}</p>` : ''}
           ${welcomeHTML(p, t && t.time)}
           <p class="sub">${ic('check', 2.6)}تم تسجيل حضوركِ${t ? ` · الساعة ${esc(t.time)}` : ''}</p>
           ${n ? `<div class="cnt">${ic('cal')}راقبتِ معنا حتى اليوم ${daysTxt(n)}</div>` : ''}

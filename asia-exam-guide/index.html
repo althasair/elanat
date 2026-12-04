@@ -199,7 +199,13 @@ body.stOn #labels,body.stOn #ptr,body.stOn #compass{visibility:hidden}
 #welcome.off{opacity:0;pointer-events:none}
 .wl3{min-height:100%;display:flex;flex-direction:column;align-items:center;padding:calc(30px + env(safe-area-inset-top)) 20px calc(18px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto}
 .wc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%}
-.wc .lg{width:132px;height:132px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35));animation:lgIn .9s cubic-bezier(.2,1.2,.3,1)}
+.wc .lg{width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 12px 22px rgba(0,0,0,.35));animation:lgIn .9s cubic-bezier(.2,1.2,.3,1)}
+#welcome .waves{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#welcome .wl3{position:relative;z-index:1}
+.orn{color:#81D8D0!important}.orn i{background:linear-gradient(90deg,transparent,#81D8D0,var(--g),transparent)!important}
+.wday{border-color:rgba(129,216,208,.45)!important;box-shadow:inset 0 0 0 1px rgba(29,47,92,.35)}
+.blogo{width:40px;height:40px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+@media (max-width:640px){.blogo{width:32px;height:32px}}
 @keyframes lgIn{from{transform:scale(.7) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
 .wc .sc{margin:14px 0 0;color:var(--g2);font-weight:700;font-size:15.5px}
 .orn{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--g);margin:6px 0}
@@ -432,7 +438,7 @@ header{position:fixed;top:0;inset-inline:0;display:flex;align-items:center;gap:1
 
 <header>
   <div class="brand">
-    <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#logo"/></svg>
+    <img class="blogo" src="img/logo.png" alt="" aria-hidden="true">
     <div><h1>دليلكِ إلى لجنتكِ الاختبارية</h1><p>مدرسة الشيماء الثانوية للبنات — قطر</p></div>
   </div>
   <div class="search">
@@ -483,9 +489,19 @@ header{position:fixed;top:0;inset-inline:0;display:flex;align-items:center;gap:1
 <div id="hint">اسحبي للتدوير · قرّبي بإصبعين أو بالعجلة · اضغطي على أي قسم</div>
 
 <section id="welcome">
+  <svg class="waves" viewBox="0 60 400 860" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke-linecap="round">
+      <path d="M-20 120 C 80 40, 160 200, 260 110 S 400 60, 430 140" stroke="#1d2f5c" stroke-width="3.2" opacity=".75"/>
+      <path d="M-20 150 C 90 70, 170 230, 270 140 S 400 95, 430 170" stroke="#81D8D0" stroke-width="1.3" opacity=".55"/>
+      <path d="M-20 178 C 100 110, 180 250, 280 170 S 400 130, 430 200" stroke="#1d2f5c" stroke-width="1.6" opacity=".55"/>
+      <path d="M430 700 C 330 780, 250 620, 150 720 S 10 770, -30 690" stroke="#1d2f5c" stroke-width="3.2" opacity=".75"/>
+      <path d="M430 730 C 320 810, 240 650, 140 750 S 10 800, -30 720" stroke="#81D8D0" stroke-width="1.3" opacity=".55"/>
+      <path d="M430 758 C 310 835, 230 680, 130 778 S 10 830, -30 750" stroke="#1d2f5c" stroke-width="1.6" opacity=".55"/>
+    </g>
+  </svg>
   <div class="wl3">
     <div class="wc">
-      <svg class="lg" viewBox="0 0 120 120" role="img" aria-label="شعار مدرسة الشيماء — فترة الاختبارات"><use href="#logo"/></svg>
+      <img class="lg" src="img/logo.png" alt="شعار بوابة المراقِبات">
       <p class="sc">مدرسة الشيماء الثانوية للبنات</p>
       <div class="orn"><i></i>✦<i></i></div>
       <h2>دليلكِ إلى لجنتكِ الاختبارية</h2>

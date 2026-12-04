@@ -464,7 +464,7 @@
     function printBoard() {
       const s = sheet(), pred = boardPred(s), now = new Date();
       const st1 = x => { if (!x || !x.name) return '<td class="pw">بانتظار التعيين</td>'; const p = isIn(x.name); return p ? `<td class="pk">تم · ${esc(p.time)}</td>` : '<td class="pw">في انتظار الدخول</td>'; };
-      const nm = x => x && x.name ? `${esc(short(x.name))}${x.external && x.school ? `<small>${esc(x.school)}</small>` : ''}` : '—';
+      const nm = x => x && x.name ? `${esc(short(x.name))}<small>${esc(x.role || roleOf(x.name) || '')}${x.external && x.school ? ' · ' + esc(x.school) : ''}</small>` : '—';
       let got = 0, all = 0, full = 0, n = 0;
       const secs = grpsOf(s).map(g => {
         const list = s.committees.filter(c => !c.none && pred(c) && g.bs.some(b => c.no >= b.from && c.no <= b.to)).filter(c => bmode !== 'det' || filter !== 'miss' || !(c.inv.length && c.inv.every(x => x.name && isIn(x.name))));
@@ -478,9 +478,9 @@
       let extra = '';
       if (bmode === 'det' && filter !== 'than') {
         const rs = s.reserve || [];
-        if (rs.length) extra += `<h3>الاحتياط</h3><table><thead><tr><th>الاسم</th><th>المستوى</th><th>الحالة</th></tr></thead><tbody>${rs.map(r => `<tr><td>${esc(short(r.name))}</td><td>${esc(r.level || '—')}</td>${st1(r)}</tr>`).join('')}</tbody></table>`;
+        if (rs.length) extra += `<h3>الاحتياط</h3><table><thead><tr><th>الاسم</th><th>المستوى</th><th>الحالة</th></tr></thead><tbody>${rs.map(r => `<tr><td>${esc(short(r.name))}<small>${esc(roleOf(r.name) || '')}</small></td><td>${esc(r.level || '—')}</td>${st1(r)}</tr>`).join('')}</tbody></table>`;
         const cs = (s.correctors || []).filter(g => g.names.length);
-        if (cs.length) extra += `<h3>لجنة التصحيح</h3><table><thead><tr><th>الاسم</th><th>المستوى والمادة</th><th>الحالة</th></tr></thead><tbody>${cs.map(g => g.names.map(x => `<tr><td>${esc(short(x.name))}</td><td>${esc(g.level)} · ${esc(g.subject)}</td>${st1(x)}</tr>`).join('')).join('')}</tbody></table>`;
+        if (cs.length) extra += `<h3>لجنة التصحيح</h3><table><thead><tr><th>الاسم</th><th>المستوى والمادة</th><th>الحالة</th></tr></thead><tbody>${cs.map(g => g.names.map(x => `<tr><td>${esc(short(x.name))}<small>${esc(roleOf(x.name) || '')}</small></td><td>${esc(g.level)} · ${esc(g.subject)}</td>${st1(x)}</tr>`).join('')).join('')}</tbody></table>`;
       }
       let box = document.getElementById('stPrint'); if (!box) { box = document.createElement('div'); box.id = 'stPrint'; document.body.appendChild(box); }
       box.innerHTML = `<div class="ph1"><div><b>${esc(D.meta.school || 'مدرسة الشيماء الثانوية للبنات')}</b><span>${esc(s.title || '')} · ${esc(dayTxt(s))}</span></div><div class="pt">${esc(viewTitle(s))}</div></div>

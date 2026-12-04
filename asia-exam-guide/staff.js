@@ -466,7 +466,7 @@
     /* ---------- الطباعة / PDF ---------- */
     function printBoard() {
       const s = sheet(), pred = boardPred(s), now = new Date();
-      const st1 = x => { if (!x || !x.name) return '<td class="pw">بانتظار التعيين</td>'; const p = isIn(x.name); return p ? `<td class="pk">تم · ${esc(p.time)}</td>` : '<td class="pw">في انتظار الدخول</td>'; };
+      const st1 = x => { if (!x || !x.name) return '<td class="pw">بانتظار التعيين</td>'; const p = isIn(x.name); return p ? `<td class="pk">متواجدة · ${esc(p.time)}</td>` : '<td class="pw">لم تقم بتسجيل حضور</td>'; };
       const nm = x => x && x.name ? `${esc(short(x.name))}<small>${esc(x.role || roleOf(x.name) || '')}${x.external && x.school ? ' · ' + esc(x.school) : ''}</small>` : '—';
       let got = 0, all = 0, full = 0, n = 0;
       const secs = grpsOf(s).map(g => {
@@ -475,7 +475,7 @@
         const pl = placeOf(g.bs[0]), sir = [...new Set(g.bs.flatMap(b => b.sir || []))];
         list.forEach(c => { n++; const k = c.inv.filter(x => x.name && isIn(x.name)).length; got += k; all += c.inv.length; if (c.inv.length && k === c.inv.length) full++; });
         const showSir = (bmode === 'det' || bmode === 'sec') && sir.length;
-        return `<tr class="sh"><td colspan="6"><b>${esc(g.name)}</b> · ${esc(grpTxt[g.grp])}${pl.floor ? ' · ' + esc(pl.floor) : ''}${showSir ? ` · لجنة السير: ${sir.map(x => `${esc(short(x))} (${isIn(x) ? 'تم' : 'في انتظار الدخول'})`).join('، ')}` : ''}</td></tr>` +
+        return `<tr class="sh"><td colspan="6"><b>${esc(g.name)}</b> · ${esc(grpTxt[g.grp])}${pl.floor ? ' · ' + esc(pl.floor) : ''}${showSir ? ` · لجنة السير: ${sir.map(x => `${esc(short(x))} (${isIn(x) ? 'متواجدة' : 'لم تقم بتسجيل حضور'})`).join('، ')}` : ''}</td></tr>` +
           list.map(c => `<tr><td class="no">${c.no}</td><td>${esc(c.class)}<small>${esc(c.subject)}</small></td><td>${nm(c.inv[0])}</td>${st1(c.inv[0])}<td>${nm(c.inv[1])}</td>${st1(c.inv[1])}</tr>`).join('');
       }).join('');
       let extra = '';

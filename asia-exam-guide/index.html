@@ -199,7 +199,13 @@ body.stOn #labels,body.stOn #ptr,body.stOn #compass{visibility:hidden}
 #welcome.off{opacity:0;pointer-events:none}
 .wl3{min-height:100%;display:flex;flex-direction:column;align-items:center;padding:calc(30px + env(safe-area-inset-top)) 20px calc(18px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto}
 .wc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%}
-.wc .lg{width:132px;height:132px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35));animation:lgIn .9s cubic-bezier(.2,1.2,.3,1)}
+.wc .lg{width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 12px 22px rgba(0,0,0,.35));animation:lgIn .9s cubic-bezier(.2,1.2,.3,1)}
+#welcome .wl3{position:relative;z-index:1}
+#welcome{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpolygon%20points%3D%2246.14%2C46.14%2017.86%2C46.14%2017.86%2C17.86%2046.14%2C17.86%22%20fill%3D%22none%22%20stroke%3D%22%23D9B45C%22%20stroke-width%3D%221%22%20opacity%3D%220.22%22/%3E%3Cpolygon%20points%3D%2232.00%2C52.00%2012.00%2C32.00%2032.00%2C12.00%2052.00%2C32.00%22%20fill%3D%22none%22%20stroke%3D%22%23D9B45C%22%20stroke-width%3D%221%22%20opacity%3D%220.22%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%225%22%20fill%3D%22none%22%20stroke%3D%22%2381D8D0%22%20stroke-width%3D%221%22%20opacity%3D%22.35%22/%3E%3Cpolygon%20points%3D%2214.14%2C14.14%20-14.14%2C14.14%20-14.14%2C-14.14%2014.14%2C-14.14%22%20fill%3D%22none%22%20stroke%3D%22%23D9B45C%22%20stroke-width%3D%221%22%20opacity%3D%220.22%22/%3E%3Cpolygon%20points%3D%220.00%2C20.00%20-20.00%2C0.00%20-0.00%2C-20.00%2020.00%2C-0.00%22%20fill%3D%22none%22%20stroke%3D%22%23D9B45C%22%20stroke-width%3D%221%22%20opacity%3D%220.22%22/%3E%3Cpolygon%20points%3D%2278.14%2C14.14%2049.86%2C14.14%2049.86%2C-14.14%2078.14%2C-14.14%22%20fill%3D%22none%22%20stroke%3D%22%23D9B45C%22%20stroke-width%3D%221%22%20opacity%3D%220.22%22/%3E%3Cpolygon%20points%3D%2264.00%2C20.00%2044.00%2C0.00%2064.00%2C-20.00%2084.00%2C-0.00%22%20fill%3D%22none%22%20stroke%3D%22%23D9B45C%22%20stroke-width%3D%221%22%20opacity%3D%220.22%22/%3E%3Cpolygon%20points%3D%2214.14%2C78.14%20-14.14%2C78.14%20-14.14%2C49.86%2014.14%2C49.86%22%20fill%3D%22none%22%20stroke%3D%22%23D9B45C%22%20stroke-width%3D%221%22%20opacity%3D%220.22%22/%3E%3Cpolygon%20points%3D%220.00%2C84.00%20-20.00%2C64.00%20-0.00%2C44.00%2020.00%2C64.00%22%20fill%3D%22none%22%20stroke%3D%22%23D9B45C%22%20stroke-width%3D%221%22%20opacity%3D%220.22%22/%3E%3Cpolygon%20points%3D%2278.14%2C78.14%2049.86%2C78.14%2049.86%2C49.86%2078.14%2C49.86%22%20fill%3D%22none%22%20stroke%3D%22%23D9B45C%22%20stroke-width%3D%221%22%20opacity%3D%220.22%22/%3E%3Cpolygon%20points%3D%2264.00%2C84.00%2044.00%2C64.00%2064.00%2C44.00%2084.00%2C64.00%22%20fill%3D%22none%22%20stroke%3D%22%23D9B45C%22%20stroke-width%3D%221%22%20opacity%3D%220.22%22/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 28%,#8a2a4f 0%,#5a1530 55%,#3a0d1f 100%)!important}#welcome::before{border-color:#81D8D0!important;opacity:.6}
+.orn{color:#81D8D0!important}.orn i{background:linear-gradient(90deg,transparent,#81D8D0,var(--g),transparent)!important}
+.wday{border-color:rgba(129,216,208,.45)!important;box-shadow:inset 0 0 0 1px rgba(29,47,92,.35)}
+.blogo{width:40px;height:40px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+@media (max-width:640px){.blogo{width:32px;height:32px}}
 @keyframes lgIn{from{transform:scale(.7) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
 .wc .sc{margin:14px 0 0;color:var(--g2);font-weight:700;font-size:15.5px}
 .orn{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--g);margin:6px 0}
@@ -432,7 +438,7 @@ header{position:fixed;top:0;inset-inline:0;display:flex;align-items:center;gap:1
 
 <header>
   <div class="brand">
-    <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#logo"/></svg>
+    <img class="blogo" src="img/logo.png" alt="" aria-hidden="true">
     <div><h1>دليلكِ إلى لجنتكِ الاختبارية</h1><p>مدرسة الشيماء الثانوية للبنات — قطر</p></div>
   </div>
   <div class="search">
@@ -485,7 +491,7 @@ header{position:fixed;top:0;inset-inline:0;display:flex;align-items:center;gap:1
 <section id="welcome">
   <div class="wl3">
     <div class="wc">
-      <svg class="lg" viewBox="0 0 120 120" role="img" aria-label="شعار مدرسة الشيماء — فترة الاختبارات"><use href="#logo"/></svg>
+      <img class="lg" src="img/logo.png" alt="شعار بوابة المراقِبات">
       <p class="sc">مدرسة الشيماء الثانوية للبنات</p>
       <div class="orn"><i></i>✦<i></i></div>
       <h2>دليلكِ إلى لجنتكِ الاختبارية</h2>

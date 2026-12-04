@@ -313,7 +313,7 @@
       if (v.s === 'done') {
         const p = ps.find(p => p.name === v.name) || { name: v.name, duties: [] }, t = isIn(v.name), n = comDays(v.name);
         const dua = ((WEL || {}).duas || [])[dayIdx() % ((((WEL || {}).duas) || []).length || 1)];
-        body.innerHTML = `<div class="ok"><img class="smile" src="img/emo/e${dayIdx() % 8 + 1}.png" alt="" onerror="this.outerHTML=SMILE_FB">
+        body.innerHTML = `<div class="ok"><img class="smile" src="img/emo/e${((WEL || {}).emoji || [1,2,3,4,5,6,7,8])[dayIdx() % 8] || 1}.png" alt="" onerror="this.outerHTML=SMILE_FB">
           ${dua ? `<p class="dua">${esc(dua)}</p>` : ''}
           ${welcomeHTML(p, t && t.time)}
           <p class="sub">${ic('check', 2.6)}تم تسجيل حضوركِ${t ? ` · الساعة ${esc(t.time)}` : ''}</p>

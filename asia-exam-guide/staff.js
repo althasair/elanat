@@ -168,7 +168,7 @@
     /* ---------- الحفظ ---------- */
     let st = { rows: {}, ops: [], locks: {} }, stamp = new Date(), net = true;
     const LS = { get: (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
-    const api = q => fetch(D.meta.api + '?' + new URLSearchParams(q), { cache: 'no-store' }).then(r => r.json());
+    const api = q => fetch(D.meta.api + '?' + new URLSearchParams(q), { cache: 'no-store' }).then(r => r.text()).then(t => { try { return JSON.parse(t); } catch (e) { throw new Error('رابط Apps Script لا يعطي بيانات — تأكدي أن Who has access = Anyone'); } });
     async function refresh() {
       if (local) st = { rows: LS.get('inv-rows', {}), ops: LS.get('inv-ops', []), locks: LS.get('inv-locks', {}) };
       else {
@@ -617,7 +617,7 @@
       else if (t.dataset.out) { admin = false; try { sessionStorage.removeItem('inv-admin'); } catch (er) { } render(); }
       else if (t.dataset.lk) {
         const m = t.dataset.lk, txt = { auto: `يفتح التسجيل تلقائيًا ${dayTxt(s)} الساعة 6:00`, open: 'فتح التسجيل الآن لهذا اليوم', closed: 'إبقاء التسجيل مغلقًا لهذا اليوم' }[m];
-        if (await ask(txt + '؟', 'حفظ', 'إلغاء')) { await send({ action: 'lock', date: day, mode: m, pin: PIN }); render(); G.toast('تم الحفظ', true); }
+        if (await ask(txt + '؟', 'حفظ', 'إلغاء')) { try { await send({ action: 'lock', date: day, mode: m, pin: PIN }); render(); G.toast(net ? 'تم الحفظ' : 'تعذّر الاتصال بجدول Google — لم يُحفظ', net); } catch (er) { G.toast('تعذّر الحفظ: ' + (er && er.message ? er.message : 'لا يوجد اتصال بجدول Google'), false); } }
       }
       else if (t.dataset.ed) { ed = { s: 'com' }; render(); body.scrollTop = 0; }
       else if (t.dataset.eb) edBack();

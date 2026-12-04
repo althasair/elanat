@@ -32,6 +32,7 @@
       cup: '<path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/>',
       phone: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',
       cal: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+      print: '<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',
       school: '<path d="M3 10l9-6 9 6"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/>'
     };
     const ic = (k, sw = 1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${SV[k] || ''}</svg>`;
@@ -82,7 +83,37 @@
 #stPin .acts{display:flex;gap:8px}#stPin .acts button{flex:1}
 .edh{display:flex;align-items:center;gap:8px;margin:4px 0 10px}.edh h2{margin:0;font-size:19px;color:var(--m)}
 .crumb{font-size:13px;color:var(--mut);font-weight:700;margin:0 0 10px}
-.wtoday .lvr b,.wday .lvr b{white-space:nowrap}`;
+.wtoday .lvr b,.wday .lvr b{white-space:nowrap}
+.bmodes{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:14px 0 0;background:#f3ead7;border-radius:14px;padding:4px}
+.bmodes button{min-height:46px;border:0;border-radius:11px;background:none;font-weight:800;font-size:13.5px;color:var(--m);line-height:1.25;padding:2px 4px}
+.bmodes button.on{background:var(--m);color:#fff;box-shadow:0 2px 6px rgba(90,21,48,.25)}
+.flt button{max-width:78vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prbar{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:8px 0 0;padding:8px 10px;background:#fff;border:1px solid #eadcc0;border-radius:14px}
+.prbar b{font-size:14px;color:var(--m);line-height:1.4}.prbar .ebtn{flex:none}
+#stPrint{display:none}
+@media print{
+ @page{size:A4 portrait;margin:11mm}
+ body.printing>*:not(#stPrint){display:none!important}
+ body.printing{background:#fff!important;overflow:visible!important;height:auto!important}
+ body.printing #stPrint{display:block;font-family:Tajawal,sans-serif;color:#222;direction:rtl;font-size:10.5pt}
+ #stPrint *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #stPrint .ph1{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5px solid #6d1a36;padding-bottom:6px;margin-bottom:6px}
+ #stPrint .ph1 b{display:block;font-size:13pt;color:#6d1a36}#stPrint .ph1 span{font-size:10pt;color:#555}
+ #stPrint .pt{font-size:13pt;font-weight:800;color:#6d1a36;text-align:left}
+ #stPrint .psum{margin:4px 0 8px;font-size:10pt}
+ #stPrint table{width:100%;border-collapse:collapse;margin-bottom:8px}
+ #stPrint th{background:#6d1a36;color:#fff;font-weight:800;padding:5px 4px;font-size:9.5pt;border:1px solid #6d1a36}
+ #stPrint td{border:1px solid #d9c9a8;padding:4px 5px;vertical-align:middle;white-space:nowrap}
+ #stPrint td small{display:block;font-size:8pt;color:#777;white-space:normal}
+ #stPrint td.no{text-align:center;font-weight:800;color:#6d1a36;width:9mm}
+ #stPrint td.pk{background:#e6f4ea;color:#1f6b3a;font-weight:800;text-align:center}
+ #stPrint td.pw{background:#fdecea;color:#a23a2e;font-weight:700;text-align:center}
+ #stPrint tr.sh td{background:#f6eedd;color:#6d1a36;white-space:normal}
+ #stPrint tr{page-break-inside:avoid}
+ #stPrint h3{font-size:11pt;color:#6d1a36;margin:8px 0 4px}
+ #stPrint .psig{display:flex;justify-content:flex-end;margin-top:14px;page-break-inside:avoid}
+ #stPrint .psig div{text-align:center}#stPrint .psig span{display:block;font-size:10pt;color:#555}#stPrint .psig b{display:block;font-size:11pt}#stPrint .psig small{display:block;font-size:8.5pt;color:#666;margin-top:3px}
+}`;
     document.head.appendChild(css);
     const pinBox = document.createElement('div'); pinBox.id = 'stPin';
     pinBox.innerHTML = `<div><b style="font-size:17px;color:var(--m)">رمز الإدارة</b><p style="margin:4px 0 0;color:var(--mut);font-size:13.5px">تعديل المراقبات وفتح الأيام وإغلاقها</p><input id="stPinI" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><p id="stPinE" style="color:#b03a2e;font-weight:700;margin:0 0 8px;min-height:20px"></p><div class="acts"><button class="ebtn pr" id="stPinY">دخول</button><button class="ebtn" id="stPinN">إلغاء</button></div></div>`;
@@ -239,7 +270,7 @@
     const placeOf = b => { const L = b && loc(b.section); if (L) return { L, name: G.nameOf(L), floor: G.FLOOR[L.floor], color: L.color, image: L.image, id: L.id }; return { L: null, name: 'القاعة الرياضية', floor: '', color: '#17625F', image: GYM.image, id: null }; };
 
     /* ---------- واجهة ---------- */
-    let tab = 'in', view = { s: 'home' }, filter = 'all', timer = null, admin = false, ed = null;
+    let tab = 'in', view = { s: 'home' }, filter = 'all', bmode = 'det', bsel = {}, timer = null, admin = false, ed = null;
     try { admin = sessionStorage.getItem('inv-admin') === '1'; } catch (e) { }
     const dayTxt = s => `${s.dayName || ''} ${fmtDate(s.date)}`;
     const nameBtn = (p, sub) => { const on = isIn(p.name); return `<button class="nm${on ? ' on' : ''}" data-n="${esc(p.name)}"><span class="av">${on ? ic('check', 2.6) : ic('user')}</span><span><b>${esc(short(p.name))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>`; };
@@ -359,9 +390,30 @@
     }
 
     /* ---------- لوحة التحكم ---------- */
+    /* ---------- عرض اللوحة: التفصيلية / الأقسام / المستويات / المواد ---------- */
+    const LVLS = [['10', 'العاشر', c => c.grp === 'naql' && /^العاشر/.test(c.class)], ['11s', 'الحادي عشر علمي', c => c.grp === 'naql' && /الحادي عشر علمي/.test(c.class)], ['11a', 'الحادي عشر أدبي', c => c.grp === 'naql' && /الحادي عشر أدبي/.test(c.class)], ['12', 'الثاني عشر', c => c.grp === 'than'], ['mz', 'المنازل (العاشر والحادي عشر)', c => c.grp === 'naql' && c.class === 'المنازل']];
+    const grpsOf = s => [...new Set(s.blocks.map(b => b.grp + '|' + b.name))].map(k => { const [grp, name] = k.split('|'); return { key: k, grp, name, bs: s.blocks.filter(b => b.grp === grp && b.name === name) }; }).sort((a, b) => a.bs[0].from - b.bs[0].from);
+    function boardOpts(s) {
+      const C = s.committees.filter(c => !c.none);
+      if (bmode === 'sec') return grpsOf(s).filter(g => C.some(c => g.bs.some(b => c.no >= b.from && c.no <= b.to))).map(g => ({ k: g.key, t: g.name + (grpsOf(s).filter(x => x.name === g.name).length > 1 ? ' – ' + grpTxt[g.grp] : '') }));
+      if (bmode === 'lvl') return LVLS.filter(l => C.some(l[2])).map(l => ({ k: l[0], t: l[1] }));
+      if (bmode === 'sub') return [...new Set(C.map(c => c.subject))].map(x => ({ k: x, t: x }));
+      return [['all', 'كل اللجان'], ['than', 'الثانوية العامة'], ['naql', 'العاشر والحادي عشر'], ['miss', 'لم تكتمل']].map(([k, t]) => ({ k, t }));
+    }
+    function boardSel(s) { const o = boardOpts(s); let k = bmode === 'det' ? filter : bsel[bmode]; if (!o.some(x => x.k === k)) k = (o[0] || {}).k; if (bmode === 'det') filter = k; else bsel[bmode] = k; return { k, t: (o.find(x => x.k === k) || {}).t || '' }; }
+    function boardPred(s) {
+      const k = boardSel(s).k;
+      if (bmode === 'sec') { const g = grpsOf(s).find(g => g.key === k); return c => !!g && g.bs.some(b => c.no >= b.from && c.no <= b.to); }
+      if (bmode === 'lvl') { const l = LVLS.find(l => l[0] === k); return c => !!l && l[2](c); }
+      if (bmode === 'sub') return c => c.subject === k;
+      return c => filter === 'all' || filter === 'miss' || filter === c.grp;
+    }
+    const MODES = [['det', 'المراقبة التفصيلية'], ['sec', 'الأقسام'], ['lvl', 'المستويات'], ['sub', 'المواد']];
+    const viewTitle = s => { const m = MODES.find(m => m[0] === bmode)[1], t = boardSel(s).t; return bmode === 'det' ? `${m}${filter === 'all' ? '' : ' – ' + t}` : `المراقبة حسب ${m === 'الأقسام' ? 'القسم' : m === 'المستويات' ? 'المستوى' : 'المادة'}: ${t}`; };
+
     function renderBoard() {
-      const s = sheet(), open = isOpen(s.date);
-      const vis = c => !c.none && (filter === 'all' || filter === 'miss' || filter === c.grp);
+      const s = sheet(), open = isOpen(s.date), pred = boardPred(s);
+      const vis = c => !c.none && pred(c);
       const cs = s.committees.filter(vis);
       const slots = cs.flatMap(c => c.inv);
       const got = slots.filter(x => x.name && isIn(x.name)).length, pct = slots.length ? Math.round(got / slots.length * 100) : 0;
@@ -373,18 +425,18 @@
         const p = isIn(x.name), sub = c ? (i ? 'الثانية' : 'الأولى') : (x.sub || '');
         return `<button class="ln2${p ? ' in' : ''}" data-n="${esc(x.name)}" ${c ? `data-no="${c.no}" data-sl="${i}"` : ''}><span class="mk">${p ? ic('check', 2.8) : ''}</span><span class="tx"><b>${esc(short(x.name))}</b><small>${p ? `سجّلت حضورها · الساعة ${esc(p.time)}` : `${esc(x.role || roleOf(x.name) || '')}${x.school ? ' · ' + esc(x.school) : ''}`}</small></span>${sub ? `<span class="sl">${esc(sub)}</span>` : ''}</button>`;
       };
-      const groups = [...new Set(s.blocks.map(b => b.grp + '|' + b.name))].map(k => { const [grp, name] = k.split('|'); return { grp, name, bs: s.blocks.filter(b => b.grp === grp && b.name === name) }; }).sort((a, b) => a.bs[0].from - b.bs[0].from);
+      const groups = grpsOf(s);
       const blocks = groups.map(g => {
-        if (filter !== 'all' && filter !== 'miss' && filter !== g.grp) return '';
-        const list = s.committees.filter(c => !c.none && g.bs.some(b => c.no >= b.from && c.no <= b.to)).filter(c => filter !== 'miss' || !comDone(c));
+        const list = s.committees.filter(c => vis(c) && g.bs.some(b => c.no >= b.from && c.no <= b.to)).filter(c => bmode !== 'det' || filter !== 'miss' || !comDone(c));
         if (!list.length) return '';
         const pl = placeOf(g.bs[0]), sir = [...new Set(g.bs.flatMap(b => b.sir || []))];
+        const showSir = bmode === 'det' || bmode === 'sec';
         return `<section class="blk" style="--c:${pl.color}"><div class="bh"><b>${esc(g.name)}${g.bs[0].section === 'gym' ? '' : ''}</b><small>${esc(grpTxt[g.grp])} · لجان ${g.bs.map(b => b.from === b.to ? b.from : `${b.from}–${b.to}`).join('، ')}${pl.floor ? ' · ' + esc(pl.floor) : ''}</small></div>
-          ${sir.length ? `<div class="cm"><div class="ch"><b>لجنة السير</b></div>${sir.map(n => line({ name: n, role: 'المشرفة' })).join('')}</div>` : ''}
+          ${sir.length && showSir ? `<div class="cm"><div class="ch"><b>لجنة السير</b></div>${sir.map(n => line({ name: n, role: 'المشرفة' })).join('')}</div>` : ''}
           ${list.map(c => `<div class="cm${comDone(c) ? ' full' : ''}"><div class="ch"><b>لجنة ${c.no}</b><small>${esc(c.class)} · ${esc(c.subject)}</small>${comDone(c) ? `<span class="dn">${ic('check', 2.6)}اكتملت</span>` : ''}</div>
             ${c.inv.map((x, i) => line(x, c, i)).join('')}</div>`).join('')}</section>`;
       }).join('');
-      const showNaql = filter !== 'than';
+      const showNaql = bmode === 'det' && filter !== 'than';
       const resL = showNaql ? (s.reserve || []) : [];
       const res = showNaql ? `<section class="blk" style="--c:#8a6a1c"><div class="bh"><b>الاحتياط</b><small>${resL.length ? `حضرت ${resL.filter(r => isIn(r.name)).length} من ${resL.length}` : 'لا يوجد احتياط في كشف هذا اليوم'}</small></div>${resL.length ? `<div class="cm">${resL.map(r => line({ name: r.name, role: roleOf(r.name), sub: 'احتياط' + (r.level ? ' – ' + r.level : '') })).join('')}</div>` : ''}</section>` : '';
       const corL = showNaql ? (s.correctors || []).filter(g => g.names.length) : [];
@@ -401,9 +453,44 @@
           <div class="bar"><i style="width:${pct}%;background:${col}"></i></div>
           <p>${full === cs.length && cs.length ? '<strong>اكتملت المراقبات في جميع اللجان</strong>' : `اكتملت <b>${full}</b> من ${cs.length} لجنة`} · آخر تحديث ${hm(stamp)}${local ? '' : net ? '' : ' · <span style="color:#b03a2e">غير متصل</span>'}</p></div>
         ${adm}
-        <div class="flt">${[['all', 'كل اللجان'], ['than', 'الثانوية العامة'], ['naql', 'العاشر والحادي عشر'], ['miss', 'لم تكتمل']].map(([k, t]) => `<button data-f="${k}" class="${filter === k ? 'on' : ''}">${t}</button>`).join('')}</div>
-        ${blocks}${res}${cor}${log}
+        <div class="bmodes">${MODES.map(([k, t]) => `<button data-bm="${k}" class="${bmode === k ? 'on' : ''}">${t}</button>`).join('')}</div>
+        <div class="flt">${boardOpts(s).map(o => `<button data-f="${esc(o.k)}" class="${boardSel(s).k === o.k ? 'on' : ''}">${esc(o.t)}</button>`).join('')}</div>
+        <div class="prbar"><b>${esc(viewTitle(s))}</b><button class="ebtn pr" data-pr="1">${ic('print')}طباعة / PDF</button></div>
+        ${blocks || '<p class="none">لا توجد لجان في هذا الاختيار.</p>'}${res}${cor}${log}
         ${s.note && showNaql ? `<p class="nt">${esc(s.note)}</p>` : ''}`;
+    }
+
+    /* ---------- الطباعة / PDF ---------- */
+    function printBoard() {
+      const s = sheet(), pred = boardPred(s), now = new Date();
+      const st1 = x => { if (!x || !x.name) return '<td class="pw">بانتظار التعيين</td>'; const p = isIn(x.name); return p ? `<td class="pk">تم · ${esc(p.time)}</td>` : '<td class="pw">في انتظار الدخول</td>'; };
+      const nm = x => x && x.name ? `${esc(short(x.name))}${x.external && x.school ? `<small>${esc(x.school)}</small>` : ''}` : '—';
+      let got = 0, all = 0, full = 0, n = 0;
+      const secs = grpsOf(s).map(g => {
+        const list = s.committees.filter(c => !c.none && pred(c) && g.bs.some(b => c.no >= b.from && c.no <= b.to)).filter(c => bmode !== 'det' || filter !== 'miss' || !(c.inv.length && c.inv.every(x => x.name && isIn(x.name))));
+        if (!list.length) return '';
+        const pl = placeOf(g.bs[0]), sir = [...new Set(g.bs.flatMap(b => b.sir || []))];
+        list.forEach(c => { n++; const k = c.inv.filter(x => x.name && isIn(x.name)).length; got += k; all += c.inv.length; if (c.inv.length && k === c.inv.length) full++; });
+        const showSir = (bmode === 'det' || bmode === 'sec') && sir.length;
+        return `<tr class="sh"><td colspan="6"><b>${esc(g.name)}</b> · ${esc(grpTxt[g.grp])}${pl.floor ? ' · ' + esc(pl.floor) : ''}${showSir ? ` · لجنة السير: ${sir.map(x => `${esc(short(x))} (${isIn(x) ? 'تم' : 'في انتظار الدخول'})`).join('، ')}` : ''}</td></tr>` +
+          list.map(c => `<tr><td class="no">${c.no}</td><td>${esc(c.class)}<small>${esc(c.subject)}</small></td><td>${nm(c.inv[0])}</td>${st1(c.inv[0])}<td>${nm(c.inv[1])}</td>${st1(c.inv[1])}</tr>`).join('');
+      }).join('');
+      let extra = '';
+      if (bmode === 'det' && filter !== 'than') {
+        const rs = s.reserve || [];
+        if (rs.length) extra += `<h3>الاحتياط</h3><table><thead><tr><th>الاسم</th><th>المستوى</th><th>الحالة</th></tr></thead><tbody>${rs.map(r => `<tr><td>${esc(short(r.name))}</td><td>${esc(r.level || '—')}</td>${st1(r)}</tr>`).join('')}</tbody></table>`;
+        const cs = (s.correctors || []).filter(g => g.names.length);
+        if (cs.length) extra += `<h3>لجنة التصحيح</h3><table><thead><tr><th>الاسم</th><th>المستوى والمادة</th><th>الحالة</th></tr></thead><tbody>${cs.map(g => g.names.map(x => `<tr><td>${esc(short(x.name))}</td><td>${esc(g.level)} · ${esc(g.subject)}</td>${st1(x)}</tr>`).join('')).join('')}</tbody></table>`;
+      }
+      let box = document.getElementById('stPrint'); if (!box) { box = document.createElement('div'); box.id = 'stPrint'; document.body.appendChild(box); }
+      box.innerHTML = `<div class="ph1"><div><b>${esc(D.meta.school || 'مدرسة الشيماء الثانوية للبنات')}</b><span>${esc(s.title || '')} · ${esc(dayTxt(s))}</span></div><div class="pt">${esc(viewTitle(s))}</div></div>
+        <p class="psum">حضرت <b>${got}</b> من ${all} مراقِبة · اكتملت <b>${full}</b> من ${n} لجنة · وقت الطباعة ${fmtDate(iso(now))} الساعة ${hm(now)}</p>
+        <table><thead><tr><th>اللجنة</th><th>الصف والمادة</th><th>المراقِبة الأولى</th><th>الحالة</th><th>المراقِبة الثانية</th><th>الحالة</th></tr></thead><tbody>${secs || '<tr><td colspan="6">لا توجد لجان</td></tr>'}</tbody></table>${extra}
+        <div class="psig"><div><span>النائبة الأكاديمية</span><b>أ. آسيا الذبياني</b><small>مديرة المدرسة: أ. شيخة الرميحي</small></div></div>`;
+      document.body.classList.add('printing');
+      const done = () => { document.body.classList.remove('printing'); window.removeEventListener('afterprint', done); };
+      window.addEventListener('afterprint', done);
+      setTimeout(() => { window.print(); setTimeout(done, 1500); }, 60);
     }
 
     /* ---------- تعديل مراقبة (للإدارة) ---------- */
@@ -520,7 +607,9 @@
       else if (t.classList.contains('go') && t.dataset.sec) { close(); G.routeTo(t.dataset.sec, t.dataset.t, t.dataset.s); }
       else if (t.id === 'stOut') { try { localStorage.removeItem('inv-me'); } catch (er) { } view = { s: 'home' }; render(); body.scrollTop = 0; G.toast('تم تسجيل الخروج — حضوركِ محفوظ', true); }
       else if (t.id === 'stUndo') { await send({ action: 'undo', date: day, name: view.name }); try { localStorage.removeItem('inv-me'); } catch (er) { } view = { s: 'home' }; render(); G.toast('تم إلغاء التسجيل', false); }
-      else if (t.dataset.f) { filter = t.dataset.f; render(); }
+      else if (t.dataset.f) { if (bmode === 'det') filter = t.dataset.f; else bsel[bmode] = t.dataset.f; render(); }
+      else if (t.dataset.bm) { bmode = t.dataset.bm; render(); }
+      else if (t.dataset.pr) printBoard();
       else if (t.dataset.adm) { if (await needPin()) render(); }
       else if (t.dataset.out) { admin = false; try { sessionStorage.removeItem('inv-admin'); } catch (er) { } render(); }
       else if (t.dataset.lk) {

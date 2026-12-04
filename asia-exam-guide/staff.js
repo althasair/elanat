@@ -32,6 +32,7 @@
       cup: '<path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/>',
       phone: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',
       cal: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+      list: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3"/><circle cx="4.5" cy="12" r="1.3"/><circle cx="4.5" cy="18" r="1.3"/>',
       print: '<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',
       school: '<path d="M3 10l9-6 9 6"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/>'
     };
@@ -87,6 +88,8 @@
 .bmodes{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:14px 0 0;background:#f3ead7;border-radius:14px;padding:4px}
 .bmodes button{min-height:46px;border:0;border-radius:11px;background:none;font-weight:800;font-size:13.5px;color:var(--m);line-height:1.25;padding:2px 4px}
 .bmodes button.on{background:var(--m);color:#fff;box-shadow:0 2px 6px rgba(90,21,48,.25)}
+.flt{flex-wrap:wrap;overflow:visible!important}
+.flt button.fall{display:inline-flex;align-items:center;gap:6px;border-color:#81D8D0;border-width:1.5px}.flt button.fall svg{width:17px;height:17px}
 .flt button{max-width:78vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .prbar{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:8px 0 0;padding:8px 10px;background:#fff;border:1px solid #eadcc0;border-radius:14px}
 .prbar b{font-size:14px;color:var(--m);line-height:1.4}.prbar .ebtn{flex:none}
@@ -398,7 +401,7 @@
       if (bmode === 'sec') return grpsOf(s).filter(g => C.some(c => g.bs.some(b => c.no >= b.from && c.no <= b.to))).map(g => ({ k: g.key, t: g.name + (grpsOf(s).filter(x => x.name === g.name).length > 1 ? ' – ' + grpTxt[g.grp] : '') }));
       if (bmode === 'lvl') return LVLS.filter(l => C.some(l[2])).map(l => ({ k: l[0], t: l[1] }));
       if (bmode === 'sub') return [...new Set(C.map(c => c.subject))].map(x => ({ k: x, t: x }));
-      return [['all', 'كل اللجان'], ['than', 'الثانوية العامة'], ['naql', 'العاشر والحادي عشر'], ['miss', 'لم تكتمل']].map(([k, t]) => ({ k, t }));
+      return [['10', 'العاشر'], ['11', 'الحادي عشر'], ['12', 'الثاني عشر'], ['miss', 'لم تكتمل'], ['all', 'اللجان بالتفصيل']].map(([k, t]) => ({ k, t }));
     }
     function boardSel(s) { const o = boardOpts(s); let k = bmode === 'det' ? filter : bsel[bmode]; if (!o.some(x => x.k === k)) k = (o[0] || {}).k; if (bmode === 'det') filter = k; else bsel[bmode] = k; return { k, t: (o.find(x => x.k === k) || {}).t || '' }; }
     function boardPred(s) {
@@ -406,7 +409,7 @@
       if (bmode === 'sec') { const g = grpsOf(s).find(g => g.key === k); return c => !!g && g.bs.some(b => c.no >= b.from && c.no <= b.to); }
       if (bmode === 'lvl') { const l = LVLS.find(l => l[0] === k); return c => !!l && l[2](c); }
       if (bmode === 'sub') return c => c.subject === k;
-      return c => filter === 'all' || filter === 'miss' || filter === c.grp;
+      return c => filter === 'all' || filter === 'miss' || (filter === '12' ? c.grp === 'than' : filter === '10' ? c.grp === 'naql' && (/^العاشر/.test(c.class) || c.class === 'المنازل') : filter === '11' ? c.grp === 'naql' && (/الحادي عشر/.test(c.class) || c.class === 'المنازل') : true);
     }
     const MODES = [['det', 'المراقبة التفصيلية'], ['sec', 'الأقسام'], ['lvl', 'المستويات'], ['sub', 'المواد']];
     const viewTitle = s => { const m = MODES.find(m => m[0] === bmode)[1], t = boardSel(s).t; return bmode === 'det' ? `${m}${filter === 'all' ? '' : ' – ' + t}` : `المراقبة حسب ${m === 'الأقسام' ? 'القسم' : m === 'المستويات' ? 'المستوى' : 'المادة'}: ${t}`; };
@@ -436,7 +439,7 @@
           ${list.map(c => `<div class="cm${comDone(c) ? ' full' : ''}"><div class="ch"><b>لجنة ${c.no}</b><small>${esc(c.class)} · ${esc(c.subject)}</small>${comDone(c) ? `<span class="dn">${ic('check', 2.6)}اكتملت</span>` : ''}</div>
             ${c.inv.map((x, i) => line(x, c, i)).join('')}</div>`).join('')}</section>`;
       }).join('');
-      const showNaql = bmode === 'det' && filter !== 'than';
+      const showNaql = bmode === 'det' && filter !== '12';
       const resL = showNaql ? (s.reserve || []) : [];
       const res = showNaql ? `<section class="blk" style="--c:#8a6a1c"><div class="bh"><b>الاحتياط</b><small>${resL.length ? `حضرت ${resL.filter(r => isIn(r.name)).length} من ${resL.length}` : 'لا يوجد احتياط في كشف هذا اليوم'}</small></div>${resL.length ? `<div class="cm">${resL.map(r => line({ name: r.name, role: roleOf(r.name), sub: 'احتياط' + (r.level ? ' – ' + r.level : '') })).join('')}</div>` : ''}</section>` : '';
       const corL = showNaql ? (s.correctors || []).filter(g => g.names.length) : [];
@@ -454,7 +457,7 @@
           <p>${full === cs.length && cs.length ? '<strong>اكتملت المراقبات في جميع اللجان</strong>' : `اكتملت <b>${full}</b> من ${cs.length} لجنة`} · آخر تحديث ${hm(stamp)}${local ? '' : net ? '' : ' · <span style="color:#b03a2e">غير متصل</span>'}</p></div>
         ${adm}
         <div class="bmodes">${MODES.map(([k, t]) => `<button data-bm="${k}" class="${bmode === k ? 'on' : ''}">${t}</button>`).join('')}</div>
-        <div class="flt">${boardOpts(s).map(o => `<button data-f="${esc(o.k)}" class="${boardSel(s).k === o.k ? 'on' : ''}">${esc(o.t)}</button>`).join('')}</div>
+        <div class="flt">${boardOpts(s).map(o => `<button data-f="${esc(o.k)}" class="${boardSel(s).k === o.k ? 'on' : ''}${bmode === 'det' && o.k === 'all' ? ' fall' : ''}">${bmode === 'det' && o.k === 'all' ? ic('list') : ''}${esc(o.t)}</button>`).join('')}</div>
         <div class="prbar"><b>${esc(viewTitle(s))}</b><button class="ebtn pr" data-pr="1">${ic('print')}طباعة / PDF</button></div>
         ${blocks || '<p class="none">لا توجد لجان في هذا الاختيار.</p>'}${res}${cor}${log}
         ${s.note && showNaql ? `<p class="nt">${esc(s.note)}</p>` : ''}`;
@@ -476,7 +479,7 @@
           list.map(c => `<tr><td class="no">${c.no}</td><td>${esc(c.class)}<small>${esc(c.subject)}</small></td><td>${nm(c.inv[0])}</td>${st1(c.inv[0])}<td>${nm(c.inv[1])}</td>${st1(c.inv[1])}</tr>`).join('');
       }).join('');
       let extra = '';
-      if (bmode === 'det' && filter !== 'than') {
+      if (bmode === 'det' && filter !== '12') {
         const rs = s.reserve || [];
         if (rs.length) extra += `<h3>الاحتياط</h3><table><thead><tr><th>الاسم</th><th>المستوى</th><th>الحالة</th></tr></thead><tbody>${rs.map(r => `<tr><td>${esc(short(r.name))}<small>${esc(roleOf(r.name) || '')}</small></td><td>${esc(r.level || '—')}</td>${st1(r)}</tr>`).join('')}</tbody></table>`;
         const cs = (s.correctors || []).filter(g => g.names.length);

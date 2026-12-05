@@ -294,6 +294,11 @@
       $('#stDemo').hidden = !notes.length; $('#stDemo').textContent = notes.join(' · ');
       $('#stDate').innerHTML = s ? `${esc(s.title || '')}${DAYS.length > 1 ? `<select id="stDay" aria-label="اليوم">${DAYS.map(d => `<option value="${d.date}" ${d.date === day ? 'selected' : ''}>${esc(dayLabel(d))}</option>`).join('')}</select>` : ''}` : '';
       if (!s) { body.innerHTML = '<p class="none">لا يوجد كشف مراقبة مُدخل بعد.</p>'; return; }
+      if (tab === 'board' && !admin) {
+        body.innerHTML = `<div class="lockc">${ic('lock', 1.7)}<b>لوحة التحكم خاصة بالإدارة</b><span>أدخلي رمز الإدارة لعرض اللجان والمراقبات</span><p style="margin:14px 0 0"><button class="ebtn" id="stBrdPin">${ic('lock')}إدخال رمز الإدارة</button></p></div>`;
+        const bp = $('#stBrdPin'); if (bp) bp.onclick = async () => { if (await needPin()) render(); };
+        return;
+      }
       if (tab === 'in') renderIn(); else if (ed) renderEd(); else renderBoard();
     }
 

@@ -60,6 +60,7 @@
 .adm button svg,.ebtn svg{width:17px;height:17px}.adm button.on,.ebtn.pr{background:var(--m);color:#fff}
 .ebtn.dg{border-color:#b03a2e;color:#b03a2e}.ebtn.dg.pr{background:#b03a2e;color:#fff}
 .lockbar{display:flex;gap:6px;flex-wrap:wrap}
+.adm .netd{flex-basis:100%;margin:6px 0 0;font-size:11.5px;color:#7a5a63;direction:rtl;word-break:break-all}
 .cmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
 .cmg button{min-height:52px;border-radius:12px;border:1.5px solid #e4d6bb;background:#fff;font-weight:800;font-size:17px;color:var(--m)}
 .cmg h4{grid-column:1/-1;margin:8px 0 0;font-size:14px;color:var(--mut)}
@@ -166,14 +167,17 @@
     const roleOf = n => { const o = obsOf(n); if (o) return o.spec; const s = staffOf(n); const d = s && DEPS.find(x => x.id === s.dept); return d ? d.name : ''; };
 
     /* ---------- الحفظ ---------- */
-    let st = { rows: {}, ops: [], locks: {} }, stamp = new Date(), net = true;
+    let st = { rows: {}, ops: [], locks: {} }, stamp = new Date(), net = true, netErr = '', rawLocks = '';
+    /* مفاتيح التاريخ قد تصل من الجدول كتاريخ كامل بدل YYYY-MM-DD — نوحّدها */
+    const dkey = k => { if (/^\d{4}-\d{2}-\d{2}$/.test(k)) return k; const d = new Date(k); if (isNaN(d)) return k; const q = new Date(d.getTime() + 3 * 3600e3); return q.toISOString().slice(0, 10); };
+    const normKeys = o => { const out = {}; Object.keys(o || {}).forEach(k => { const n = dkey(k); out[n] = Array.isArray(o[k]) && Array.isArray(out[n]) ? out[n].concat(o[k]) : o[k]; }); return out; };
     const LS = { get: (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
     const api = q => fetch(D.meta.api + '?' + new URLSearchParams(q), { cache: 'no-store' }).then(r => r.text()).then(t => { try { return JSON.parse(t); } catch (e) { throw new Error('رابط Apps Script لا يعطي بيانات — تأكدي أن Who has access = Anyone'); } });
     async function refresh() {
       if (local) st = { rows: LS.get('inv-rows', {}), ops: LS.get('inv-ops', []), locks: LS.get('inv-locks', {}) };
       else {
-        try { const r = await api({ action: 'state' }); st = { rows: r.rows || {}, ops: r.ops || [], locks: r.locks || {} }; net = true; }
-        catch (e) { net = false; G.toast('تعذّر الاتصال — أعيدي المحاولة', false); }
+        try { const r = await api({ action: 'state' }); if (r && r.error) throw new Error(r.error); rawLocks = JSON.stringify(r.locks || {}); st = { rows: normKeys(r.rows), ops: r.ops || [], locks: normKeys(r.locks) }; net = true; netErr = ''; }
+        catch (e) { net = false; netErr = (e && e.message) || String(e); G.toast('تعذّر الاتصال — أعيدي المحاولة', false); }
       }
       stamp = new Date(); apply();
     }
@@ -450,7 +454,7 @@
       const mode = lockMode(s.date);
       const adm = admin ? `<div class="adm"><span class="st">${ic(open ? 'unlock' : 'lock')}${open ? 'التسجيل مفتوح' : `مغلق — يفتح ${esc(dayTxt(s))} الساعة 6:00`}</span>
           <div class="lockbar"><button data-lk="auto" class="${mode === 'auto' ? 'on' : ''}">تلقائي 6:00</button><button data-lk="open" class="${mode === 'open' ? 'on' : ''}">فتح الآن</button><button data-lk="closed" class="${mode === 'closed' ? 'on' : ''}">إبقاء مغلقًا</button></div>
-          <button data-ed="1" class="on">${ic('edit')}تعديل مراقبة</button><button data-out="1">خروج من الإدارة</button></div>`
+          <button data-ed="1" class="on">${ic('edit')}تعديل مراقبة</button><button data-out="1">خروج من الإدارة</button><p class="netd">${local ? 'وضع التجربة (بدون جدول Google)' : net ? `✓ متصل بجدول Google · الأيام المفتوحة/المغلقة: ${esc(rawLocks || '{}')}` : `✗ غير متصل بجدول Google: ${esc(netErr)}`}</p></div>`
         : `<div class="adm"><span class="st">${ic(open ? 'unlock' : 'lock')}${open ? 'التسجيل مفتوح' : `مغلق من الأدمن — يفتح ${esc(dayTxt(s))} الساعة 6:00`}</span><button data-adm="1">${ic('lock')}تعديل المراقبات (للإدارة)</button></div>`;
       body.innerHTML = `<div class="sum"><div class="big" style="--k:${col}"><b>${got}</b><span>من ${slots.length} مراقِبة سجّلن حضورهن</span></div>
           <div class="bar"><i style="width:${pct}%;background:${col}"></i></div>
@@ -617,7 +621,7 @@
       else if (t.dataset.out) { admin = false; try { sessionStorage.removeItem('inv-admin'); } catch (er) { } render(); }
       else if (t.dataset.lk) {
         const m = t.dataset.lk, txt = { auto: `يفتح التسجيل تلقائيًا ${dayTxt(s)} الساعة 6:00`, open: 'فتح التسجيل الآن لهذا اليوم', closed: 'إبقاء التسجيل مغلقًا لهذا اليوم' }[m];
-        if (await ask(txt + '؟', 'حفظ', 'إلغاء')) { try { await send({ action: 'lock', date: day, mode: m, pin: PIN }); render(); G.toast(net ? 'تم الحفظ' : 'تعذّر الاتصال بجدول Google — لم يُحفظ', net); } catch (er) { G.toast('تعذّر الحفظ: ' + (er && er.message ? er.message : 'لا يوجد اتصال بجدول Google'), false); } }
+        if (await ask(txt + '؟', 'حفظ', 'إلغاء')) { try { await send({ action: 'lock', date: day, mode: m, pin: PIN }); render(); const ok = net && (lockMode(day) === m); G.toast(ok ? 'تم الحفظ' : (net ? 'وصل الطلب للجدول لكن لم يرجع الفتح — صوّري سطر الاتصال' : 'تعذّر الاتصال بجدول Google — لم يُحفظ'), ok); } catch (er) { G.toast('تعذّر الحفظ: ' + (er && er.message ? er.message : 'لا يوجد اتصال بجدول Google'), false); } }
       }
       else if (t.dataset.ed) { ed = { s: 'com' }; render(); body.scrollTop = 0; }
       else if (t.dataset.eb) edBack();

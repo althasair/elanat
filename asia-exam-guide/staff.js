@@ -228,6 +228,7 @@
     const isOpen = d => { const m = lockMode(d); return m === 'open' || (m === 'auto' && new Date() >= opensAt(d)); };
 
     /* ---------- المهام في اليوم ---------- */
+    const DN = no => { const c = (sheet().committees || []).find(c => c.no === no); return (c && c.disp) || no; };
     const blockOf = (s, no) => s.blocks.find(b => no >= b.from && no <= b.to);
     const grpTxt = { than: 'الثانوية العامة', naql: 'العاشر والحادي عشر' };
     function dutiesOf(s, name) {
@@ -246,7 +247,7 @@
       s.committees.forEach(c => c.inv.forEach(x => add(x.name, x.external)));
       s.blocks.forEach(b => (b.sir || []).forEach(n => add(n, b.grp === 'than' && !staffOf(n) && n !== 'مرام القديري')));
       (s.correctors || []).forEach(g => g.names.forEach(x => add(x.name)));
-      (s.reserve || []).forEach(x => add(x.name));
+      (s.reserve || []).forEach(x => add(x.name, x.external));
       return [...M.values()].map(p => Object.assign(p, { duties: dutiesOf(s, p.name) }));
     }
     const isSir = p => p.duties.length && p.duties.every(u => u.k === 'sir');
@@ -300,12 +301,12 @@
       if (u.k === 'com') {
         const pl = placeOf(u.b);
         return `<div class="duty" style="--c:${pl.color}">
-          <div class="dt"><span>لجنتكِ اليوم</span><b>لجنة ${u.c.no}</b><small>${esc(u.c.class)} · ${esc(u.c.subject)}</small></div>
+          <div class="dt"><span>لجنتكِ اليوم</span><b>لجنة ${u.c.disp || u.c.no}</b><small>${esc(u.c.class)} · ${esc(u.c.subject)}</small></div>
           <div class="dm"><span>${ic('user')}أنتِ المراقِبة ${u.order ? 'الثانية' : 'الأولى'} في هذه اللجنة</span><span>${ic('clock')}<b>يجب أن تتواجدي في اللجنة الساعة 7:40 صباحًا</b></span><span>${ic('clock')}يبدأ الاختبار الساعة 8:00 صباحًا</span>
           <span>${ic('pin')}المقر: <b>${esc(pl.name)}</b>${pl.floor ? ' · ' + esc(pl.floor) : ''}</span>
           ${u.b && u.b.sir && u.b.sir.length ? `<span>${ic('route')}المشرفة: <b>${esc(u.b.sir.join('، '))}</b></span>` : ''}</div>
           ${pl.image ? `<img class="dimg" src="${pl.image}" alt="صورة ${esc(pl.name)}">` : ''}
-          ${pl.id ? miniMap(pl.id) + `<button class="go" data-sec="${pl.id}" data-t="لجنة ${u.c.no}" data-s="${esc(u.c.class + ' · ' + u.c.subject)}">الطريق إلى اللجنة</button>` : '<p class="nt" style="padding:0 16px">موقع القاعة الرياضية لم يُحدَّد بعد في الدليل.</p>'}</div>`;
+          ${pl.id ? miniMap(pl.id) + `<button class="go" data-sec="${pl.id}" data-t="لجنة ${u.c.disp || u.c.no}" data-s="${esc(u.c.class + ' · ' + u.c.subject)}">الطريق إلى اللجنة</button>` : '<p class="nt" style="padding:0 16px">موقع القاعة الرياضية لم يُحدَّد بعد في الدليل.</p>'}</div>`;
       }
       if (u.k === 'sir') {
         const pl = placeOf(u.b), rng = u.all.map(b => b.from === b.to ? b.from : `${b.from}–${b.to}`).join('، ');
@@ -319,6 +320,7 @@
 
     function levels(sh) {
       const R = [], add = (lv, list) => { const ss = [...new Set(list.filter(c => !c.none).map(c => c.subject))]; if (ss.length) R.push({ lv, subj: ss.join(' · ') }); };
+      if (sh.levels && sh.levels.length) return sh.levels;
       const C = sh.committees;
       add('الثاني عشر علمي', C.filter(c => c.grp === 'than' && c.no <= 7));
       add('الثاني عشر أدبي', C.filter(c => c.grp === 'than' && c.no >= 8 && c.no <= 10));
@@ -443,7 +445,7 @@
         const showSir = bmode === 'det' || bmode === 'sec';
         return `<section class="blk" style="--c:${pl.color}"><div class="bh"><b>${esc(g.name)}${g.bs[0].section === 'gym' ? '' : ''}</b><small>${esc(grpTxt[g.grp])} · لجان ${g.bs.map(b => b.from === b.to ? b.from : `${b.from}–${b.to}`).join('، ')}${pl.floor ? ' · ' + esc(pl.floor) : ''}</small></div>
           ${sir.length && showSir ? `<div class="cm"><div class="ch"><b>لجنة السير</b></div>${sir.map(n => line({ name: n, role: 'المشرفة' })).join('')}</div>` : ''}
-          ${list.map(c => `<div class="cm${comDone(c) ? ' full' : ''}"><div class="ch"><b>لجنة ${c.no}</b><small>${esc(c.class)} · ${esc(c.subject)}</small>${comDone(c) ? `<span class="dn">${ic('check', 2.6)}اكتملت</span>` : ''}</div>
+          ${list.map(c => `<div class="cm${comDone(c) ? ' full' : ''}"><div class="ch"><b>لجنة ${c.disp || c.no}</b><small>${esc(c.class)} · ${esc(c.subject)}</small>${comDone(c) ? `<span class="dn">${ic('check', 2.6)}اكتملت</span>` : ''}</div>
             ${c.inv.map((x, i) => line(x, c, i)).join('')}</div>`).join('')}</section>`;
       }).join('');
       const showNaql = bmode === 'det' && filter !== '12';
@@ -452,7 +454,7 @@
       const corL = showNaql ? (s.correctors || []).filter(g => g.names.length) : [];
       const cor = corL.length ? `<section class="blk" style="--c:#6d1a36"><div class="bh"><b>لجنة التصحيح</b><small>مفرّغات للتصحيح هذا اليوم</small></div>${corL.map(g => `<div class="cm"><div class="ch"><b>${esc(g.level)}</b><small>${esc(g.subject)}</small></div>${g.names.map(x => line({ name: x.name, role: roleOf(x.name), sub: 'تصحيح' })).join('')}</div>`).join('')}</section>` : '';
       const U = undone(), myOps = st.ops.filter(o => o.date === s.date && o.t !== 'undo');
-      const opTxt = o => o.t === 'set' ? `لجنة ${o.no} (${o.slot ? 'الثانية' : 'الأولى'}): ${short(o.name)}${o.prev ? ` بدل ${short(o.prev)}` : ''}` : `لجنة ${o.no} (${o.slot ? 'الثانية' : 'الأولى'}): حذف ${short(o.prev || '')}`;
+      const opTxt = o => o.t === 'set' ? `لجنة ${DN(o.no)} (${o.slot ? 'الثانية' : 'الأولى'}): ${short(o.name)}${o.prev ? ` بدل ${short(o.prev)}` : ''}` : `لجنة ${DN(o.no)} (${o.slot ? 'الثانية' : 'الأولى'}): حذف ${short(o.prev || '')}`;
       const log = admin && myOps.length ? `<div class="log"><h3>سجل تعديلات هذا اليوم</h3><ul>${myOps.map(o => `<li class="${U.has(o.id) ? 'rv' : ''}"><span>${esc(opTxt(o))}<br><small style="color:var(--mut)">${esc(o.at || '')}</small></span>${U.has(o.id) ? '<small>تم الاسترجاع</small>' : `<button class="ebtn" data-rv="${esc(o.id)}">${ic('undo')}استرجاع</button>`}</li>`).join('')}</ul></div>` : '';
       const mode = lockMode(s.date);
       const adm = admin ? `<div class="adm"><span class="st">${ic(open ? 'unlock' : 'lock')}${open ? 'التسجيل مفتوح' : `مغلق — يفتح ${esc(dayTxt(s))} الساعة 6:00`}</span>
@@ -483,7 +485,7 @@
         list.forEach(c => { n++; const k = c.inv.filter(x => x.name && isIn(x.name)).length; got += k; all += c.inv.length; if (c.inv.length && k === c.inv.length) full++; });
         const showSir = (bmode === 'det' || bmode === 'sec') && sir.length;
         return `<tr class="sh"><td colspan="6"><b>${esc(g.name)}</b> · ${esc(grpTxt[g.grp])}${pl.floor ? ' · ' + esc(pl.floor) : ''}${showSir ? ` · لجنة السير: ${sir.map(x => `${esc(short(x))} (${isIn(x) ? 'حضرت' : 'لم تسجل حضور'})`).join('، ')}` : ''}</td></tr>` +
-          list.map(c => `<tr><td class="no">${c.no}</td><td>${esc(c.class)}<small>${esc(c.subject)}</small></td><td>${nm(c.inv[0])}</td>${st1(c.inv[0])}<td>${nm(c.inv[1])}</td>${st1(c.inv[1])}</tr>`).join('');
+          list.map(c => `<tr><td class="no">${c.disp || c.no}</td><td>${esc(c.class)}<small>${esc(c.subject)}</small></td><td>${nm(c.inv[0])}</td>${st1(c.inv[0])}<td>${nm(c.inv[1])}</td>${st1(c.inv[1])}</tr>`).join('');
       }).join('');
       let extra = '';
       if (bmode === 'det' && filter !== '12') {
@@ -517,10 +519,10 @@
     function renderEd() {
       const s = sheet(), e = ed;
       const head = t => `<div class="edh"><button class="bk" data-eb="1">${ic('back')}رجوع</button><h2>${t}</h2></div>`;
-      const crumb = e.no ? `<p class="crumb">لجنة ${e.no}${e.slot != null ? ` · ${e.slot ? 'المراقِبة الثانية' : 'المراقِبة الأولى'}` : ''}${e.grpSel ? ' · ' + esc(e.grpSel.label) : ''}</p>` : '';
+      const crumb = e.no ? `<p class="crumb">لجنة ${DN(e.no)}${e.slot != null ? ` · ${e.slot ? 'المراقِبة الثانية' : 'المراقِبة الأولى'}` : ''}${e.grpSel ? ' · ' + esc(e.grpSel.label) : ''}</p>` : '';
       if (e.s === 'com') {
         const g = k => s.committees.filter(c => c.grp === k && !c.none);
-        body.innerHTML = head('١ · اختاري رقم اللجنة') + `<div class="cmg"><h4>الثانوية العامة</h4>${g('than').map(c => `<button data-cn="${c.no}">${c.no}</button>`).join('')}<h4>العاشر والحادي عشر</h4>${g('naql').map(c => `<button data-cn="${c.no}">${c.no}</button>`).join('')}</div>`;
+        body.innerHTML = head('١ · اختاري رقم اللجنة') + `<div class="cmg"><h4>الثانوية العامة</h4>${g('than').map(c => `<button data-cn="${c.no}">${c.disp || c.no}</button>`).join('')}<h4>العاشر والحادي عشر</h4>${g('naql').map(c => `<button data-cn="${c.no}">${c.disp || c.no}</button>`).join('')}</div>`;
         return;
       }
       const c = s.committees.find(c => c.no === e.no);
@@ -546,7 +548,7 @@
           const w = where(s, n), bad = ruleBad(s, c, e.slot, n);
           let tag = '<span class="tg2 free">متاحة</span>';
           if (n === cur) tag = '<span class="tg2 busy">في هذه المراقبة</span>';
-          else if (w.k === 'com') tag = `<span class="tg2 busy">مراقبة في لجنة ${w.c.no}</span>`;
+          else if (w.k === 'com') tag = `<span class="tg2 busy">مراقبة في لجنة ${w.c.disp || w.c.no}</span>`;
           else if (w.k === 'res') tag = '<span class="tg2 res">احتياط</span>';
           else if (w.k === 'cor') tag = '<span class="tg2 res">تصحيح</span>';
           else if (w.k === 'both') tag = '<span class="tg2 res">تصحيح واحتياط</span>';
@@ -561,14 +563,14 @@
         if (w.k === 'res') note = `${short(n)} اليوم من ضمن الاحتياط${w.r.level ? ' – ' + w.r.level : ''}. عند الحفظ تنتقل إلى اللجنة وتُحذف من قائمة الاحتياط.`;
         if (w.k === 'cor') note = `${short(n)} اليوم من ضمن لجنة التصحيح – ${w.g.level}: ${w.g.subject}. عند الحفظ تنتقل إلى اللجنة وتُحذف من لجنة التصحيح.`;
         if (w.k === 'both') note = `${short(n)} اليوم من ضمن الاحتياط ولجنة التصحيح – ${w.g.level}. عند الحفظ تنتقل إلى اللجنة وتُحذف منهما.`;
-        body.innerHTML = head('٥ · تأكيد التعديل') + crumb + `<div class="cf"><p>سيتم وضع <b>${esc(short(n))}</b> (${esc(roleOf(n))}) في <b>لجنة ${c.no}</b> – ${e.slot ? 'المراقِبة الثانية' : 'المراقِبة الأولى'}${prev ? ` بدلًا من <b>${esc(short(prev))}</b>` : ''}.</p>
+        body.innerHTML = head('٥ · تأكيد التعديل') + crumb + `<div class="cf"><p>سيتم وضع <b>${esc(short(n))}</b> (${esc(roleOf(n))}) في <b>لجنة ${c.disp || c.no}</b> – ${e.slot ? 'المراقِبة الثانية' : 'المراقِبة الأولى'}${prev ? ` بدلًا من <b>${esc(short(prev))}</b>` : ''}.</p>
           ${note ? `<p class="war">${esc(note)}</p>` : ''}<p style="color:var(--mut);font-size:13px">لن يتغير شيء قبل الضغط على «حفظ».</p>
           <div class="acts"><button class="ebtn pr" data-save="set">${ic('check')}حفظ</button><button class="ebtn" data-cancel="1">إلغاء</button></div></div>`;
         return;
       }
       if (e.s === 'delc') {
         const prev = (c.inv[e.slot] || {}).name;
-        body.innerHTML = head('تأكيد الحذف') + crumb + `<div class="cf"><p>سيتم حذف <b>${esc(short(prev))}</b> من <b>لجنة ${c.no}</b>، وتصبح المراقبة «بانتظار التعيين».</p><p style="color:var(--mut);font-size:13px">لن يتغير شيء قبل الضغط على «حفظ».</p>
+        body.innerHTML = head('تأكيد الحذف') + crumb + `<div class="cf"><p>سيتم حذف <b>${esc(short(prev))}</b> من <b>لجنة ${c.disp || c.no}</b>، وتصبح المراقبة «بانتظار التعيين».</p><p style="color:var(--mut);font-size:13px">لن يتغير شيء قبل الضغط على «حفظ».</p>
           <div class="acts"><button class="ebtn dg pr" data-save="del">${ic('trash')}حفظ</button><button class="ebtn" data-cancel="1">إلغاء</button></div></div>`;
       }
     }
@@ -634,8 +636,8 @@
       else if (t.dataset.pk) {
         const n = t.dataset.pk, c = s.committees.find(c => c.no === ed.no), cur = (c.inv[ed.slot] || {}).name, w = where(s, n), bad = ruleBad(s, c, ed.slot, n);
         if (n === cur) return;
-        if (w.k === 'com') { await info(`المعلمة ${short(n)} مراقبة في لجنة ${w.c.no} اليوم، احذفيها من لجنتها أولًا`); return; }
-        if (bad) { await info(`لا يمكن وضع ${short(n)} في لجنة ${c.no}: ${bad}`); return; }
+        if (w.k === 'com') { await info(`المعلمة ${short(n)} مراقبة في لجنة ${w.c.disp || w.c.no} اليوم، احذفيها من لجنتها أولًا`); return; }
+        if (bad) { await info(`لا يمكن وضع ${short(n)} في لجنة ${c.disp || c.no}: ${bad}`); return; }
         ed.name = n; ed.s = 'conf'; render(); body.scrollTop = 0;
       }
       else if (t.dataset.del) { ed.s = 'delc'; render(); }
@@ -649,7 +651,7 @@
       }
       else if (t.dataset.rv) {
         const o = st.ops.find(o => o.id === t.dataset.rv); if (!o) return;
-        if (await ask(`استرجاع التعديل: لجنة ${o.no} — ${o.t === 'set' ? short(o.name) : 'حذف ' + short(o.prev)}؟ تعود اللجنة كما كانت قبله.`, 'حفظ', 'إلغاء')) {
+        if (await ask(`استرجاع التعديل: لجنة ${DN(o.no)} — ${o.t === 'set' ? short(o.name) : 'حذف ' + short(o.prev)}؟ تعود اللجنة كما كانت قبله.`, 'حفظ', 'إلغاء')) {
           await send({ action: 'op', date: day, op: JSON.stringify({ id: opId(), date: day, t: 'undo', target: o.id, at: stampTxt() }), pin: PIN }); render(); G.toast('تم الاسترجاع', true);
         }
       }

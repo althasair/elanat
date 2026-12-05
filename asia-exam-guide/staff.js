@@ -184,6 +184,12 @@
       }
       stamp = new Date(); apply();
     }
+    async function unCheck(n) {
+      const times = (st.rows[day] || []).filter(p => p.name === n).map(p => p.time);
+      if (local) return send({ action: 'undo', date: day, name: n });
+      await send({ action: 'op', date: day, op: JSON.stringify({ id: opId(), date: day, t: 'unin', name: n, times, at: stampTxt() }), pin: PIN });
+      G.toast('تم إلغاء الحضور', true);
+    }
     async function send(q) {
       if (local) {
         const rows = LS.get('inv-rows', {}), ops = LS.get('inv-ops', []), locks = LS.get('inv-locks', {});
@@ -219,7 +225,9 @@
     }
     function apply() { DAYS.forEach(d => { const e = effective(d.date); if (e) { d.committees = e.committees; d.reserve = e.reserve; d.correctors = e.correctors; } }); }
     const sheet = () => DAYS.find(d => d.date === day);
-    const rows = () => st.rows[day] || [];
+    /* إلغاء الحضور يُحفظ كتعديل إداري (unin) لأن تاريخ الجدول يصل بصيغة لا تطابقها عملية الحذف في Apps Script */
+    const unins = d => { const U = undone(); return st.ops.filter(o => o.t === 'unin' && o.date === d && !U.has(o.id)); };
+    const rows = () => { const X = unins(day); return (st.rows[day] || []).filter(p => !X.some(o => o.name === p.name && (o.times || []).includes(p.time))); };
     const isIn = n => rows().find(p => p.name === n);
 
     /* ---------- القفل اليومي ---------- */
@@ -461,7 +469,7 @@
       const res = showNaql ? `<section class="blk" style="--c:#8a6a1c"><div class="bh"><b>الاحتياط</b><small>${resL.length ? `حضرت ${resL.filter(r => isIn(r.name)).length} من ${resL.length}` : 'لا يوجد احتياط في كشف هذا اليوم'}</small></div>${resL.length ? `<div class="cm">${resL.map(r => line({ name: r.name, role: roleOf(r.name), sub: 'احتياط' + (r.level ? ' – ' + r.level : '') })).join('')}</div>` : ''}</section>` : '';
       const corL = showNaql ? (s.correctors || []).filter(g => g.names.length) : [];
       const cor = corL.length ? `<section class="blk" style="--c:#6d1a36"><div class="bh"><b>لجنة التصحيح</b><small>مفرّغات للتصحيح هذا اليوم</small></div>${corL.map(g => `<div class="cm"><div class="ch"><b>${esc(g.level)}</b><small>${esc(g.subject)}</small></div>${g.names.map(x => line({ name: x.name, role: roleOf(x.name), sub: 'تصحيح' })).join('')}</div>`).join('')}</section>` : '';
-      const U = undone(), myOps = st.ops.filter(o => o.date === s.date && o.t !== 'undo');
+      const U = undone(), myOps = st.ops.filter(o => o.date === s.date && o.t !== 'undo' && o.t !== 'unin');
       const opTxt = o => o.t === 'set' ? `لجنة ${DN(o.no)} (${o.slot ? 'الثانية' : 'الأولى'}): ${short(o.name)}${o.prev ? ` بدل ${short(o.prev)}` : ''}` : `لجنة ${DN(o.no)} (${o.slot ? 'الثانية' : 'الأولى'}): حذف ${short(o.prev || '')}`;
       const log = admin && myOps.length ? `<div class="log"><h3>سجل تعديلات هذا اليوم</h3><ul>${myOps.map(o => `<li class="${U.has(o.id) ? 'rv' : ''}"><span>${esc(opTxt(o))}<br><small style="color:var(--mut)">${esc(o.at || '')}</small></span>${U.has(o.id) ? '<small>تم الاسترجاع</small>' : `<button class="ebtn" data-rv="${esc(o.id)}">${ic('undo')}استرجاع</button>`}</li>`).join('')}</ul></div>` : '';
       const mode = lockMode(s.date);
@@ -666,8 +674,8 @@
       else if (t.classList.contains('ln2')) {
         if (!admin) { G.toast('للإدارة فقط — اضغطي «تعديل المراقبات»', false); return; }
         const n = t.dataset.n;
-        if (t.dataset.no && t.dataset.no !== '') { ed = { s: 'grp', no: +t.dataset.no, slot: +t.dataset.sl, direct: true }; if (n) { const inn = isIn(n); if (await ask(inn ? `إلغاء تسجيل حضور «${short(n)}»؟` : `تسجيل حضور «${short(n)}» يدويًا؟`, inn ? 'إلغاء الحضور' : 'تسجيل الحضور', 'تغيير المراقبة')) { ed = null; await send({ action: inn ? 'undo' : 'in', date: day, name: n, time: hm(new Date()) }); render(); return; } } ed.s = 'grp'; render(); body.scrollTop = 0; return; }
-        if (n) { const inn = isIn(n); if (await ask(inn ? `إلغاء تسجيل حضور «${short(n)}»؟` : `تسجيل حضور «${short(n)}» يدويًا؟`, 'حفظ', 'إلغاء')) { await send({ action: inn ? 'undo' : 'in', date: day, name: n, time: hm(new Date()) }); render(); } }
+        if (t.dataset.no && t.dataset.no !== '') { ed = { s: 'grp', no: +t.dataset.no, slot: +t.dataset.sl, direct: true }; if (n) { const inn = isIn(n); if (await ask(inn ? `إلغاء تسجيل حضور «${short(n)}»؟` : `تسجيل حضور «${short(n)}» يدويًا؟`, inn ? 'إلغاء الحضور' : 'تسجيل الحضور', 'تغيير المراقبة')) { ed = null; await (inn ? unCheck(n) : send({ action: 'in', date: day, name: n, time: hm(new Date()) })); render(); return; } } ed.s = 'grp'; render(); body.scrollTop = 0; return; }
+        if (n) { const inn = isIn(n); if (await ask(inn ? `إلغاء تسجيل حضور «${short(n)}»؟` : `تسجيل حضور «${short(n)}» يدويًا؟`, 'حفظ', 'إلغاء')) { await (inn ? unCheck(n) : send({ action: 'in', date: day, name: n, time: hm(new Date()) })); render(); } }
       }
     });
     $('#stDate').addEventListener('change', async e => { if (e.target.id === 'stDay') { day = e.target.value; view = { s: 'home' }; ed = null; await refresh(); render(); } });

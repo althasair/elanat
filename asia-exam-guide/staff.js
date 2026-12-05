@@ -225,7 +225,8 @@
     /* ---------- القفل اليومي ---------- */
     const lockMode = d => st.locks[d] || 'auto';
     const opensAt = d => new Date(d + 'T06:00:00');
-    const isOpen = d => { const m = lockMode(d); return m === 'open' || (m === 'auto' && new Date() >= opensAt(d)); };
+    // nothing opens before 6:00 on the exam day; «إبقاء مغلقًا» can still keep a day closed after that
+    const isOpen = d => { const m = lockMode(d); return m !== 'closed' && new Date() >= opensAt(d); };
     window.INV_OK = d => admin || isOpen(d);
 
     /* ---------- المهام في اليوم ---------- */

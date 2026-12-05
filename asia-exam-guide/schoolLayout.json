@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "2026-12-05.11",
+  "version": "2026-12-05.12",
   "title": "دليلكِ إلى لجنتكِ الاختبارية",
   "school": "مدرسة الشيماء الثانوية للبنات",
   "country": "قطر",
@@ -210,16 +210,34 @@
    "icon": "leaf",
    "committees": [
     {
-     "no": 11,
+     "no": 1,
      "level": 12,
      "track": null,
-     "supervisor": "مرام القديري"
+     "supervisor": "هنادي بوهندي"
     },
     {
-     "no": 12,
+     "no": 2,
      "level": 12,
      "track": null,
-     "supervisor": "مرام القديري"
+     "supervisor": "هنادي بوهندي"
+    },
+    {
+     "no": 3,
+     "level": 12,
+     "track": null,
+     "supervisor": "هنادي بوهندي"
+    },
+    {
+     "no": 4,
+     "level": 12,
+     "track": null,
+     "supervisor": "هنادي بوهندي"
+    },
+    {
+     "no": 5,
+     "level": 12,
+     "track": null,
+     "supervisor": "هنادي بوهندي"
     }
    ],
    "info": "الدور العلوي — الجهة الأمامية، فوق المقصف مباشرة.",
@@ -271,13 +289,6 @@
      "track": "علمي وأدبي",
      "trackCheck": true,
      "supervisor": "هالة البيرم"
-    },
-    {
-     "no": 10,
-     "level": 12,
-     "track": "علمي وأدبي",
-     "trackCheck": true,
-     "supervisor": "هالة البيرم"
     }
    ],
    "info": "الدور العلوي — منتصف الجهة الأمامية، فوق قسم قيمي مباشرة.",
@@ -303,34 +314,22 @@
    "icon": "chart",
    "committees": [
     {
-     "no": 1,
+     "no": 10,
      "level": 12,
      "track": null,
-     "supervisor": "هنادي بوهندي"
+     "supervisor": "مرام القديري"
     },
     {
-     "no": 2,
+     "no": 11,
      "level": 12,
      "track": null,
-     "supervisor": "هنادي بوهندي"
+     "supervisor": "مرام القديري"
     },
     {
-     "no": 3,
+     "no": 12,
      "level": 12,
      "track": null,
-     "supervisor": "هنادي بوهندي"
-    },
-    {
-     "no": 4,
-     "level": 12,
-     "track": null,
-     "supervisor": "هنادي بوهندي"
-    },
-    {
-     "no": 5,
-     "level": 12,
-     "track": null,
-     "supervisor": "هنادي بوهندي"
+     "supervisor": "مرام القديري"
     }
    ],
    "info": "الدور العلوي — يمين الجهة الأمامية، فوق قسم الخزامى مباشرة.",
@@ -545,8 +544,8 @@
       "grp": "naql"
      },
      {
-      "name": "قسم الأدعم",
-      "section": "adaam",
+      "name": "قسم السدرة",
+      "section": "sidra",
       "from": 1,
       "to": 5,
       "sir": [
@@ -575,8 +574,8 @@
       "grp": "than"
      },
      {
-      "name": "قسم السدرة",
-      "section": "sidra",
+      "name": "قسم الأدعم",
+      "section": "adaam",
       "from": 10,
       "to": 12,
       "sir": [
@@ -1205,8 +1204,8 @@
       "grp": "naql"
      },
      {
-      "name": "قسم الأدعم",
-      "section": "adaam",
+      "name": "قسم السدرة",
+      "section": "sidra",
       "from": 1,
       "to": 5,
       "sir": [
@@ -1235,8 +1234,8 @@
       "grp": "than"
      },
      {
-      "name": "قسم السدرة",
-      "section": "sidra",
+      "name": "قسم الأدعم",
+      "section": "adaam",
       "from": 10,
       "to": 12,
       "sir": [
@@ -1914,8 +1913,8 @@
       "grp": "naql"
      },
      {
-      "name": "قسم الأدعم",
-      "section": "adaam",
+      "name": "قسم السدرة",
+      "section": "sidra",
       "from": 1,
       "to": 5,
       "sir": [
@@ -1944,8 +1943,8 @@
       "grp": "than"
      },
      {
-      "name": "قسم السدرة",
-      "section": "sidra",
+      "name": "قسم الأدعم",
+      "section": "adaam",
       "from": 10,
       "to": 12,
       "sir": [
@@ -2600,8 +2599,8 @@
       "grp": "naql"
      },
      {
-      "name": "قسم الأدعم",
-      "section": "adaam",
+      "name": "قسم السدرة",
+      "section": "sidra",
       "from": 1,
       "to": 5,
       "sir": [
@@ -2630,8 +2629,8 @@
       "grp": "than"
      },
      {
-      "name": "قسم السدرة",
-      "section": "sidra",
+      "name": "قسم الأدعم",
+      "section": "adaam",
       "from": 10,
       "to": 12,
       "sir": [
@@ -3287,8 +3286,8 @@
       "grp": "naql"
      },
      {
-      "name": "قسم الأدعم",
-      "section": "adaam",
+      "name": "قسم السدرة",
+      "section": "sidra",
       "from": 1,
       "to": 5,
       "sir": [
@@ -3317,8 +3316,8 @@
       "grp": "than"
      },
      {
-      "name": "قسم السدرة",
-      "section": "sidra",
+      "name": "قسم الأدعم",
+      "section": "adaam",
       "from": 10,
       "to": 12,
       "sir": [
@@ -3994,8 +3993,8 @@
       "grp": "naql"
      },
      {
-      "name": "قسم الأدعم",
-      "section": "adaam",
+      "name": "قسم السدرة",
+      "section": "sidra",
       "from": 1,
       "to": 5,
       "sir": [
@@ -4024,8 +4023,8 @@
       "grp": "than"
      },
      {
-      "name": "قسم السدرة",
-      "section": "sidra",
+      "name": "قسم الأدعم",
+      "section": "adaam",
       "from": 10,
       "to": 12,
       "sir": [
@@ -4680,8 +4679,8 @@
       "grp": "naql"
      },
      {
-      "name": "قسم الأدعم",
-      "section": "adaam",
+      "name": "قسم السدرة",
+      "section": "sidra",
       "from": 1,
       "to": 5,
       "sir": [
@@ -4710,8 +4709,8 @@
       "grp": "than"
      },
      {
-      "name": "قسم السدرة",
-      "section": "sidra",
+      "name": "قسم الأدعم",
+      "section": "adaam",
       "from": 10,
       "to": 12,
       "sir": [
@@ -5374,8 +5373,8 @@
       "grp": "naql"
      },
      {
-      "name": "قسم الأدعم",
-      "section": "adaam",
+      "name": "قسم السدرة",
+      "section": "sidra",
       "from": 1,
       "to": 5,
       "sir": [
@@ -5404,8 +5403,8 @@
       "grp": "than"
      },
      {
-      "name": "قسم السدرة",
-      "section": "sidra",
+      "name": "قسم الأدعم",
+      "section": "adaam",
       "from": 10,
       "to": 12,
       "sir": [

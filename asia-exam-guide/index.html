@@ -197,6 +197,16 @@ body.stOn #labels,body.stOn #ptr,body.stOn #compass{visibility:hidden}
 #welcome{position:fixed;inset:0;z-index:30;overflow:auto;background:radial-gradient(ellipse at 50% 28%,#8a2a4f 0%,#5a1530 55%,#3a0d1f 100%);color:var(--iv);transition:opacity .5s;-webkit-overflow-scrolling:touch}
 #welcome::before{content:"";position:fixed;inset:10px;border:1px solid rgba(226,204,148,.28);border-radius:22px;pointer-events:none}
 #welcome.off{opacity:0;pointer-events:none}
+#splash{position:fixed;inset:0;z-index:60;background:#2a0710 url("img/splash.webp") center/cover no-repeat;display:flex;align-items:flex-start;justify-content:center;transition:opacity .7s ease,visibility .7s}
+#splash.off{opacity:0;visibility:hidden;pointer-events:none}
+#spGo{position:absolute;top:51%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;padding:6px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#spGo .kc{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,rgba(90,21,48,.75),rgba(30,5,12,.85));border:1.6px solid #d6b264;box-shadow:0 0 0 6px rgba(214,178,100,.12),0 0 28px rgba(214,178,100,.45);animation:kPulse 2.4s ease-in-out infinite}
+#spGo .kc svg{width:46px;height:46px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));transition:transform .5s}
+#spGo:active .kc svg,#splash.off .kc svg{transform:rotate(90deg)}
+#spGo .kt{font:700 13.5px Tajawal,sans-serif;color:#f1dfae;letter-spacing:.3px;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+@keyframes kPulse{0%,100%{box-shadow:0 0 0 6px rgba(214,178,100,.12),0 0 22px rgba(214,178,100,.35)}50%{box-shadow:0 0 0 10px rgba(214,178,100,.06),0 0 36px rgba(214,178,100,.6)}}
+@media (prefers-reduced-motion:reduce){#spGo .kc{animation:none}}
+
 .wl3{min-height:100%;display:flex;flex-direction:column;align-items:center;padding:calc(30px + env(safe-area-inset-top)) 20px calc(18px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto}
 .wc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%}
 .wc .lg{width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 12px 22px rgba(0,0,0,.35));animation:lgIn .9s cubic-bezier(.2,1.2,.3,1)}
@@ -500,6 +510,13 @@ header{position:fixed;top:0;inset-inline:0;display:flex;align-items:center;gap:1
 <div id="badge"></div>
 <div id="hint">اسحبي للتدوير · قرّبي بإصبعين أو بالعجلة · اضغطي على أي قسم</div>
 
+<section id="splash" role="dialog" aria-label="مرحبًا بكِ">
+  <button id="spGo" aria-label="اضغطي للدخول">
+    <span class="kc"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e3a6"/><stop offset=".55" stop-color="#d6b264"/><stop offset="1" stop-color="#9c7630"/></linearGradient></defs>
+      <g transform="rotate(-45 32 32)"><circle cx="32" cy="15" r="10.5" fill="none" stroke="url(#kg)" stroke-width="5"/><circle cx="32" cy="15" r="3.2" fill="url(#kg)"/><rect x="29.5" y="24" width="5" height="32" rx="2" fill="url(#kg)"/><rect x="34" y="44" width="8" height="4.4" rx="1.2" fill="url(#kg)"/><rect x="34" y="51" width="6" height="4.4" rx="1.2" fill="url(#kg)"/></g></svg></span>
+    <span class="kt">اضغطي هنا للدخول</span>
+  </button>
+</section>
 <section id="welcome">
   <div class="wl3">
     <div class="wc">
@@ -547,5 +564,10 @@ header{position:fixed;top:0;inset-inline:0;display:flex;align-items:center;gap:1
 <script src="app.js"></script>
 <script src="staff.js"></script>
 <script src="photo.js"></script>
+<script>
+(function(){var sp=document.getElementById('splash');if(!sp)return;
+if(location.hash&&location.hash.length>1){sp.remove();return;}
+document.getElementById('spGo').addEventListener('click',function(){sp.classList.add('off');setTimeout(function(){sp.remove();},800);});})();
+</script>
 </body>
 </html>

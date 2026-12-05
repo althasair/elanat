@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "2026-12-05.12",
+  "version": "2026-12-05.13",
   "title": "دليلكِ إلى لجنتكِ الاختبارية",
   "school": "مدرسة الشيماء الثانوية للبنات",
   "country": "قطر",
@@ -78,7 +78,7 @@
    "color": "#d9822b",
    "icon": "cup",
    "committees": [],
-   "info": "على يسار الطالبة عند تقدّمها من الاستقبال نحو الساحة. يقع أسفل قسم السدرة مباشرة.",
+   "info": "على يسار الطالبة عند تقدّمها من الاستقبال نحو الساحة. يقع أسفل قسم الأدعم مباشرة.",
    "route": null
   },
   {
@@ -187,14 +187,14 @@
      "supervisor": "مريم المطوع"
     }
    ],
-   "info": "على يمين الطالبة عند تقدّمها نحو الساحة، أسفل قسم الأدعم مباشرة.",
+   "info": "على يمين الطالبة عند تقدّمها نحو الساحة، أسفل قسم السدرة مباشرة.",
    "route": null,
    "image": "img/khuzama.webp"
   },
   {
    "id": "sidra",
-   "name": "قسم السدرة",
-   "short": "السدرة",
+   "name": "قسم الأدعم",
+   "short": "الأدعم",
    "type": "section",
    "floor": "upper",
    "side": "front",
@@ -206,38 +206,26 @@
     "w": 10,
     "d": 8
    },
-   "color": "#3f7d3a",
-   "icon": "leaf",
+   "color": "#8a1f3d",
+   "icon": "chart",
    "committees": [
     {
-     "no": 1,
+     "no": 10,
      "level": 12,
      "track": null,
-     "supervisor": "هنادي بوهندي"
+     "supervisor": "مرام القديري"
     },
     {
-     "no": 2,
+     "no": 11,
      "level": 12,
      "track": null,
-     "supervisor": "هنادي بوهندي"
+     "supervisor": "مرام القديري"
     },
     {
-     "no": 3,
+     "no": 12,
      "level": 12,
      "track": null,
-     "supervisor": "هنادي بوهندي"
-    },
-    {
-     "no": 4,
-     "level": 12,
-     "track": null,
-     "supervisor": "هنادي بوهندي"
-    },
-    {
-     "no": 5,
-     "level": 12,
-     "track": null,
-     "supervisor": "هنادي بوهندي"
+     "supervisor": "مرام القديري"
     }
    ],
    "info": "الدور العلوي — الجهة الأمامية، فوق المقصف مباشرة.",
@@ -297,8 +285,8 @@
   },
   {
    "id": "adaam",
-   "name": "قسم الأدعم",
-   "short": "الأدعم",
+   "name": "قسم السدرة",
+   "short": "السدرة",
    "type": "section",
    "floor": "upper",
    "side": "front",
@@ -310,26 +298,38 @@
     "w": 10,
     "d": 8
    },
-   "color": "#8a1f3d",
-   "icon": "chart",
+   "color": "#3f7d3a",
+   "icon": "leaf",
    "committees": [
     {
-     "no": 10,
+     "no": 1,
      "level": 12,
      "track": null,
-     "supervisor": "مرام القديري"
+     "supervisor": "هنادي بوهندي"
     },
     {
-     "no": 11,
+     "no": 2,
      "level": 12,
      "track": null,
-     "supervisor": "مرام القديري"
+     "supervisor": "هنادي بوهندي"
     },
     {
-     "no": 12,
+     "no": 3,
      "level": 12,
      "track": null,
-     "supervisor": "مرام القديري"
+     "supervisor": "هنادي بوهندي"
+    },
+    {
+     "no": 4,
+     "level": 12,
+     "track": null,
+     "supervisor": "هنادي بوهندي"
+    },
+    {
+     "no": 5,
+     "level": 12,
+     "track": null,
+     "supervisor": "هنادي بوهندي"
     }
    ],
    "info": "الدور العلوي — يمين الجهة الأمامية، فوق قسم الخزامى مباشرة.",
@@ -430,7 +430,7 @@
    "name": "مقر فتح صناديق الاختبارات ومتابعة سير اختبارات الثانوية العامة",
    "short": "فتح الصناديق",
    "note": "لجنة الثانوية العامة — استلام وتسليم. مقرها صف داخل قسم السدرة؛ يُحدَّد الصف بعينه لاحقًا.",
-   "location": "sidra"
+   "location": "adaam"
   },
   {
    "id": "gym",
@@ -545,7 +545,7 @@
      },
      {
       "name": "قسم السدرة",
-      "section": "sidra",
+      "section": "adaam",
       "from": 1,
       "to": 5,
       "sir": [
@@ -575,7 +575,7 @@
      },
      {
       "name": "قسم الأدعم",
-      "section": "adaam",
+      "section": "sidra",
       "from": 10,
       "to": 12,
       "sir": [
@@ -1205,7 +1205,7 @@
      },
      {
       "name": "قسم السدرة",
-      "section": "sidra",
+      "section": "adaam",
       "from": 1,
       "to": 5,
       "sir": [
@@ -1235,7 +1235,7 @@
      },
      {
       "name": "قسم الأدعم",
-      "section": "adaam",
+      "section": "sidra",
       "from": 10,
       "to": 12,
       "sir": [
@@ -1914,7 +1914,7 @@
      },
      {
       "name": "قسم السدرة",
-      "section": "sidra",
+      "section": "adaam",
       "from": 1,
       "to": 5,
       "sir": [
@@ -1944,7 +1944,7 @@
      },
      {
       "name": "قسم الأدعم",
-      "section": "adaam",
+      "section": "sidra",
       "from": 10,
       "to": 12,
       "sir": [
@@ -2600,7 +2600,7 @@
      },
      {
       "name": "قسم السدرة",
-      "section": "sidra",
+      "section": "adaam",
       "from": 1,
       "to": 5,
       "sir": [
@@ -2630,7 +2630,7 @@
      },
      {
       "name": "قسم الأدعم",
-      "section": "adaam",
+      "section": "sidra",
       "from": 10,
       "to": 12,
       "sir": [
@@ -3287,7 +3287,7 @@
      },
      {
       "name": "قسم السدرة",
-      "section": "sidra",
+      "section": "adaam",
       "from": 1,
       "to": 5,
       "sir": [
@@ -3317,7 +3317,7 @@
      },
      {
       "name": "قسم الأدعم",
-      "section": "adaam",
+      "section": "sidra",
       "from": 10,
       "to": 12,
       "sir": [
@@ -3994,7 +3994,7 @@
      },
      {
       "name": "قسم السدرة",
-      "section": "sidra",
+      "section": "adaam",
       "from": 1,
       "to": 5,
       "sir": [
@@ -4024,7 +4024,7 @@
      },
      {
       "name": "قسم الأدعم",
-      "section": "adaam",
+      "section": "sidra",
       "from": 10,
       "to": 12,
       "sir": [
@@ -4680,7 +4680,7 @@
      },
      {
       "name": "قسم السدرة",
-      "section": "sidra",
+      "section": "adaam",
       "from": 1,
       "to": 5,
       "sir": [
@@ -4710,7 +4710,7 @@
      },
      {
       "name": "قسم الأدعم",
-      "section": "adaam",
+      "section": "sidra",
       "from": 10,
       "to": 12,
       "sir": [
@@ -5374,7 +5374,7 @@
      },
      {
       "name": "قسم السدرة",
-      "section": "sidra",
+      "section": "adaam",
       "from": 1,
       "to": 5,
       "sir": [
@@ -5404,7 +5404,7 @@
      },
      {
       "name": "قسم الأدعم",
-      "section": "adaam",
+      "section": "sidra",
       "from": 10,
       "to": 12,
       "sir": [

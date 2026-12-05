@@ -897,7 +897,9 @@
   function todayHTML(no) {
     const c = no && sheetCom(no);
     if (!c) return '';
-    return `<div class="today"><em>اليوم</em><span>${icon('book', 2)}<b>${esc(c.subject)}</b> · ${esc(c.class)}</span><span>${esc(c.sheet.time || '')}</span><span>${icon('eye', 2)}المراقِبات: <b>${esc(c.inv.map(x => x.name).join('، '))}</b></span></div>`;
+    // invigilator names stay hidden until check-in opens (6:00 on the exam day, or as the admin set it)
+    const okInv = window.INV_OK ? window.INV_OK(c.sheet.date) : new Date() >= new Date(c.sheet.date + 'T06:00:00');
+    return `<div class="today"><em>اليوم</em><span>${icon('book', 2)}<b>${esc(c.subject)}</b> · ${esc(c.class)}</span><span>${esc(c.sheet.time || '')}</span>${okInv ? `<span>${icon('eye', 2)}المراقِبات: <b>${esc(c.inv.map(x => x.name).join('، '))}</b></span>` : ''}</div>`;
   }
 
 

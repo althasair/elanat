@@ -170,13 +170,16 @@
     let st = { rows: {}, ops: [], locks: {} }, stamp = new Date(), net = true, netErr = '', rawLocks = '';
     /* مفاتيح التاريخ قد تصل من الجدول كتاريخ كامل بدل YYYY-MM-DD — نوحّدها */
     const dkey = k => { if (/^\d{4}-\d{2}-\d{2}$/.test(k)) return k; const d = new Date(k); if (isNaN(d)) return k; const q = new Date(d.getTime() + 3 * 3600e3); return q.toISOString().slice(0, 10); };
+    /* الوقت قد يصل من الجدول كتاريخ كامل مثل «Sat Dec 30 1899 08:18:00 …» — نأخذ الساعة والدقيقة فقط */
+    const tfix = t => { t = String(t || ''); if (/^\d{1,2}:\d{2}$/.test(t)) return t; const m = t.match(/(\d{1,2}):(\d{2})(?::\d{2})?/); return m ? `${m[1].padStart(2, '0')}:${m[2]}` : t; };
+    const normRows = o => { Object.keys(o).forEach(k => { o[k] = (o[k] || []).map(p => ({ ...p, time: tfix(p.time) })); }); return o; };
     const normKeys = o => { const out = {}; Object.keys(o || {}).forEach(k => { const n = dkey(k); out[n] = Array.isArray(o[k]) && Array.isArray(out[n]) ? out[n].concat(o[k]) : o[k]; }); return out; };
     const LS = { get: (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
     const api = q => fetch(D.meta.api + '?' + new URLSearchParams(q), { cache: 'no-store' }).then(r => r.text()).then(t => { try { return JSON.parse(t); } catch (e) { throw new Error('رابط Apps Script لا يعطي بيانات — تأكدي أن Who has access = Anyone'); } });
     async function refresh() {
       if (local) st = { rows: LS.get('inv-rows', {}), ops: LS.get('inv-ops', []), locks: LS.get('inv-locks', {}) };
       else {
-        try { const r = await api({ action: 'state' }); if (r && r.error) throw new Error(r.error); rawLocks = JSON.stringify(r.locks || {}); st = { rows: normKeys(r.rows), ops: r.ops || [], locks: normKeys(r.locks) }; net = true; netErr = ''; }
+        try { const r = await api({ action: 'state' }); if (r && r.error) throw new Error(r.error); rawLocks = JSON.stringify(r.locks || {}); st = { rows: normRows(normKeys(r.rows)), ops: r.ops || [], locks: normKeys(r.locks) }; net = true; netErr = ''; }
         catch (e) { net = false; netErr = (e && e.message) || String(e); G.toast('تعذّر الاتصال — أعيدي المحاولة', false); }
       }
       stamp = new Date(); apply();

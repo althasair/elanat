@@ -522,7 +522,7 @@
       const crumb = e.no ? `<p class="crumb">لجنة ${DN(e.no)}${e.slot != null ? ` · ${e.slot ? 'المراقِبة الثانية' : 'المراقِبة الأولى'}` : ''}${e.grpSel ? ' · ' + esc(e.grpSel.label) : ''}</p>` : '';
       if (e.s === 'com') {
         const g = k => s.committees.filter(c => c.grp === k && !c.none);
-        body.innerHTML = head('١ · اختاري رقم اللجنة') + `<div class="cmg"><h4>الثانوية العامة</h4>${g('than').map(c => `<button data-cn="${c.no}">${c.disp || c.no}</button>`).join('')}<h4>العاشر والحادي عشر</h4>${g('naql').map(c => `<button data-cn="${c.no}">${c.disp || c.no}</button>`).join('')}</div>`;
+        body.innerHTML = head('١ · اختاري رقم اللجنة') + `<div class="cmg"><h4>الثانوية العامة</h4>${g('than').map(c => `<button data-cn="${c.no}">${c.disp ? c.disp.split(' ')[0] : c.no}</button>`).join('')}<h4>العاشر والحادي عشر</h4>${g('naql').map(c => `<button data-cn="${c.no}">${c.disp || c.no}</button>`).join('')}</div>`;
         return;
       }
       const c = s.committees.find(c => c.no === e.no);

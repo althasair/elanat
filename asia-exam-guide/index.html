@@ -211,7 +211,16 @@ body.stOn #labels,body.stOn #ptr,body.stOn #compass{visibility:hidden}
 .wc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%}
 .wc .lg{width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 12px 22px rgba(0,0,0,.35));animation:lgIn .9s cubic-bezier(.2,1.2,.3,1)}
 #welcome .wl3{position:relative;z-index:1}
-/*WELBG*/
+@font-face{font-family:Marhey;src:url("fonts/Marhey.ttf") format("truetype");font-weight:300 700;font-display:swap}
+#welcome{background:linear-gradient(180deg,rgba(18,4,9,.30) 0%,rgba(18,4,9,.55) 45%,rgba(18,4,9,.86) 100%),url("img/theme-bg.webp") center/cover no-repeat #2a0710!important}
+#welcome .wc .lg{width:104px!important;height:104px!important}
+#welcome .wc .sc{font-family:Marhey,Tajawal,sans-serif;font-weight:500;font-size:14px}
+#welcome .wc h2{font-family:Marhey,Tajawal,sans-serif;font-weight:600;font-size:clamp(22px,6vw,32px)}
+#welcome .wc .tg{font-family:Marhey,Tajawal,sans-serif;font-weight:500;font-size:17px}
+#welcome .wc .go{font-family:Marhey,Tajawal,sans-serif;font-weight:600;font-size:16px;min-height:52px}
+#welcome .wlinks button{font-family:Marhey,Tajawal,sans-serif;font-weight:500;font-size:13px}
+#welcome .wday .wd{font-family:Marhey,Tajawal,sans-serif;font-weight:600;font-size:15.5px}
+#welcome .wday .lvr{font-size:14px}
 .orn{color:#81D8D0!important}.orn i{background:linear-gradient(90deg,transparent,#81D8D0,var(--g),transparent)!important}
 .wday{border-color:rgba(129,216,208,.45)!important;box-shadow:inset 0 0 0 1px rgba(29,47,92,.35)}
 .blogo{width:40px;height:40px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}

@@ -288,6 +288,7 @@
 
     function render() {
       $('#stTabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+      $('#stTabs').hidden = !(admin || tab === 'board');
       const s = sheet();
       const notes = [];
       if (local) notes.push('وضع التجربة: الحضور والتعديلات تُحفظ على هذا الجهاز فقط حتى يُربط الدليل بجدول Google');
@@ -687,6 +688,10 @@
     $('#bStaff').onclick = () => open('in');
     $('#wStaff').onclick = () => open('in', true);
     $('#wPanel').onclick = () => open('board', true);
+    // hidden entry to the control board: tap the portal title 5 times quickly
+    { let n = 0, tm = null; const h1 = document.querySelector('#staff .sth h1');
+      if (h1) h1.addEventListener('click', async () => { n++; clearTimeout(tm); tm = setTimeout(() => { n = 0; }, 2500);
+        if (n >= 5) { n = 0; tab = 'board'; ed = null; await refresh(); render(); } }); }
     const wt = $('#wToday'), sh0 = sheet();
     if (wt) wt.innerHTML = sh0 ? todayHTML(sh0) : '<div class="wd"><em>اليوم</em>لا يوجد اختبار مُدخل لهذا اليوم</div>';
     refresh();

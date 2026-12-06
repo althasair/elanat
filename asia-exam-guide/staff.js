@@ -417,7 +417,7 @@
         body.innerHTML = head + `<button class="bk" data-back="home">${ic('back')}رجوع</button><p class="or">١ · اختاري قسمكِ</p><div class="deps">${ds.map(({ d, n }) => `<button class="dep" data-d="${d.id}"><span class="di">${depIcon(d)}</span><b>${esc(d.name)}</b><small>${n}</small></button>`).join('')}${other.length ? `<button class="dep" data-d="other"><span class="di">${ic('user')}</span><b>أخرى</b><small>${other.length}</small></button>` : ''}</div>`;
       } else if (v.s === 'dep') {
         const d = DEPS.find(d => d.id === v.dep) || { name: 'أخرى', icon: 'user' };
-        const mine = home.filter(p => v.dep === 'other' ? !staffOf(p.name) : (staffOf(p.name) || {}).dept === v.dep);
+        const mine = home.filter(p => v.dep === 'other' ? (!staffOf(p.name) || staffOf(p.name).dept === 'other') : (staffOf(p.name) || {}).dept === v.dep);
         body.innerHTML = head + `<button class="bk" data-back="pick">${ic('back')}<span class="di sm">${depIcon(d)}</span>${esc(d.name)}</button><p class="or">٢ · اضغطي على اسمكِ</p><div class="nms">${mine.map(p => nameBtn(p, dutyTag(p))).join('')}</div>`;
       } else if (v.s === 'sch') {
         const S = [...new Set(guests.map(p => (obsOf(p.name) || {}).school || 'أخرى'))];

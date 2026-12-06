@@ -4,7 +4,7 @@
   function start() {
     const G = window.GUIDE, D = G.D, $ = s => document.querySelector(s), esc = G.esc;
     const P = $('#staff'), body = $('#stBody');
-    const PIN = '2030';
+    const PIN = '2030', SUP_PIN = '2026';
 
     /* ---------- أيقونات ---------- */
     const SV = {
@@ -120,7 +120,7 @@
 }`;
     document.head.appendChild(css);
     const pinBox = document.createElement('div'); pinBox.id = 'stPin';
-    pinBox.innerHTML = `<div><b style="font-size:17px;color:var(--m)">رمز الإدارة</b><p style="margin:4px 0 0;color:var(--mut);font-size:13.5px">تعديل المراقبات وفتح الأيام وإغلاقها</p><input id="stPinI" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><p id="stPinE" style="color:#b03a2e;font-weight:700;margin:0 0 8px;min-height:20px"></p><div class="acts"><button class="ebtn pr" id="stPinY">دخول</button><button class="ebtn" id="stPinN">إلغاء</button></div></div>`;
+    pinBox.innerHTML = `<div><b id="stPinH" style="font-size:17px;color:var(--m)">رمز الإدارة</b><p id="stPinS" style="margin:4px 0 0;color:var(--mut);font-size:13.5px">تعديل المراقبات وفتح الأيام وإغلاقها</p><input id="stPinI" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><p id="stPinE" style="color:#b03a2e;font-weight:700;margin:0 0 8px;min-height:20px"></p><div class="acts"><button class="ebtn pr" id="stPinY">دخول</button><button class="ebtn" id="stPinN">إلغاء</button></div></div>`;
     P.appendChild(pinBox);
 
     /* ---------- البيانات ---------- */
@@ -294,7 +294,7 @@
     const placeOf = b => { const L = b && loc(b.section); if (L) return { L, name: G.nameOf(L), floor: G.FLOOR[L.floor], color: L.color, image: L.image, id: L.id }; return { L: null, name: 'القاعة الرياضية', floor: '', color: '#17625F', image: GYM.image, id: null }; };
 
     /* ---------- واجهة ---------- */
-    let tab = 'in', view = { s: 'home' }, filter = 'all', bmode = 'det', bsel = {}, timer = null, admin = false, ed = null;
+    let tab = 'in', view = { s: 'home' }, filter = 'all', bmode = 'det', bsel = {}, timer = null, admin = false, ed = null, supKey = null;
     try { admin = sessionStorage.getItem('inv-admin') === '1'; } catch (e) { }
     const dayTxt = s => `${s.dayName || ''} ${fmtDate(s.date)}`;
     const nameBtn = (p, sub) => { const on = isIn(p.name); return `<button class="nm${on ? ' on' : ''}" data-n="${esc(p.name)}"><span class="av">${on ? ic('check', 2.6) : ic('user')}</span><span><b>${esc(short(p.name))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>`; };
@@ -302,6 +302,7 @@
     function render() {
       $('#stTabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
       $('#stTabs').hidden = !(admin || tab === 'board');
+      if (tab === 'in' && supKey && !admin) supKey = null;
       if (!admin && day !== DEF_DAY) { day = DEF_DAY; view = { s: 'home' }; ed = null; }
       const s = sheet();
       const notes = [];
@@ -309,7 +310,7 @@
       $('#stDemo').hidden = !notes.length; $('#stDemo').textContent = notes.join(' · ');
       $('#stDate').innerHTML = s ? `${esc(s.title || '')}${DAYS.length > 1 && admin ? `<select id="stDay" aria-label="اليوم">${DAYS.map(d => `<option value="${d.date}" ${d.date === day ? 'selected' : ''}>${esc(dayLabel(d))}</option>`).join('')}</select>` : `<span class="stDayL">${esc(dayLabel(s))}</span>`}` : '';
       if (!s) { body.innerHTML = '<p class="none">لا يوجد كشف مراقبة مُدخل بعد.</p>'; return; }
-      if (tab === 'board' && !admin && !isOpen(s.date)) {
+      if (tab === 'board' && !admin && !supKey && !isOpen(s.date)) {
         body.innerHTML = `<div class="lockc">${ic('lock', 1.7)}<b>لوحة التحكم مغلقة</b><span>تُفتح ${esc(dayTxt(s))} الساعة 6:00 صباحًا</span><p style="margin:14px 0 0"><button class="ebtn" id="stBrdPin">${ic('lock')}إدخال رمز الإدارة</button></p></div>`;
         const bp = $('#stBrdPin'); if (bp) bp.onclick = async () => { if (await needPin()) render(); };
         return;
@@ -391,14 +392,20 @@
         return;
       }
       const top = `<div class="wtoday mini">${todayHTML(sh)}</div>`;
-      if (!open) { body.innerHTML = top + lockHTML(sh) + `<p class="du2">جزاكِ الله خيرًا على جهودكِ، ونوصيكِ خيرًا بالطالبات</p>`; return; }
+      const supBtn = `<button class="wb in" data-go="supv" style="background:linear-gradient(160deg,#6d1a36,#3d0d20)"><span class="wbi">${ic('eye')}</span><b>المشرفات</b><small>عرض مراقبات قسمكِ</small></button>`;
+      if (v.s === 'supv') {
+        const gs = grpsOf(sh).filter(g => sh.committees.some(c => !c.none && g.bs.some(b => c.no >= b.from && c.no <= b.to)));
+        body.innerHTML = top + `<button class="bk" data-back="home">${ic('back')}رجوع</button><p class="or">اختاري قسمكِ</p><div class="deps">${gs.map(g => `<button class="dep" data-sup="${esc(g.key)}"><span class="di">${ic('route')}</span><b>${esc(g.name)}</b><small>${esc(grpTxt[g.grp])} · لجان ${g.bs.map(b => b.from === b.to ? (sh.committees.find(c => c.no === b.from) || {}).disp || b.from : `${b.from}–${b.to}`).join('، ')}</small></button>`).join('')}</div>`;
+        return;
+      }
+      if (!open) { body.innerHTML = top + lockHTML(sh) + `<div class="who" style="margin-top:14px">${supBtn}</div><p class="du2">جزاكِ الله خيرًا على جهودكِ، ونوصيكِ خيرًا بالطالبات</p>`; return; }
       const head = `<div class="hello"><h2>سجّلي حضوركِ للمراقبة</h2></div>`;
       const home = ps.filter(p => !p.external && !isSir(p)), guests = ps.filter(p => p.external && !isSir(p)), sirs = ps.filter(isSir);
       if (v.s === 'home') {
         body.innerHTML = top + `<p class="or">من أنتِ؟</p><div class="who">
           ${home.length ? `<button class="wb in" data-go="pick"><span class="wbi">${SCHOOL}</span><b>معلمة من مدرسة الشيماء</b><small>اختاري قسمكِ ثم اسمكِ</small></button>` : ''}
           ${guests.length ? `<button class="wb out" data-go="sch"><span class="wbi">${ic('school')}</span><b>مراقِبة ضيفة من خارج المدرسة</b><small>اختاري مدرستكِ ثم اسمكِ</small></button>` : ''}
-          ${sirs.length ? `<button class="wb in" data-go="sir" style="background:linear-gradient(160deg,#17625F,#0e3f3d)"><span class="wbi">${ic('route')}</span><b>لجنة السير</b><small>المشرفات على الأقسام</small></button>` : ''}</div>
+          ${sirs.length ? `<button class="wb in" data-go="sir" style="background:linear-gradient(160deg,#17625F,#0e3f3d)"><span class="wbi">${ic('route')}</span><b>لجنة السير</b><small>المشرفات على الأقسام</small></button>` : ''}${supBtn}</div>
           <p class="du2">جزاكِ الله خيرًا على جهودكِ، ونوصيكِ خيرًا بالطالبات</p>${insHTML()}`;
         return;
       }
@@ -444,6 +451,7 @@
     const viewTitle = s => { const m = MODES.find(m => m[0] === bmode)[1], t = boardSel(s).t; return bmode === 'det' ? `${m}${filter === 'all' ? '' : ' – ' + t}` : `المراقبة حسب ${m === 'الأقسام' ? 'القسم' : m === 'المستويات' ? 'المستوى' : 'المادة'}: ${t}`; };
 
     function renderBoard() {
+      if (supKey && !admin) { bmode = 'sec'; bsel.sec = supKey; }
       const s = sheet(), open = isOpen(s.date), pred = boardPred(s);
       const vis = c => !c.none && pred(c);
       const cs = s.committees.filter(vis);
@@ -484,9 +492,9 @@
       body.innerHTML = `<div class="sum"><div class="big" style="--k:${col}"><b>${got}</b><span>من ${slots.length} مراقِبة سجّلن حضورهن</span></div>
           <div class="bar"><i style="width:${pct}%;background:${col}"></i></div>
           <p>${full === cs.length && cs.length ? '<strong>اكتملت المراقبات في جميع اللجان</strong>' : `اكتملت <b>${full}</b> من ${cs.length} لجنة`} · آخر تحديث ${hm(stamp)}${local ? '' : net ? '' : ' · <span style="color:#b03a2e">غير متصل</span>'}</p></div>
-        ${adm}
-        <div class="bmodes">${MODES.map(([k, t]) => `<button data-bm="${k}" class="${bmode === k ? 'on' : ''}">${t}</button>`).join('')}</div>
-        <div class="flt">${boardOpts(s).map(o => `<button data-f="${esc(o.k)}" class="${boardSel(s).k === o.k ? 'on' : ''}${bmode === 'det' && o.k === 'all' ? ' fall' : ''}">${bmode === 'det' && o.k === 'all' ? ic('list') : ''}${esc(o.t)}</button>`).join('')}</div>
+        ${supKey && !admin ? '' : adm}
+        <div class="bmodes"${supKey && !admin ? ' style="display:none"' : ''}>${MODES.map(([k, t]) => `<button data-bm="${k}" class="${bmode === k ? 'on' : ''}">${t}</button>`).join('')}</div>
+        <div class="flt"${supKey && !admin ? ' style="display:none"' : ''}>${boardOpts(s).map(o => `<button data-f="${esc(o.k)}" class="${boardSel(s).k === o.k ? 'on' : ''}${bmode === 'det' && o.k === 'all' ? ' fall' : ''}">${bmode === 'det' && o.k === 'all' ? ic('list') : ''}${esc(o.t)}</button>`).join('')}</div>
         <div class="prbar"><b>${esc(viewTitle(s))}</b><button class="ebtn pr" data-pr="1">${ic('print')}طباعة / PDF</button></div>
         ${blocks || '<p class="none">لا توجد لجان في هذا الاختيار.</p>'}${res}${cor}${log}
         ${s.note && showNaql ? `<p class="nt">${esc(s.note)}</p>` : ''}`;
@@ -611,9 +619,19 @@
     function needPin() {
       return new Promise(res => {
         if (admin) return res(true);
-        $('#stPinI').value = ''; $('#stPinE').textContent = ''; pinBox.classList.add('on'); setTimeout(() => $('#stPinI').focus(), 50);
+        $('#stPinH').textContent = 'رمز الإدارة'; $('#stPinS').textContent = 'تعديل المراقبات وفتح الأيام وإغلاقها'; $('#stPinI').value = ''; $('#stPinE').textContent = ''; pinBox.classList.add('on'); setTimeout(() => $('#stPinI').focus(), 50);
         const done = ok => { pinBox.classList.remove('on'); $('#stPinY').onclick = $('#stPinN').onclick = null; res(ok); };
         $('#stPinY').onclick = () => { if ($('#stPinI').value === PIN) { admin = true; try { sessionStorage.setItem('inv-admin', '1'); } catch (e) { } done(true); } else $('#stPinE').textContent = 'الرمز غير صحيح'; };
+        $('#stPinI').onkeydown = ev => { if (ev.key === 'Enter') $('#stPinY').click(); };
+        $('#stPinN').onclick = () => done(false);
+      });
+    }
+    function supPin() {
+      return new Promise(res => {
+        if (admin) return res(true);
+        $('#stPinH').textContent = 'الرقم السري للمشرفات'; $('#stPinS').textContent = 'لعرض مراقبات قسمكِ'; $('#stPinI').value = ''; $('#stPinE').textContent = ''; pinBox.classList.add('on'); setTimeout(() => $('#stPinI').focus(), 50);
+        const done = ok => { pinBox.classList.remove('on'); $('#stPinY').onclick = $('#stPinN').onclick = null; res(ok); };
+        $('#stPinY').onclick = () => { const v = $('#stPinI').value; if (v === SUP_PIN || v === PIN) { if (v === PIN) { admin = true; try { sessionStorage.setItem('inv-admin', '1'); } catch (e) { } } done(true); } else $('#stPinE').textContent = 'الرمز غير صحيح'; };
         $('#stPinI').onkeydown = ev => { if (ev.key === 'Enter') $('#stPinY').click(); };
         $('#stPinN').onclick = () => done(false);
       });
@@ -625,6 +643,7 @@
     body.addEventListener('click', async e => {
       const t = e.target.closest('button'); if (!t) return;
       const s = sheet();
+      if (t.dataset.sup) { const k = t.dataset.sup; if (await supPin()) { supKey = k; tab = 'board'; ed = null; view = { s: 'home' }; await refresh(); render(); body.scrollTop = 0; } return; }
       if (t.dataset.back) { view = { s: t.dataset.back }; render(); }
       else if (t.dataset.go) { view = { s: t.dataset.go }; render(); body.scrollTop = 0; }
       else if (t.dataset.d) { view = { s: 'dep', dep: t.dataset.d }; render(); }
@@ -638,7 +657,7 @@
       }
       else if (t.classList.contains('go') && t.dataset.sec) { close(); G.routeTo(t.dataset.sec, t.dataset.t, t.dataset.s); }
       else if (t.id === 'stOut') { try { localStorage.removeItem('inv-me'); } catch (er) { } view = { s: 'home' }; render(); body.scrollTop = 0; G.toast('تم تسجيل الخروج — حضوركِ محفوظ', true); }
-      else if (t.id === 'stUndo') { await send({ action: 'undo', date: day, name: view.name }); try { localStorage.removeItem('inv-me'); } catch (er) { } view = { s: 'home' }; render(); G.toast('تم إلغاء التسجيل', false); }
+      else if (t.id === 'stUndo') { await unCheck(view.name); try { localStorage.removeItem('inv-me'); } catch (er) { } view = { s: 'home' }; render(); G.toast('تم إلغاء التسجيل', false); }
       else if (t.dataset.f) { if (bmode === 'det') filter = t.dataset.f; else bsel[bmode] = t.dataset.f; render(); }
       else if (t.dataset.bm) { bmode = t.dataset.bm; render(); }
       else if (t.dataset.pr) printBoard();

@@ -178,12 +178,14 @@
     const normRows = o => { Object.keys(o).forEach(k => { o[k] = (o[k] || []).map(p => ({ ...p, time: tfix(p.time) })); }); return o; };
     const normKeys = o => { const out = {}; Object.keys(o || {}).forEach(k => { const n = dkey(k); out[n] = Array.isArray(o[k]) && Array.isArray(out[n]) ? out[n].concat(o[k]) : o[k]; }); return out; };
     const LS = { get: (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
-    const api = q => fetch(D.meta.api + '?' + new URLSearchParams(q), { cache: 'no-store' }).then(r => r.text()).then(t => { try { return JSON.parse(t); } catch (e) { throw new Error('رابط Apps Script لا يعطي بيانات — تأكدي أن Who has access = Anyone'); } });
-    async function refresh() {
+    // a request that gets no answer within 25 s is abandoned, so the screen never stays frozen on a weak connection
+    const api = q => { const ac = window.AbortController ? new AbortController() : null, tm = ac ? setTimeout(() => ac.abort(), 25000) : 0;
+      return fetch(D.meta.api + '?' + new URLSearchParams(q), ac ? { cache: 'no-store', signal: ac.signal } : { cache: 'no-store' }).then(r => { clearTimeout(tm); return r.text(); }, e => { clearTimeout(tm); throw e; }).then(t => { try { return JSON.parse(t); } catch (e) { throw new Error('رابط Apps Script لا يعطي بيانات — تأكدي أن Who has access = Anyone'); } }); };
+    async function refresh(quiet) {
       if (local) st = { rows: LS.get('inv-rows', {}), ops: LS.get('inv-ops', []), locks: LS.get('inv-locks', {}) };
       else {
         try { const r = await api({ action: 'state' }); if (r && r.error) throw new Error(r.error); rawLocks = JSON.stringify(r.locks || {}); st = { rows: normRows(normKeys(r.rows)), ops: r.ops || [], locks: normKeys(r.locks) }; net = true; netErr = ''; }
-        catch (e) { net = false; netErr = (e && e.message) || String(e); G.toast('تعذّر الاتصال — أعيدي المحاولة', false); }
+        catch (e) { net = false; netErr = (e && e.message) || String(e); if (!quiet) G.toast('تعذّر الاتصال — أعيدي المحاولة', false); }
       }
       stamp = NOW(); apply();
     }
@@ -658,10 +660,16 @@
       else if (t.dataset.sc) { view = { s: 'school', school: t.dataset.sc }; render(); }
       else if (t.classList.contains('nm')) {
         if (!isOpen(s.date)) { render(); return; }
-        const n = t.dataset.n; t.disabled = true;
-        try { await send({ action: 'in', date: day, name: n, time: hm(NOW()) }); } catch (er) { G.toast('تعذّر التسجيل — أعيدي المحاولة', false); t.disabled = false; return; }
+        const n = t.dataset.n, tm0 = hm(NOW()), sm = t.querySelector('small'), sm0 = sm ? sm.textContent : '';
+        if (t.disabled) return; t.disabled = true; t.classList.add('busy');
+        if (sm) sm.textContent = 'جارٍ تسجيل الحضور…'; else t.querySelector('b').insertAdjacentHTML('afterend', '<small>جارٍ تسجيل الحضور…</small>');
+        try { if (local) await send({ action: 'in', date: day, name: n, time: tm0 }); else { const r = await api({ action: 'in', date: day, name: n, time: tm0 }); if (r && r.error) throw new Error(r.error); } }
+        catch (er) { G.toast('تعذّر التسجيل — تأكدي من الإنترنت وأعيدي المحاولة', false); t.disabled = false; t.classList.remove('busy'); const s2 = t.querySelector('small'); if (s2) { if (sm) s2.textContent = sm0; else s2.remove(); } return; }
+        // show the duty card at once; the full sheet refreshes quietly in the background
+        if (!local) { st.rows[day] = (st.rows[day] || []).filter(p => p.name !== n); st.rows[day].push({ name: n, time: tm0 }); }
         try { localStorage.setItem('inv-me', n); } catch (er) { }
         view = { s: 'done', name: n }; render(); body.scrollTop = 0;
+        if (!local) refresh(true).then(() => { if (view.s === 'done' && view.name === n && !isIn(n)) { st.rows[day] = (st.rows[day] || []).concat([{ name: n, time: tm0 }]); } if (P.classList.contains('on') && tab === 'in' && !ed) render(); });
       }
       else if (t.classList.contains('go') && t.dataset.sec) { close(); G.routeTo(t.dataset.sec, t.dataset.t, t.dataset.s); }
       else if (t.id === 'stOut') { try { localStorage.removeItem('inv-me'); } catch (er) { } view = { s: 'home' }; render(); body.scrollTop = 0; G.toast('تم تسجيل الخروج — حضوركِ محفوظ', true); }
@@ -710,16 +718,20 @@
       }
     });
     $('#stDate').addEventListener('change', async e => { if (e.target.id === 'stDay') { day = e.target.value; view = { s: 'home' }; ed = null; await refresh(); render(); } });
-    $('#stTabs').addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.t; ed = null; await refresh(); render(); });
+    $('#stTabs').addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.t; ed = null; render(); await refresh(true); render(); });
     $('#stClose').onclick = () => close();
 
     async function open(t, fromHome) {
       if (!fromHome) G.closeWelcome();
       tab = t || tab; P.classList.add('on'); document.body.classList.add('stOn');
       let me = null; try { me = localStorage.getItem('inv-me'); } catch (e) { }
-      await refresh();
+      // open at once with what is already loaded, then update when the sheet answers
       view = me && isIn(me) && tab === 'in' ? { s: 'done', name: me } : { s: 'home' };
       render();
+      const v0 = view;
+      await refresh();
+      if (view === v0 && view.s === 'home' && me && isIn(me) && tab === 'in') view = { s: 'done', name: me };
+      if (P.classList.contains('on') && !ed) render();
       clearInterval(timer); timer = setInterval(async () => { if (tab === 'board' && !ed && !$('#stDlg').classList.contains('on')) { await refresh(); render(); } }, 15000);
     }
     function close() {

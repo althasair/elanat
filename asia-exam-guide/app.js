@@ -87,7 +87,8 @@
   /* ---------- المشهد ---------- */
   const cv = $('#cv');
   const renderer = new T.WebGLRenderer({ canvas: cv, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, weak ? 1.5 : 2));
   renderer.outputEncoding = T.sRGBEncoding;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
@@ -1040,8 +1041,11 @@
 
   const v = new T.Vector3();
   let last = performance.now(), lastFull = null, fc = 0;
+  const wEl = document.getElementById('welcome');
   function frame(t) {
     requestAnimationFrame(frame);
+    // the 3D scene is fully covered by the welcome page or the invigilators panel: skip drawing to keep phones responsive
+    if (document.body.classList.contains('stOn') || (welcome && wEl && !wEl.classList.contains('off'))) { last = t; return; }
     const dt = Math.min(0.05, (t - last) / 1000); last = t;
     stepTween(t);
     if (walk.on) stepWalk(dt);

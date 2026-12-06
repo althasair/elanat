@@ -239,7 +239,9 @@
     const lockMode = d => st.locks[d] || 'auto';
     const opensAt = d => new Date(d + 'T06:00:00');
     // nothing opens before 6:00 on the exam day; «إبقاء مغلقًا» can still keep a day closed after that
-    const isOpen = d => { const m = lockMode(d); return m !== 'closed' && NOW() >= opensAt(d); };
+    // staff see a day's invigilation only on that day, 6:00 to 15:00 (Doha); the admin and supervisors keep full access
+    const closesAt = d => new Date(d + 'T15:00:00');
+    const isOpen = d => { const m = lockMode(d); return m !== 'closed' && NOW() >= opensAt(d) && NOW() < closesAt(d); };
     window.INV_OK = d => admin || isOpen(d);
 
     /* ---------- المهام في اليوم ---------- */
@@ -781,7 +783,12 @@
     }
     $('#bStaff').onclick = () => open('in');
     $('#wStaff').onclick = () => open('in', true);
-    $('#wPanel').onclick = () => open('board', true);
+    // control board from the welcome page (beside the tour): PIN first, then the board
+    $('#wPanel').onclick = async () => {
+      if (admin) { open('board', true); return; }
+      open('in', true);
+      if (await needPin()) { supKey = null; tab = 'board'; ed = null; render(); body.scrollTop = 0; refresh(true).then(() => { if (tab === 'board' && !ed) render(); }); }
+    };
     // hidden entry to the control board: tap the portal title 5 times quickly
     { let n = 0, tm = null; const h1 = document.querySelector('#staff .sth h1');
       if (h1) h1.addEventListener('click', async () => { n++; clearTimeout(tm); tm = setTimeout(() => { n = 0; }, 2500);

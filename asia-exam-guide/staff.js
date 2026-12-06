@@ -294,15 +294,15 @@
     const placeOf = b => { const L = b && loc(b.section); if (L) return { L, name: G.nameOf(L), floor: G.FLOOR[L.floor], color: L.color, image: L.image, id: L.id }; return { L: null, name: 'القاعة الرياضية', floor: '', color: '#17625F', image: GYM.image, id: null }; };
 
     /* ---------- واجهة ---------- */
-    let tab = 'in', view = { s: 'home' }, filter = 'all', bmode = 'det', bsel = {}, timer = null, admin = false, ed = null, supKey = null;
+    let tab = 'in', view = { s: 'home' }, filter = 'all', bmode = 'det', bsel = {}, timer = null, admin = false, ed = null, supKey = null, seenBoard = false;
     try { admin = sessionStorage.getItem('inv-admin') === '1'; } catch (e) { }
     const dayTxt = s => `${s.dayName || ''} ${fmtDate(s.date)}`;
     const nameBtn = (p, sub) => { const on = isIn(p.name); return `<button class="nm${on ? ' on' : ''}" data-n="${esc(p.name)}"><span class="av">${on ? ic('check', 2.6) : ic('user')}</span><span><b>${esc(short(p.name))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>`; };
 
     function render() {
       $('#stTabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
-      $('#stTabs').hidden = !(admin || tab === 'board');
-      if (tab === 'in' && supKey && !admin) supKey = null;
+      if (tab === 'board') seenBoard = true;
+      $('#stTabs').hidden = !(admin || supKey || seenBoard);
       if (!admin && day !== DEF_DAY) { day = DEF_DAY; view = { s: 'home' }; ed = null; }
       const s = sheet();
       const notes = [];
@@ -315,7 +315,7 @@
         const bp = $('#stBrdPin'); if (bp) bp.onclick = async () => { if (await needPin()) render(); };
         return;
       }
-      if (tab === 'in') renderIn(); else if (ed) renderEd(); else renderBoard();
+      if (tab === 'in') { renderIn(); if (admin || supKey || seenBoard) body.insertAdjacentHTML('afterbegin', `<button class="bk" data-toboard="1" style="margin-bottom:10px">${ic('back')}رجوع إلى لوحة التحكم</button>`); } else if (ed) renderEd(); else renderBoard();
     }
 
     function dutyCard(u, s) {
@@ -644,6 +644,7 @@
     body.addEventListener('click', async e => {
       const t = e.target.closest('button'); if (!t) return;
       const s = sheet();
+      if (t.dataset.toboard) { tab = 'board'; ed = null; render(); body.scrollTop = 0; return; }
       if (t.dataset.admin) { if (await needPin()) { supKey = null; tab = 'board'; ed = null; await refresh(); render(); body.scrollTop = 0; } return; }
       if (t.dataset.sup) { const k = t.dataset.sup; if (await supPin()) { supKey = k; tab = 'board'; ed = null; view = { s: 'home' }; await refresh(); render(); body.scrollTop = 0; } return; }
       if (t.dataset.back) { view = { s: t.dataset.back }; render(); }

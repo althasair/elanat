@@ -406,6 +406,7 @@
         body.innerHTML = top + `<p class="or">من أنتِ؟</p><div class="who">
           ${home.length ? `<button class="wb in" data-go="pick"><span class="wbi">${SCHOOL}</span><b>معلمة من مدرسة الشيماء</b><small>اختاري قسمكِ ثم اسمكِ</small></button>` : ''}
           ${guests.length ? `<button class="wb out" data-go="sch"><span class="wbi">${ic('school')}</span><b>مراقِبة ضيفة من خارج المدرسة</b><small>اختاري مدرستكِ ثم اسمكِ</small></button>` : ''}
+          ${(sh.subs || []).length ? `<button class="wb out" data-go="subs" style="background:linear-gradient(160deg,#b5832a,#7a5414)"><span class="wbi">${ic('edit')}</span><b>تبديلات اليوم</b><small>المراقبات البديلات والاحتياط الجديد</small></button>` : ''}
           ${sirs.length ? `<button class="wb in" data-go="sir" style="background:linear-gradient(160deg,#17625F,#0e3f3d)"><span class="wbi">${ic('route')}</span><b>لجنة السير</b><small>المشرفات على الأقسام</small></button>` : ''}${supBtn}</div>
           <p class="du2">جزاكِ الله خيرًا على جهودكِ، ونوصيكِ خيرًا بالطالبات</p>${insHTML()}${admLnk}`;
         return;
@@ -424,6 +425,9 @@
       } else if (v.s === 'school') {
         const mine = guests.filter(p => ((obsOf(p.name) || {}).school || 'أخرى') === v.school);
         body.innerHTML = head + `<button class="bk" data-back="sch">${ic('back')}<span class="di sm">${ic('school')}</span>${esc(v.school)}</button><p class="or">٢ · اضغطي على اسمكِ</p><div class="nms">${mine.map(p => nameBtn(p, (obsOf(p.name) || {}).spec)).join('')}</div>`;
+      } else if (v.s === 'subs') {
+        const L = (sh.subs || []).map(x => { const p = ps.find(p => p.name === x.name) || { name: x.name, duties: [] }; const c = x.no ? sh.committees.find(c => c.no === x.no && c.grp === x.grp) : null; return nameBtn(p, c ? `لجنة ${c.disp || c.no}${x.out ? ' · بدل ' + short(x.out) : ''}` : 'احتياط'); });
+        body.innerHTML = head + `<button class="bk" data-back="home">${ic('back')}تبديلات اليوم</button><p class="or">اضغطي على اسمكِ</p><div class="nms">${L.join('')}</div>`;
       } else if (v.s === 'sir') {
         body.innerHTML = head + `<button class="bk" data-back="home">${ic('back')}لجنة السير</button><p class="or">اضغطي على اسمكِ</p><div class="nms">${sirs.map(p => nameBtn(p, p.duties.map(u => u.b.name).filter((x, i, a) => a.indexOf(x) === i).join('، '))).join('')}</div>`;
       }

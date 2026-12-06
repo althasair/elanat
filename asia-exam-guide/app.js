@@ -887,7 +887,7 @@
   $('#map').addEventListener('click', e => { if (e.target.id === 'map') $('#map').classList.remove('on'); });
 
   /* ---------- اليوم: مادة الاختبار والمراقِبات (تُعبّأ لاحقًا من جدول الاختبارات والمراقبة) ---------- */
-  const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const todayISO = () => { const d = new Date(Date.now() + (180 + new Date().getTimezoneOffset()) * 60000); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   const sheetToday = () => ((D.exams || {}).days || []).find(d => d.date === todayISO());
   function sheetCom(no) {
     const s = sheetToday(); if (!s) return null;
@@ -898,7 +898,7 @@
     const c = no && sheetCom(no);
     if (!c) return '';
     // invigilator names stay hidden until check-in opens (6:00 on the exam day, or as the admin set it)
-    const okInv = window.INV_OK ? window.INV_OK(c.sheet.date) : new Date() >= new Date(c.sheet.date + 'T06:00:00');
+    const okInv = window.INV_OK ? window.INV_OK(c.sheet.date) : new Date(Date.now() + (180 + new Date().getTimezoneOffset()) * 60000) >= new Date(c.sheet.date + 'T06:00:00');
     return `<div class="today"><em>اليوم</em><span>${icon('book', 2)}<b>${esc(c.subject)}</b> · ${esc(c.class)}</span><span>${esc(c.sheet.time || '')}</span>${okInv ? `<span>${icon('eye', 2)}المراقِبات: <b>${esc(c.inv.map(x => x.name).join('، '))}</b></span>` : ''}</div>`;
   }
 

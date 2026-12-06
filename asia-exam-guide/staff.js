@@ -126,8 +126,10 @@
     /* ---------- البيانات ---------- */
     const pad = n => String(n).padStart(2, '0');
     const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    // كل الأوقات بتوقيت الدوحة مهما كان توقيت الجهاز
+    const NOW = () => new Date(Date.now() + (180 + new Date().getTimezoneOffset()) * 60000);
     const hm = d => pad(d.getHours()) + ':' + pad(d.getMinutes());
-    const TODAY = iso(new Date());
+    const TODAY = iso(NOW());
     const DAYS = ((D.exams || {}).days || []).slice().sort((a, b) => a.date < b.date ? -1 : 1);
     const BASE = JSON.parse(JSON.stringify(DAYS));
     const DEPS = D.departments || [];
@@ -168,7 +170,7 @@
     const roleOf = n => { const o = obsOf(n); if (o) return o.spec; const s = staffOf(n); const d = s && DEPS.find(x => x.id === s.dept); return d ? d.name : ''; };
 
     /* ---------- الحفظ ---------- */
-    let st = { rows: {}, ops: [], locks: {} }, stamp = new Date(), net = true, netErr = '', rawLocks = '';
+    let st = { rows: {}, ops: [], locks: {} }, stamp = NOW(), net = true, netErr = '', rawLocks = '';
     /* مفاتيح التاريخ قد تصل من الجدول كتاريخ كامل بدل YYYY-MM-DD — نوحّدها */
     const dkey = k => { if (/^\d{4}-\d{2}-\d{2}$/.test(k)) return k; const d = new Date(k); if (isNaN(d)) return k; const q = new Date(d.getTime() + 3 * 3600e3); return q.toISOString().slice(0, 10); };
     /* الوقت قد يصل من الجدول كتاريخ كامل مثل «Sat Dec 30 1899 08:18:00 …» — نأخذ الساعة والدقيقة فقط */
@@ -183,7 +185,7 @@
         try { const r = await api({ action: 'state' }); if (r && r.error) throw new Error(r.error); rawLocks = JSON.stringify(r.locks || {}); st = { rows: normRows(normKeys(r.rows)), ops: r.ops || [], locks: normKeys(r.locks) }; net = true; netErr = ''; }
         catch (e) { net = false; netErr = (e && e.message) || String(e); G.toast('تعذّر الاتصال — أعيدي المحاولة', false); }
       }
-      stamp = new Date(); apply();
+      stamp = NOW(); apply();
     }
     async function unCheck(n) {
       const times = (st.rows[day] || []).filter(p => p.name === n).map(p => p.time);
@@ -235,7 +237,7 @@
     const lockMode = d => st.locks[d] || 'auto';
     const opensAt = d => new Date(d + 'T06:00:00');
     // nothing opens before 6:00 on the exam day; «إبقاء مغلقًا» can still keep a day closed after that
-    const isOpen = d => { const m = lockMode(d); return m !== 'closed' && new Date() >= opensAt(d); };
+    const isOpen = d => { const m = lockMode(d); return m !== 'closed' && NOW() >= opensAt(d); };
     window.INV_OK = d => admin || isOpen(d);
 
     /* ---------- المهام في اليوم ---------- */
@@ -492,7 +494,7 @@
 
     /* ---------- الطباعة / PDF ---------- */
     function printBoard() {
-      const s = sheet(), pred = boardPred(s), now = new Date();
+      const s = sheet(), pred = boardPred(s), now = NOW();
       const st1 = x => { if (!x || !x.name) return '<td class="pw">بانتظار التعيين</td>'; const p = isIn(x.name); return p ? `<td class="pk">حضرت · ${esc(p.time)}</td>` : '<td class="pw">لم تسجل حضور</td>'; };
       const nm = x => x && x.name ? `${esc(short(x.name))}<small>${esc(x.role || roleOf(x.name) || '')}${x.external && x.school ? ' · ' + esc(x.school) : ''}</small>` : '—';
       let got = 0, all = 0, full = 0, n = 0;
@@ -617,7 +619,7 @@
       });
     }
     const opId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-    const stampTxt = () => { const d = new Date(); return `${fmtDate(iso(d))} ${hm(d)}`; };
+    const stampTxt = () => { const d = NOW(); return `${fmtDate(iso(d))} ${hm(d)}`; };
 
     /* ---------- الأحداث ---------- */
     body.addEventListener('click', async e => {
@@ -630,7 +632,7 @@
       else if (t.classList.contains('nm')) {
         if (!isOpen(s.date)) { render(); return; }
         const n = t.dataset.n; t.disabled = true;
-        try { await send({ action: 'in', date: day, name: n, time: hm(new Date()) }); } catch (er) { G.toast('تعذّر التسجيل — أعيدي المحاولة', false); t.disabled = false; return; }
+        try { await send({ action: 'in', date: day, name: n, time: hm(NOW()) }); } catch (er) { G.toast('تعذّر التسجيل — أعيدي المحاولة', false); t.disabled = false; return; }
         try { localStorage.setItem('inv-me', n); } catch (er) { }
         view = { s: 'done', name: n }; render(); body.scrollTop = 0;
       }
@@ -676,8 +678,8 @@
       else if (t.classList.contains('ln2')) {
         if (!admin) { G.toast('للإدارة فقط — اضغطي «تعديل المراقبات»', false); return; }
         const n = t.dataset.n;
-        if (t.dataset.no && t.dataset.no !== '') { ed = { s: 'grp', no: +t.dataset.no, slot: +t.dataset.sl, direct: true }; if (n) { const inn = isIn(n); if (await ask(inn ? `إلغاء تسجيل حضور «${short(n)}»؟` : `تسجيل حضور «${short(n)}» يدويًا؟`, inn ? 'إلغاء الحضور' : 'تسجيل الحضور', 'تغيير المراقبة')) { ed = null; await (inn ? unCheck(n) : send({ action: 'in', date: day, name: n, time: hm(new Date()) })); render(); return; } } ed.s = 'grp'; render(); body.scrollTop = 0; return; }
-        if (n) { const inn = isIn(n); if (await ask(inn ? `إلغاء تسجيل حضور «${short(n)}»؟` : `تسجيل حضور «${short(n)}» يدويًا؟`, 'حفظ', 'إلغاء')) { await (inn ? unCheck(n) : send({ action: 'in', date: day, name: n, time: hm(new Date()) })); render(); } }
+        if (t.dataset.no && t.dataset.no !== '') { ed = { s: 'grp', no: +t.dataset.no, slot: +t.dataset.sl, direct: true }; if (n) { const inn = isIn(n); if (await ask(inn ? `إلغاء تسجيل حضور «${short(n)}»؟` : `تسجيل حضور «${short(n)}» يدويًا؟`, inn ? 'إلغاء الحضور' : 'تسجيل الحضور', 'تغيير المراقبة')) { ed = null; await (inn ? unCheck(n) : send({ action: 'in', date: day, name: n, time: hm(NOW()) })); render(); return; } } ed.s = 'grp'; render(); body.scrollTop = 0; return; }
+        if (n) { const inn = isIn(n); if (await ask(inn ? `إلغاء تسجيل حضور «${short(n)}»؟` : `تسجيل حضور «${short(n)}» يدويًا؟`, 'حفظ', 'إلغاء')) { await (inn ? unCheck(n) : send({ action: 'in', date: day, name: n, time: hm(NOW()) })); render(); } }
       }
     });
     $('#stDate').addEventListener('change', async e => { if (e.target.id === 'stDay') { day = e.target.value; view = { s: 'home' }; ed = null; await refresh(); render(); } });

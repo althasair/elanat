@@ -374,6 +374,23 @@
       return `<div class="wmsg ${band.kind}"><h3>${esc(head)}</h3>${lines.map(l => `<p>${esc(l.charAt(0) === 'و' && l.startsWith('وشكرًا') ? l.slice(1) : l)}</p>`).join('')}<div class="ph">${ic('phone')}${esc(WEL.phone)}</div></div>`;
     }
 
+    /* تبديلات اليوم = تبديلات الكشف + أي تبديل تحفظه الإدارة من لوحة التحكم صباحًا */
+    const boardOps = d => { const U = undone(); return st.ops.filter(o => o.date === d && (o.t === 'set' || o.t === 'del') && !U.has(o.id)); };
+    function subsOf(sh) {
+      const L = (sh.subs || []).slice();
+      boardOps(sh.date).forEach(o => { if (o.t !== 'set' || !o.name) return; const c = sh.committees.find(c => c.no === o.no); if (!c || !c.inv.some(x => x.name === o.name)) return;
+        const i = L.findIndex(x => x.name === o.name); const it = { name: o.name, no: o.no, grp: c.grp, out: o.prev || '' }; if (i >= 0) L[i] = it; else L.push(it); });
+      // drop anyone the board has since moved out of the committee listed for her
+      return L.filter(x => !x.no || sh.committees.some(c => c.no === x.no && c.inv.some(y => y.name === x.name)));
+    }
+    // a teacher whose duty was changed from the board today gets a clear notice on her card
+    function changeNote(sh, name, p) {
+      const ops = boardOps(sh.date); if (!ops.some(o => o.name === name || o.prev === name)) return '';
+      const com = p.duties.find(u => u.k === 'com');
+      const now = com ? `مهمتكِ الآن: <b>لجنة ${com.c.disp || com.c.no}</b>` : p.duties.length ? 'راجعي مهمتكِ الجديدة أدناه' : 'لم تعد لديكِ لجنة اليوم، يرجى مراجعة الإدارة';
+      return `<div class="chg">${ic('edit')} تم تعديل مهمتكِ اليوم · ${now}</div>`;
+    }
+
     function renderIn() {
       const v = view, sh = sheet(), ps = people(sh), open = isOpen(sh.date);
       if (v.s === 'done') {
@@ -383,6 +400,7 @@
           ${dua ? `<p class="dua">${esc(dua)}</p>` : ''}
           ${welcomeHTML(p, t && t.time)}
           <p class="sub">${ic('check', 2.6)}تم تسجيل حضوركِ${t ? ` · الساعة ${esc(t.time)}` : ''}</p>
+          ${changeNote(sh, v.name, p)}
           ${n ? `<div class="cnt">${ic('cal')}راقبتِ معنا حتى اليوم ${daysTxt(n)}</div>` : ''}
           ${p.duties.some(u => u.k === 'com') ? '<h3 class="knw">تعرّفي على مقر لجنتكِ</h3>' : ''}
           ${p.duties.map(u => dutyCard(u, sh)).join('') || '<p class="sub">لا توجد مهمة مسندة إليكِ في هذا اليوم.</p>'}
@@ -408,7 +426,7 @@
         body.innerHTML = top + `<p class="or">من أنتِ؟</p><div class="who">
           ${home.length ? `<button class="wb in" data-go="pick"><span class="wbi">${SCHOOL}</span><b>معلمة من مدرسة الشيماء</b><small>اختاري قسمكِ ثم اسمكِ</small></button>` : ''}
           ${guests.length ? `<button class="wb out" data-go="sch"><span class="wbi">${ic('school')}</span><b>مراقِبة ضيفة من خارج المدرسة</b><small>اختاري مدرستكِ ثم اسمكِ</small></button>` : ''}
-          ${(sh.subs || []).length ? `<button class="wb out" data-go="subs" style="background:linear-gradient(160deg,#ef8a4c,#c4511f)"><span class="wbi">${ic('edit')}</span><b>تبديلات اليوم</b><small>المراقبات البديلات والاحتياط الجديد</small></button>` : ''}
+          ${subsOf(sh).length ? `<button class="wb out" data-go="subs" style="background:linear-gradient(160deg,#ef8a4c,#c4511f)"><span class="wbi">${ic('edit')}</span><b>تبديلات اليوم</b><small>المراقبات البديلات والاحتياط الجديد</small></button>` : ''}
           ${sirs.length ? `<button class="wb in" data-go="sir" style="background:linear-gradient(160deg,#17625F,#0e3f3d)"><span class="wbi">${ic('route')}</span><b>لجنة السير</b><small>المشرفات على الأقسام</small></button>` : ''}${supBtn}</div>
           <p class="du2">جزاكِ الله خيرًا على جهودكِ، ونوصيكِ خيرًا بالطالبات</p>${insHTML()}${admLnk}`;
         return;
@@ -428,7 +446,7 @@
         const mine = guests.filter(p => ((obsOf(p.name) || {}).school || 'أخرى') === v.school);
         body.innerHTML = head + `<button class="bk" data-back="sch">${ic('back')}<span class="di sm">${ic('school')}</span>${esc(v.school)}</button><p class="or">٢ · اضغطي على اسمكِ</p><div class="nms">${mine.map(p => nameBtn(p, (obsOf(p.name) || {}).spec)).join('')}</div>`;
       } else if (v.s === 'subs') {
-        const it = (sh.subs || []).map(x => { const p = ps.find(p => p.name === x.name) || { name: x.name, duties: [] }; const c = x.no ? sh.committees.find(c => c.no === x.no && c.grp === x.grp) : null; return { ext: !!(p.external || obsOf(x.name)), h: nameBtn(p, c ? `لجنة ${c.disp || c.no}${x.out ? ' · بدل ' + short(x.out) : ''}` : 'احتياط') }; });
+        const it = subsOf(sh).map(x => { const p = ps.find(p => p.name === x.name) || { name: x.name, duties: [] }; const c = x.no ? sh.committees.find(c => c.no === x.no && c.grp === x.grp) : null; return { ext: !!(p.external || obsOf(x.name)), h: nameBtn(p, c ? `لجنة ${c.disp || c.no}${x.out ? ' · بدل ' + short(x.out) : ''}` : 'احتياط') }; });
         const grp = (t, a) => a.length ? `<p class="or" style="color:#c4511f;font-weight:800">${t}</p><div class="nms">${a.map(x => x.h).join('')}</div>` : '';
         body.innerHTML = head + `<button class="bk" data-back="home">${ic('back')}تبديلات اليوم</button><p class="or">اضغطي على اسمكِ</p>${grp('من داخل مدرسة الشيماء', it.filter(x => !x.ext))}${grp('من خارج مدرسة الشيماء', it.filter(x => x.ext))}`;
       } else if (v.s === 'sir') {
@@ -732,7 +750,9 @@
       await refresh();
       if (view === v0 && view.s === 'home' && me && isIn(me) && tab === 'in') view = { s: 'done', name: me };
       if (P.classList.contains('on') && !ed) render();
-      clearInterval(timer); timer = setInterval(async () => { if (tab === 'board' && !ed && !$('#stDlg').classList.contains('on')) { await refresh(); render(); } }, 15000);
+      clearInterval(timer); let tk = 0; timer = setInterval(async () => { tk++;
+        if (tab === 'board' && !ed && !$('#stDlg').classList.contains('on')) { await refresh(); render(); }
+        else if (tab === 'in' && view.s === 'done' && !local && tk % 4 === 0 && !document.hidden) { const sc = body.scrollTop, k0 = JSON.stringify(dutiesOf(sheet(), view.name).map(u => u.k + (u.c ? u.c.no : ''))); await refresh(true); if (view.s === 'done' && JSON.stringify(dutiesOf(sheet(), view.name).map(u => u.k + (u.c ? u.c.no : ''))) !== k0) { render(); body.scrollTop = sc; } } }, 15000);
     }
     function close() {
       P.classList.remove('on'); document.body.classList.remove('stOn'); clearInterval(timer);

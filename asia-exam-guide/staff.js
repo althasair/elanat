@@ -393,7 +393,7 @@
       }
       const top = `<div class="wtoday mini">${todayHTML(sh)}</div>`;
       const admLnk = `<button class="lnk" data-admin="1" style="display:flex;align-items:center;gap:6px;margin:16px auto 0">${ic('lock')}لوحة التحكم (للإدارة)</button>`;
-      const supBtn = `<button class="wb in" data-go="supv" style="background:linear-gradient(160deg,#6d1a36,#3d0d20)"><span class="wbi">${ic('eye')}</span><b>المشرفات</b><small>عرض مراقبات قسمكِ</small></button>`;
+      const supBtn = `<button class="wb in" data-go="supv" style="background:linear-gradient(160deg,#7a5bb5,#4a3080)"><span class="wbi">${ic('list')}</span><b>المشرفات</b><small>عرض مراقبات قسمكِ</small></button>`;
       if (v.s === 'supv') {
         const gs = grpsOf(sh).filter(g => sh.committees.some(c => !c.none && g.bs.some(b => c.no >= b.from && c.no <= b.to)));
         body.innerHTML = top + `<button class="bk" data-back="home">${ic('back')}رجوع</button><p class="or">اختاري قسمكِ</p><div class="deps">${gs.map(g => `<button class="dep" data-sup="${esc(g.key)}"><span class="di">${ic('route')}</span><b>${esc(g.name)}</b><small>${esc(grpTxt[g.grp])} · لجان ${g.bs.map(b => b.from === b.to ? (sh.committees.find(c => c.no === b.from) || {}).disp || b.from : `${b.from}–${b.to}`).join('، ')}</small></button>`).join('')}</div>`;
@@ -406,7 +406,7 @@
         body.innerHTML = top + `<p class="or">من أنتِ؟</p><div class="who">
           ${home.length ? `<button class="wb in" data-go="pick"><span class="wbi">${SCHOOL}</span><b>معلمة من مدرسة الشيماء</b><small>اختاري قسمكِ ثم اسمكِ</small></button>` : ''}
           ${guests.length ? `<button class="wb out" data-go="sch"><span class="wbi">${ic('school')}</span><b>مراقِبة ضيفة من خارج المدرسة</b><small>اختاري مدرستكِ ثم اسمكِ</small></button>` : ''}
-          ${(sh.subs || []).length ? `<button class="wb out" data-go="subs" style="background:linear-gradient(160deg,#b5832a,#7a5414)"><span class="wbi">${ic('edit')}</span><b>تبديلات اليوم</b><small>المراقبات البديلات والاحتياط الجديد</small></button>` : ''}
+          ${(sh.subs || []).length ? `<button class="wb out" data-go="subs" style="background:linear-gradient(160deg,#ef8a4c,#c4511f)"><span class="wbi">${ic('edit')}</span><b>تبديلات اليوم</b><small>المراقبات البديلات والاحتياط الجديد</small></button>` : ''}
           ${sirs.length ? `<button class="wb in" data-go="sir" style="background:linear-gradient(160deg,#17625F,#0e3f3d)"><span class="wbi">${ic('route')}</span><b>لجنة السير</b><small>المشرفات على الأقسام</small></button>` : ''}${supBtn}</div>
           <p class="du2">جزاكِ الله خيرًا على جهودكِ، ونوصيكِ خيرًا بالطالبات</p>${insHTML()}${admLnk}`;
         return;
@@ -426,8 +426,9 @@
         const mine = guests.filter(p => ((obsOf(p.name) || {}).school || 'أخرى') === v.school);
         body.innerHTML = head + `<button class="bk" data-back="sch">${ic('back')}<span class="di sm">${ic('school')}</span>${esc(v.school)}</button><p class="or">٢ · اضغطي على اسمكِ</p><div class="nms">${mine.map(p => nameBtn(p, (obsOf(p.name) || {}).spec)).join('')}</div>`;
       } else if (v.s === 'subs') {
-        const L = (sh.subs || []).map(x => { const p = ps.find(p => p.name === x.name) || { name: x.name, duties: [] }; const c = x.no ? sh.committees.find(c => c.no === x.no && c.grp === x.grp) : null; return nameBtn(p, c ? `لجنة ${c.disp || c.no}${x.out ? ' · بدل ' + short(x.out) : ''}` : 'احتياط'); });
-        body.innerHTML = head + `<button class="bk" data-back="home">${ic('back')}تبديلات اليوم</button><p class="or">اضغطي على اسمكِ</p><div class="nms">${L.join('')}</div>`;
+        const it = (sh.subs || []).map(x => { const p = ps.find(p => p.name === x.name) || { name: x.name, duties: [] }; const c = x.no ? sh.committees.find(c => c.no === x.no && c.grp === x.grp) : null; return { ext: !!(p.external || obsOf(x.name)), h: nameBtn(p, c ? `لجنة ${c.disp || c.no}${x.out ? ' · بدل ' + short(x.out) : ''}` : 'احتياط') }; });
+        const grp = (t, a) => a.length ? `<p class="or" style="color:#c4511f;font-weight:800">${t}</p><div class="nms">${a.map(x => x.h).join('')}</div>` : '';
+        body.innerHTML = head + `<button class="bk" data-back="home">${ic('back')}تبديلات اليوم</button><p class="or">اضغطي على اسمكِ</p>${grp('من داخل مدرسة الشيماء', it.filter(x => !x.ext))}${grp('من خارج مدرسة الشيماء', it.filter(x => x.ext))}`;
       } else if (v.s === 'sir') {
         body.innerHTML = head + `<button class="bk" data-back="home">${ic('back')}لجنة السير</button><p class="or">اضغطي على اسمكِ</p><div class="nms">${sirs.map(p => nameBtn(p, p.duties.map(u => u.b.name).filter((x, i, a) => a.indexOf(x) === i).join('، '))).join('')}</div>`;
       }

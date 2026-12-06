@@ -135,6 +135,7 @@
     const WEL = (D.exams || {}).welcome || null;
     const local = !D.meta.api;
     let day = (DAYS.find(d => d.date === TODAY) || DAYS.find(d => d.date > TODAY) || DAYS[DAYS.length - 1] || {}).date;
+    const DEF_DAY = day; // staff see only the exam day (today, or the next one); other days only with the admin PIN
     const loc = id => G.byId(id);
     const fmtDate = s => s.split('-').reverse().map(x => String(+x)).join('/');
     const dayLabel = d => `${d.dayName || ''} ${fmtDate(d.date)}`;
@@ -299,11 +300,12 @@
     function render() {
       $('#stTabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
       $('#stTabs').hidden = !(admin || tab === 'board');
+      if (!admin && day !== DEF_DAY) { day = DEF_DAY; view = { s: 'home' }; ed = null; }
       const s = sheet();
       const notes = [];
       if (local) notes.push('وضع التجربة: الحضور والتعديلات تُحفظ على هذا الجهاز فقط حتى يُربط الدليل بجدول Google');
       $('#stDemo').hidden = !notes.length; $('#stDemo').textContent = notes.join(' · ');
-      $('#stDate').innerHTML = s ? `${esc(s.title || '')}${DAYS.length > 1 ? `<select id="stDay" aria-label="اليوم">${DAYS.map(d => `<option value="${d.date}" ${d.date === day ? 'selected' : ''}>${esc(dayLabel(d))}</option>`).join('')}</select>` : ''}` : '';
+      $('#stDate').innerHTML = s ? `${esc(s.title || '')}${DAYS.length > 1 && admin ? `<select id="stDay" aria-label="اليوم">${DAYS.map(d => `<option value="${d.date}" ${d.date === day ? 'selected' : ''}>${esc(dayLabel(d))}</option>`).join('')}</select>` : `<span class="stDayL">${esc(dayLabel(s))}</span>`}` : '';
       if (!s) { body.innerHTML = '<p class="none">لا يوجد كشف مراقبة مُدخل بعد.</p>'; return; }
       if (tab === 'board' && !admin && !isOpen(s.date)) {
         body.innerHTML = `<div class="lockc">${ic('lock', 1.7)}<b>لوحة التحكم مغلقة</b><span>تُفتح ${esc(dayTxt(s))} الساعة 6:00 صباحًا</span><p style="margin:14px 0 0"><button class="ebtn" id="stBrdPin">${ic('lock')}إدخال رمز الإدارة</button></p></div>`;

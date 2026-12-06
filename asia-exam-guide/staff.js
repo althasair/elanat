@@ -239,8 +239,8 @@
     const lockMode = d => st.locks[d] || 'auto';
     const opensAt = d => new Date(d + 'T06:00:00');
     // nothing opens before 6:00 on the exam day; «إبقاء مغلقًا» can still keep a day closed after that
-    // staff see a day's invigilation only on that day, 6:00 to 15:00 (Doha); the admin and supervisors keep full access
-    const closesAt = d => new Date(d + 'T15:00:00');
+    // staff see a day's invigilation only on that day, 6:00 to 10:30 (Doha); the admin and supervisors keep full access
+    const closesAt = d => new Date(d + 'T10:30:00');
     const isOpen = d => { const m = lockMode(d); return m !== 'closed' && NOW() >= opensAt(d) && NOW() < closesAt(d); };
     window.INV_OK = d => admin || isOpen(d);
 

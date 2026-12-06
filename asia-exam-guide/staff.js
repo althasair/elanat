@@ -752,8 +752,29 @@
       if (P.classList.contains('on') && !ed) render();
       clearInterval(timer); let tk = 0; timer = setInterval(async () => { tk++;
         if (tab === 'board' && !ed && !$('#stDlg').classList.contains('on')) { await refresh(); render(); }
-        else if (tab === 'in' && view.s === 'done' && !local && tk % 4 === 0 && !document.hidden) { const sc = body.scrollTop, k0 = JSON.stringify(dutiesOf(sheet(), view.name).map(u => u.k + (u.c ? u.c.no : ''))); await refresh(true); if (view.s === 'done' && JSON.stringify(dutiesOf(sheet(), view.name).map(u => u.k + (u.c ? u.c.no : ''))) !== k0) { render(); body.scrollTop = sc; } } }, 15000);
+        else if (tk % 2 === 0 && !document.hidden) checkMine(); }, 15000);
     }
+    /* تنبيه المعلمة وصفحتها مفتوحة: يُفحص الكشف كل نصف دقيقة، وعند عودتها للصفحة، فإن تغيّرت مهمتها بتبديل من الإدارة ظهر لها تنبيه بصوت واهتزاز */
+    const dutyKey = n => JSON.stringify(dutiesOf(sheet(), n).map(u => u.k + (u.c ? u.c.no : '') + (u.b && u.k === 'sir' ? u.b.name : '')));
+    let checking = false, actx = null;
+    document.addEventListener('pointerdown', () => { try { if (!actx && (window.AudioContext || window.webkitAudioContext)) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx && actx.state === 'suspended') actx.resume(); } catch (e) { } }, { passive: true });
+    function chime() {
+      try { if (navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 300]); } catch (e) { }
+      try { if (!actx) return; [0, 0.28, 0.56].forEach((d, i) => { const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = [880, 660, 880][i]; o.connect(g); g.connect(actx.destination); const t0 = actx.currentTime + d; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.35, t0 + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.24); o.start(t0); o.stop(t0 + 0.26); }); } catch (e) { }
+    }
+    async function checkMine() {
+      if (checking || local || !P.classList.contains('on') || tab !== 'in' || view.s !== 'done' || $('#stDlg').classList.contains('on')) return;
+      checking = true; const n = view.name, k0 = dutyKey(n), sc = body.scrollTop;
+      try { await refresh(true); } finally { checking = false; }
+      if (view.s !== 'done' || view.name !== n || dutyKey(n) === k0) return;
+      render(); body.scrollTop = sc;
+      const sh = sheet(), p = people(sh).find(p => p.name === n) || { name: n, duties: [] }, com = p.duties.find(u => u.k === 'com');
+      chime();
+      await info(com ? `تنبيه: تم تعديل مهمتكِ اليوم\nمهمتكِ الآن: لجنة ${com.c.disp || com.c.no}` : p.duties.length ? 'تنبيه: تم تعديل مهمتكِ اليوم\nراجعي مهمتكِ الجديدة في الصفحة' : 'تنبيه: تم تعديل مهمتكِ اليوم\nلم تعد لديكِ لجنة اليوم، يرجى مراجعة الإدارة');
+    }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) checkMine(); });
+    window.addEventListener('focus', () => checkMine());
+
     function close() {
       P.classList.remove('on'); document.body.classList.remove('stOn'); clearInterval(timer);
       if (location.hash === '#staff' || location.hash === '#board') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } }

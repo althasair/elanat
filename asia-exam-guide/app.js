@@ -895,12 +895,20 @@
     const c = s.committees.find(c => c.no === no), b = c && s.blocks.find(b => no >= b.from && no <= b.to);
     return c && b ? Object.assign({ section: b.section, sheet: s }, c) : null;
   }
+  // first name + family name only (keeps أبو/عبد/بن… attached)
+  const SN_STOP = ['أم', 'ام', 'أبو', 'ابو', 'عبد', 'بنت', 'بن', 'آل', 'ال'];
+  function shortName(n) {
+    const w = String(n || '').trim().split(/\s+/); if (w.length <= 2) return w.join(' ');
+    const first = [w[0]]; let i = 1; if (SN_STOP.includes(w[0])) { first.push(w[1]); i = 2; }
+    const last = [w[w.length - 1]]; if (w.length - 2 >= i && SN_STOP.includes(w[w.length - 2])) last.unshift(w[w.length - 2]);
+    return [...first, ...last].join(' ');
+  }
   function todayHTML(no) {
     const c = no && sheetCom(no);
     if (!c) return '';
     // invigilator names stay hidden until check-in opens (6:00 on the exam day, or as the admin set it)
     const okInv = window.INV_OK ? window.INV_OK(c.sheet.date) : new Date(Date.now() + (180 + new Date().getTimezoneOffset()) * 60000) >= new Date(c.sheet.date + 'T06:00:00');
-    return `<div class="today"><em>اليوم</em><span>${icon('book', 2)}<b>${esc(c.subject)}</b> · ${esc(c.class)}</span><span>${esc(c.sheet.time || '')}</span>${okInv ? `<span>${icon('eye', 2)}المراقِبات: <b>${esc(c.inv.map(x => x.name).join('، '))}</b></span>` : ''}</div>`;
+    return `<div class="today"><em>اليوم</em><span>${icon('book', 2)}<b>${esc(c.subject)}</b> · ${esc(c.class)}</span><span>${esc(c.sheet.time || '')}</span>${okInv ? `<span>${icon('eye', 2)}المراقِبات: <b>${esc(c.inv.map(x => shortName(x.name)).join('، '))}</b></span>` : ''}</div>`;
   }
 
 

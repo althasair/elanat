@@ -373,6 +373,13 @@
       const head = gr ? gr.replace('{n}', short(p.name)) : `أهلًا وسهلًا بكِ أ. ${short(p.name)}`;
       /* مع التحية اليومية لا تتكرر «صبّحكِ الله بالخير» لمعلمات الشيماء */
       const lines = band.lines.map(l => (gr && !p.external) ? l.replace(/^\{host\}[.،]\s*/, '').replace('{host}', host) : l.replace('{host}', host)).filter(Boolean);
+      const H = WEL.home;
+      if (H && !p.external) {
+        /* معلمات الشيماء: بداية إيجابية، ثم تنبيه الوقت إن تأخرت، ثم التذكير والهاتف */
+        const extra = band.kind === 'ok' ? (H.ok || []) : lines.filter(l => !/المدرّج|القهوة/.test(l));
+        const L = [...(H.positive || []), ...extra, H.remind].filter(Boolean);
+        return `<div class="wmsg ${band.kind}"><h3>${esc(head)}</h3>${L.map(l => `<p>${esc(l)}</p>`).join('')}<div class="ph">${ic('phone')}${esc(H.phone || WEL.phone)}</div>${H.end ? `<p><b>${esc(H.end)}</b></p>` : ''}</div>`;
+      }
       return `<div class="wmsg ${band.kind}"><h3>${esc(head)}</h3>${lines.map(l => `<p>${esc(l.charAt(0) === 'و' && l.startsWith('وشكرًا') ? l.slice(1) : l)}</p>`).join('')}<div class="ph">${ic('phone')}${esc(WEL.phone)}</div></div>`;
     }
 

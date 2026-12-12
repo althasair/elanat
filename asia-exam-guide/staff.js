@@ -295,7 +295,7 @@
       </svg>`;
     }
     const GYM = (D.pending || []).find(x => x.id === 'gym') || {};
-    const placeOf = b => { const L = b && loc(b.section); if (L) return { L, name: G.nameOf(L), floor: G.FLOOR[L.floor], color: L.color, image: L.image, id: L.id }; return { L: null, name: 'القاعة الرياضية', floor: '', color: '#17625F', image: GYM.image, id: null }; };
+    const placeOf = b => { const L = b && loc(b.section); if (L) return { L, name: G.nameOf(L), floor: G.FLOOR[L.floor], color: L.color, image: L.image, id: L.id }; const P = b && (D.pending || []).find(x => x.id === b.section && x.id !== 'gym'); if (P) return { L: null, name: P.short || P.name, floor: '', color: '#1f6e8c', image: P.image, id: null }; return { L: null, name: 'القاعة الرياضية', floor: '', color: '#17625F', image: GYM.image, id: null }; };
 
     /* ---------- واجهة ---------- */
     let tab = 'in', view = { s: 'home' }, filter = 'all', bmode = 'det', bsel = {}, timer = null, admin = false, ed = null, supKey = null, seenBoard = false;
@@ -331,7 +331,7 @@
           <span>${ic('pin')}المقر: <b>${esc(pl.name)}</b>${pl.floor ? ' · ' + esc(pl.floor) : ''}</span>
           ${u.b && u.b.sir && u.b.sir.length ? `<span>${ic('route')}المشرفة: <b>${esc(u.b.sir.join('، '))}</b></span>` : ''}</div>
           ${pl.image ? `<img class="dimg" src="${pl.image}" alt="صورة ${esc(pl.name)}">` : ''}
-          ${pl.id ? miniMap(pl.id) + `<button class="go" data-sec="${pl.id}" data-t="لجنة ${u.c.disp || u.c.no}" data-s="${esc(u.c.class + ' · ' + u.c.subject)}">الطريق إلى اللجنة</button>` : '<p class="nt" style="padding:0 16px">موقع القاعة الرياضية لم يُحدَّد بعد في الدليل.</p>'}</div>`;
+          ${pl.id ? miniMap(pl.id) + `<button class="go" data-sec="${pl.id}" data-t="لجنة ${u.c.disp || u.c.no}" data-s="${esc(u.c.class + ' · ' + u.c.subject)}">الطريق إلى اللجنة</button>` : `<p class="nt" style="padding:0 16px">موقع ${esc(pl.name)} لم يُحدَّد بعد على خريطة الدليل.</p>`}</div>`;
       }
       if (u.k === 'sir') {
         const pl = placeOf(u.b), rng = u.all.map(b => b.from === b.to ? b.from : `${b.from}–${b.to}`).join('، ');

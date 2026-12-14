@@ -87,21 +87,69 @@ textarea:focus,input.box:focus{border-color:var(--gold)}
 #upd{position:fixed;bottom:0;left:0;right:0;background:var(--brown);color:#fff;padding:12px 16px;display:none;align-items:center;justify-content:space-between;font-size:14px;z-index:9}
 #upd button{background:var(--orange);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:Tajawal;font-weight:700}
 .err{color:#B3261E;font-size:13.5px;text-align:center;margin-top:10px;display:none}
+
+/* first page interactive */
+#s-env>*{position:relative;z-index:1}
+#s-env>#dust{position:fixed;inset:0;pointer-events:none;z-index:0}
+#s-env>.flash{position:fixed;z-index:5}
+.env-top{transition:opacity .4s}
+#s-env.opened .env-top,#s-env.opened .x{opacity:0;transition:opacity .4s}
+.env-top{text-align:center;margin-bottom:34px}
+.env-top img{width:46px;animation:spin 6s ease-in-out infinite}
+@keyframes spin{50%{transform:rotate(14deg) scale(1.12)}}
+.env-to{font-family:Tajawal,sans-serif;font-weight:800;font-size:34px;background:linear-gradient(90deg,#7A4A2E,#E2711D,#C9A04E,#7A4A2E);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;margin:6px 0 8px}
+@keyframes shine{to{background-position:300% 0}}
+.env-sub{font-size:15px;color:var(--brown2);min-height:26px}
+.env-sub:after{content:"|";margin-right:2px;animation:blink 1s infinite;color:var(--orange)}
+@keyframes blink{50%{opacity:0}}
+.stage{animation:float 4s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes float{50%{transform:translateY(-12px)}}
+.envelope{transition:transform .25s ease-out}
+.shadow{width:240px;height:22px;margin:22px auto 0;border-radius:50%;background:radial-gradient(ellipse,rgba(74,44,29,.28),transparent 70%);animation:shadow 4s ease-in-out infinite}
+@keyframes shadow{50%{transform:scale(.82);opacity:.6}}
+.seal{cursor:pointer}
+.seal:before{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(226,113,29,.55);animation:ring 1.8s ease-out infinite}
+@keyframes ring{from{transform:scale(.8);opacity:1}to{transform:scale(1.7);opacity:0}}
+.seal{animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.09)}24%{transform:scale(1)}}
+.envelope.open .seal{animation:none;opacity:0;transform:scale(1.6) rotate(25deg);transition:opacity .5s,transform .5s}
+.tap{display:flex;flex-direction:column;align-items:center;margin-top:8px;color:var(--muted);font-size:15px}
+.tap img{width:40px;animation:tap 1.2s ease-in-out infinite;margin-bottom:4px}
+@keyframes tap{50%{transform:translateY(8px)}}
+.envelope.open~.x{opacity:0}
+.flash{position:fixed;inset:0;background:radial-gradient(circle,#FFF6E3 0%,rgba(255,246,227,0) 70%);opacity:0;pointer-events:none;z-index:5;transition:opacity .6s}
+.flash.on{opacity:1}
+/* letter stagger */
+#s-letter.on .card > *{opacity:0;animation:rise .6s ease forwards}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.face img{width:46px;height:46px;display:block;margin:0 auto;transition:transform .25s;filter:drop-shadow(0 4px 4px rgba(74,44,29,.18))}
+.face.sel img{transform:scale(1.2) rotate(-6deg)}
+.face:hover img{transform:scale(1.1)}
+.done-ic img{width:70px;animation:float 3s ease-in-out infinite}
 </style>
 </head>
 <body>
 
 <!-- 1. الظرف -->
 <section class="screen on" id="s-env">
-  <div class="env-to">رسالة إليكِ</div>
-  <div class="envelope" id="envelope">
-    <div class="env-back"></div>
-    <div class="env-letter">رحم الله امرأً<br>أهدى إليّ عيوبي</div>
-    <div class="env-front"></div>
-    <div class="env-flap"></div>
-    <div class="seal"><span>ش</span></div>
+  <canvas id="dust"></canvas>
+  <div class="env-top">
+    <img src="e/spark.png" alt="">
+    <div class="env-to">رسالة إليكِ</div>
+    <div class="env-sub" id="typer"></div>
   </div>
-  <div class="env-hint">اضغطي على الختم لفتح الرسالة</div>
+  <div class="stage">
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <div class="env-letter">رحم الله امرأً<br>أهدى إليّ عيوبي</div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="seal" id="seal"><span>ش</span></div>
+    </div>
+  </div>
+  <div class="shadow x"></div>
+  <div class="tap x" id="tapHint"><img src="e/tap.png" alt="">اضغطي على الختم لفتح الرسالة</div>
+  <div class="flash" id="flash"></div>
 </section>
 
 <!-- 2. الرسالة -->
@@ -139,7 +187,7 @@ textarea:focus,input.box:focus{border-color:var(--gold)}
 <!-- 5. الشكر -->
 <section class="screen" id="s-done">
   <div class="wrap"><div class="card" style="text-align:center">
-    <div class="done-ic">🤍</div>
+    <div class="done-ic"><img src="e/heart.png" alt=""></div>
     <h2 id="doneTitle">وصل رأيكِ، وهو أمانة عندي</h2>
     <p class="sub" id="doneText" style="margin-top:8px">شكرًا لأنكِ أهديتِني ما لا أراه. جزاكِ الله خيرًا، وبارك في عملكِ ووقتكِ.</p>
     <div class="ayah" style="font-size:19px">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾<small>سورة طه: 114</small></div>
@@ -150,7 +198,7 @@ textarea:focus,input.box:focus{border-color:var(--gold)}
 <div id="upd"><span>يتوفر تحديث للصفحة، يرجى التحديث</span><button onclick="location.reload()">تحديث</button></div>
 
 <script>
-const VERSION = "2026-12-14-b";
+const VERSION = "2026-12-14-c";
 /* ضعي هنا رابط Web App من Google Apps Script */
 const SCRIPT_URL = "PASTE_WEB_APP_URL_HERE";
 
@@ -158,8 +206,8 @@ const MONTHS=["يناير","فبراير","مارس","أبريل","مايو","ي
 const now=new Date(); const MONTH_LABEL=MONTHS[now.getMonth()]+" "+now.getFullYear();
 document.querySelectorAll("[data-month]").forEach(e=>e.textContent="شهر التنفيذ: "+MONTH_LABEL);
 
-const AGREE=[["😍","موافقة بشدة",4],["🙂","موافقة",3],["😕","غير موافقة",2],["😞","غير موافقة بشدة",1]];
-const SATIS=[["😍","راضية جدًا",4],["🙂","راضية",3],["😕","غير راضية",2],["😞","غير راضية إطلاقًا",1]];
+const AGREE=[["4","موافقة بشدة",4],["3","موافقة",3],["2","غير موافقة",2],["1","غير موافقة بشدة",1]];
+const SATIS=[["4","راضية جدًا",4],["3","راضية",3],["2","غير راضية",2],["1","غير راضية إطلاقًا",1]];
 
 const ROLES=[["coord","منسقة"],["teacher","معلمة"],["elearn","منسقة التعليم الإلكتروني"],["lrc","مسؤولة مصادر التعلم"],["lab","محضرة مختبر"],["counsel","مرشدة أكاديمية"],["activ","أخصائية أنشطة"]];
 const SUPPORT=["elearn","lrc","lab","counsel","activ"];
@@ -183,10 +231,32 @@ let role=null, steps=[], idx=0; const ans={}; const shown={};
 function go(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));document.getElementById(id).classList.add("on");window.scrollTo(0,0);}
 
 let doneBefore=false; try{doneBefore=localStorage.getItem("raay_done_"+VERSION.slice(0,7))==="1";}catch(e){}
-document.getElementById("envelope").onclick=function(){
-  if(this.classList.contains("open"))return; this.classList.add("open");
-  setTimeout(()=>{ if(doneBefore){document.getElementById("doneTitle").textContent="سبق أن وصلني رأيكِ";document.getElementById("doneText").textContent="شكرًا لكِ من القلب، فقد استلمتُ استجابتكِ من قبل.";go("s-done");} else go("s-letter"); },1900);
+/* typewriter */
+(function(){const t="في ختام الفصل الدراسي الأول… كلماتٌ من القلب إليكِ";const el=document.getElementById("typer");let i=0;(function step(){if(i<=t.length){el.textContent=t.slice(0,i++);setTimeout(step,i<3?400:70);}})();})();
+/* gold dust */
+const cv=document.getElementById("dust"),cx=cv.getContext("2d");let W,H,parts=[],burst=[];
+function rs(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;cv.style.width=innerWidth+"px";cv.style.height=innerHeight+"px";}
+rs();addEventListener("resize",rs);
+for(let i=0;i<46;i++)parts.push({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.6,s:Math.random()*.0007+.0002,a:Math.random()*Math.PI*2});
+let running=true;
+(function loop(){if(!running)return;cx.clearRect(0,0,W,H);const d=devicePixelRatio;
+parts.forEach(p=>{p.y-=p.s;p.a+=.02;if(p.y<-.02){p.y=1.02;p.x=Math.random();}const x=(p.x+Math.sin(p.a)*.01)*W,y=p.y*H;cx.beginPath();cx.arc(x,y,p.r*d,0,7);cx.fillStyle="rgba(201,160,78,"+(.35+.35*Math.sin(p.a))+")";cx.fill();});
+burst=burst.filter(b=>b.l>0);burst.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=.12*d;b.l-=1;cx.save();cx.translate(b.x,b.y);cx.rotate(b.l/8);cx.fillStyle=b.c;cx.globalAlpha=Math.min(1,b.l/30);cx.fillRect(-b.w/2,-b.w/4,b.w,b.w/2);cx.restore();});
+requestAnimationFrame(loop);})();
+function doBurst(){const r=document.getElementById("seal").getBoundingClientRect(),d=devicePixelRatio,X=(r.left+r.width/2)*d,Y=(r.top+r.height/2)*d,C=["#C9A04E","#E2711D","#F3D28B","#B4471C","#FFE9C2"];
+for(let i=0;i<90;i++){const a=Math.random()*Math.PI*2,v=(Math.random()*7+3)*d;burst.push({x:X,y:Y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4*d,l:60+Math.random()*40,w:(Math.random()*7+4)*d,c:C[i%5]});}}
+/* tilt */
+const envEl=document.getElementById("envelope");
+addEventListener("pointermove",e=>{if(envEl.classList.contains("open"))return;const rx=(e.clientY/innerHeight-.5)*-14,ry=(e.clientX/innerWidth-.5)*18;envEl.style.transform="rotateX("+rx+"deg) rotateY("+ry+"deg)";});
+envEl.onclick=function(){
+  if(this.classList.contains("open"))return; this.style.transform=""; document.getElementById("s-env").classList.add("opened"); doBurst(); this.classList.add("open");
+  if(navigator.vibrate)try{navigator.vibrate(30);}catch(e){}
+  setTimeout(()=>document.getElementById("flash").classList.add("on"),1700);
+  setTimeout(()=>{ running=false; cv.style.display="none"; document.getElementById("flash").classList.remove("on");
+    if(doneBefore){document.getElementById("doneTitle").textContent="سبق أن وصلني رأيكِ";document.getElementById("doneText").textContent="شكرًا لكِ من القلب، فقد استلمتُ استجابتكِ من قبل.";go("s-done");} else go("s-letter"); },2300);
 };
+/* stagger letter */
+document.querySelectorAll("#s-letter .card > *").forEach((el,i)=>el.style.animationDelay=(i*0.28)+"s");
 
 const rolesEl=document.getElementById("roles");
 ROLES.forEach(([k,t],i)=>{const d=document.createElement("div");d.className="role"+(i===ROLES.length-1?" wide":"");d.textContent=t;d.onclick=()=>{document.querySelectorAll(".role").forEach(x=>x.classList.remove("sel"));d.classList.add("sel");role=k;document.getElementById("roleNext").disabled=false;};rolesEl.appendChild(d);});
@@ -220,7 +290,7 @@ function render(){
   const back = idx>0?'<button class="btn back" onclick="prev()">السابق</button>':'';
   if(s.t==="rate"){
     const cur=ans[s.q];
-    card.innerHTML='<div class="qtext">'+s.q+'</div><div class="faces">'+s.scale.map(([e,l,v])=>'<div class="face'+(cur===l?' sel':'')+'" data-l="'+l+'" data-v="'+v+'"><b>'+e+'</b><span>'+l+'</span></div>').join("")+'</div><div class="react'+(shown[s.q]?' on':'')+'" id="react">'+(shown[s.q]||"")+'</div><div class="nav">'+back+'<button class="btn" id="nx" '+(cur?'':'disabled')+' onclick="next()">التالي</button></div>';
+    card.innerHTML='<div class="qtext">'+s.q+'</div><div class="faces">'+s.scale.map(([e,l,v])=>'<div class="face'+(cur===l?' sel':'')+'" data-l="'+l+'" data-v="'+v+'"><img src="e/'+e+'.png" alt=""><span>'+l+'</span></div>').join("")+'</div><div class="react'+(shown[s.q]?' on':'')+'" id="react">'+(shown[s.q]||"")+'</div><div class="nav">'+back+'<button class="btn" id="nx" '+(cur?'':'disabled')+' onclick="next()">التالي</button></div>';
     card.querySelectorAll(".face").forEach(f=>f.onclick=()=>{
       card.querySelectorAll(".face").forEach(x=>x.classList.remove("sel"));f.classList.add("sel");
       ans[s.q]=f.dataset.l; const r=document.getElementById("react"); r.classList.remove("on");
@@ -228,7 +298,7 @@ function render(){
       document.getElementById("nx").disabled=false;
     });
   } else if(s.t==="gate"){
-    card.innerHTML='<div class="qtext">هل استخدمتِ منصة الميزان أو سبع سنابل في الفصل الدراسي الأول؟</div><div class="yn"><div class="face" onclick="gate(1)"><b>✔️</b><span>نعم</span></div><div class="face" onclick="gate(0)"><b>➖</b><span>لا</span></div></div><div class="nav">'+back+'</div>';
+    card.innerHTML='<div class="qtext">هل استخدمتِ منصة الميزان أو سبع سنابل في الفصل الدراسي الأول؟</div><div class="yn"><div class="face" onclick="gate(1)"><img src="e/yes.png" alt=""><span>نعم</span></div><div class="face" onclick="gate(0)"><img src="e/no.png" alt=""><span>لا</span></div></div><div class="nav">'+back+'</div>';
   } else if(s.t==="intro"){
     card.innerHTML='<h2 style="margin-bottom:14px">منصتا الميزان وسبع سنابل</h2><div class="intro-sec">'+PLAT_INTRO+'</div><div class="nav">'+back+'<button class="btn" onclick="next()">التالي</button></div>';
   } else if(s.t==="list"){

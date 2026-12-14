@@ -163,6 +163,12 @@ textarea:focus,input.box:focus{border-color:var(--gold)}
 .seal{width:84px;height:84px;margin-left:-42px;top:80px;border-radius:52% 48% 50% 46% / 47% 53% 45% 55%}
 .seal span.st{font-family:Tajawal,sans-serif;font-size:11px;font-weight:800;line-height:1.35;text-align:center;letter-spacing:.2px;color:#F3D28B;text-shadow:0 -1px 0 rgba(0,0,0,.45),0 1px 0 rgba(255,220,190,.25)}
 .seal:after{inset:9px;border-radius:50%}
+
+/* night sky (lighter, graded) */
+#s-env{background:linear-gradient(180deg,#1E2B5E 0%,#2C3C7A 35%,#4A5294 60%,#7E6596 82%,#B98A8E 100%)}
+#s-env:after{top:auto;bottom:-170px;transform:translateX(-50%);width:140%;height:340px;background:radial-gradient(ellipse at 50% 100%,rgba(255,196,150,.45),rgba(176,122,134,.15) 50%,transparent 70%)}
+.moon{position:absolute;top:16px;left:20px;width:36px;height:36px;border-radius:50%;box-shadow:10px -3px 0 0 #FCE9B8;filter:drop-shadow(0 0 10px rgba(252,233,184,.7));transform:rotate(-20deg);z-index:1}
+.shadow{background:radial-gradient(ellipse,rgba(20,20,60,.45),transparent 70%)}
 </style>
 </head>
 <body>
@@ -170,6 +176,7 @@ textarea:focus,input.box:focus{border-color:var(--gold)}
 <!-- 1. الظرف -->
 <section class="screen on" id="s-env">
   <canvas id="dust"></canvas>
+  <div class="moon"></div>
   <div class="ayah-top">
     <div class="orn">✦</div>
     <div class="q">﴿إِنْ أُرِيدُ إِلَّا ٱلْإِصْلَٰحَ مَا ٱسْتَطَعْتُ ۚ وَمَا تَوْفِيقِىٓ إِلَّا بِٱللَّهِ﴾</div>
@@ -240,7 +247,7 @@ textarea:focus,input.box:focus{border-color:var(--gold)}
 <div id="upd"><span>يتوفر تحديث للصفحة، يرجى التحديث</span><button onclick="location.reload()">تحديث</button></div>
 
 <script>
-const VERSION = "2026-12-14-j";
+const VERSION = "2026-12-14-k";
 /* ضعي هنا رابط Web App من Google Apps Script */
 const SCRIPT_URL = "PASTE_WEB_APP_URL_HERE";
 
@@ -251,11 +258,13 @@ document.querySelectorAll("[data-month]").forEach(e=>e.textContent="شهر ال�
 const AGREE=[["4","موافقة بشدة",4],["3","موافقة",3],["2","غير موافقة",2],["1","غير موافقة بشدة",1]];
 const SATIS=[["4","راضية جدًا",4],["3","راضية",3],["2","غير راضية",2],["1","غير راضية إطلاقًا",1]];
 
-const ROLES=[["coord","منسقة"],["teacher","معلمة"],["other","أخرى"]];
+const ROLES=[["coord","منسقة"],["teacher","معلمة"],["admin","مشرفة إدارية"],["other","أخرى"]];
 const SUPPORT=["other"];
 
 const COMMON=["أشعر بالارتياح عند مناقشة النائبة الأكاديمية في أمور العمل.","تتعامل النائبة الأكاديمية مع الجميع باحترام وعدالة.","يسهل الوصول إلى النائبة الأكاديمية عند الحاجة.","تستمع النائبة الأكاديمية إلى الآراء والمقترحات وتأخذها بعين الاعتبار.","تقدّم النائبة الأكاديمية تغذية راجعة واضحة تساعدني على تطوير أدائي.","تُبرز النائبة الأكاديمية نقاط القوة في عملي قبل جوانب التطوير.","أجد دعمًا فعليًا من النائبة الأكاديمية عند مواجهة مشكلة في العمل.","يتم تقدير إنجازاتي والإشادة بها.","تحرص النائبة الأكاديمية على نشر التعاميم والسياسات بصورة واضحة وفي وقتها.","الاجتماعات التي تعقدها النائبة الأكاديمية هادفة ومثمرة.","أدوات المتابعة والمنصات المستخدمة تسهّل عملي ولا تزيد العبء عليّ."];
-const COORD=["تتابع النائبة الأكاديمية تنفيذ الخطة السنوية للقسم متابعة داعمة.","ملاحظات النائبة الأكاديمية على تقارير القسم دقيقة ومبنية على أدلة.","تساعدني قراءة النتائج مع النائبة الأكاديمية على وضع إجراءات لرفع التحصيل.","ساعدني الدعم المقدَّم على تطوير مهاراتي القيادية في إدارة القسم.","تتابع النائبة الأكاديمية تنفيذ توصيات الموجهين التربويين بما يخدم القسم.","تتم إجراءات الرخص المهنية للمنسقات والمعلمات بوضوح وتنظيم."];
+const COORD=["تساعدني النائبة الأكاديمية على اتخاذ القرارات المناسبة في قسمي.","أجد من النائبة الأكاديمية إنصاتًا واهتمامًا حين أعرض مشكلات قسمي.","تمنحني النائبة الأكاديمية الثقة والمساحة لإدارة قسمي.","تساندني النائبة الأكاديمية في التعامل مع المواقف الصعبة داخل القسم.","ملاحظات النائبة الأكاديمية على خطط القسم وتقاريره دقيقة ومبنية على أدلة.","تساعدني قراءة النتائج مع النائبة الأكاديمية على وضع إجراءات لرفع التحصيل.","ساعدني الدعم المقدَّم على تطوير مهاراتي القيادية."];
+const ADMIN=["يتم التنسيق معي بوضوح وفي وقت مناسب في الأمور الأكاديمية التي تخص عملي (الاختبارات، الجداول، الاحتياط).","يسود التعاون بين النائبة الأكاديمية والإشراف الإداري بما يسهّل عملي."];
+const ADMIN_SKIP=[4,5,10];
 const TEACH=["ساعدتني الزيارات الصفية للنائبة الأكاديمية على تحسين ممارساتي التدريسية.","التوصيات التي تقدّمها بعد الزيارة واقعية وقابلة للتطبيق.","تلبي برامج التطوير المهني في المدرسة احتياجاتي الفعلية.","أتلقى دعمًا في تنفيذ إجراءات رفع التحصيل لطالباتي.","أجد تشجيعًا على دمج التكنولوجيا في التعليم.","تتم إجراءات الرخص المهنية بوضوح وتنظيم."];
 const SUPP=["مهامي الوظيفية واضحة لي ومحددة.","استمارة متابعة أدائي عادلة وتعكس عملي الفعلي.","تقدّم النائبة الأكاديمية الدعم والإمكانات اللازمة لأداء مهامي.","يتم إشراكي في البرامج والأنشطة الأكاديمية في المدرسة.","أشعر أن دوري مقدَّر ضمن الفريق الأكاديمي."];
 const PLAT=["ساعدتني المنصتان على تنظيم عملي وتوثيقه في مكان واحد.","التعامل مع المنصتين سهل، والجهد المبذول في التوثيق مناسب وغير مرهق.","ساعدتني سبع سنابل على فهم إجراءات رفع التحصيل وتطبيقها مع طالباتي (التعزيز، التواصل مع أولياء الأمور، التغذية الراجعة، الحصص الإثرائية).","كانت المنصتان داعمتين لعملي، وأبرزتا جهدي وإنجازاتي بشكل عادل.","أرغب في الاستمرار في استخدام المنصتين في الفصل الدراسي الثاني."];
@@ -279,10 +288,13 @@ let doneBefore=false; try{doneBefore=localStorage.getItem("raay_done_"+VERSION.s
 const cv=document.getElementById("dust"),cx=cv.getContext("2d");let W,H,parts=[],burst=[];
 function rs(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;cv.style.width=innerWidth+"px";cv.style.height=innerHeight+"px";}
 rs();addEventListener("resize",rs);
-for(let i=0;i<46;i++)parts.push({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.6,s:Math.random()*.0007+.0002,a:Math.random()*Math.PI*2});
+for(let i=0;i<110;i++){const y=Math.pow(Math.random(),1.6);parts.push({x:Math.random(),y,r:Math.random()*1.5+.4+(Math.random()<.08?1.2:0),a:Math.random()*Math.PI*2,sp:Math.random()*.04+.01});}
+let shoot=null;
 let running=true;
 (function loop(){if(!running)return;cx.clearRect(0,0,W,H);const d=devicePixelRatio;
-parts.forEach(p=>{p.y-=p.s;p.a+=.02;if(p.y<-.02){p.y=1.02;p.x=Math.random();}const x=(p.x+Math.sin(p.a)*.01)*W,y=p.y*H;cx.beginPath();cx.arc(x,y,p.r*d,0,7);cx.fillStyle="rgba(243,210,139,"+(.45+.4*Math.sin(p.a))+")";cx.fill();});
+parts.forEach(p=>{p.a+=p.sp;const x=p.x*W,y=p.y*H,al=(.35+.6*Math.abs(Math.sin(p.a)))*(1-p.y*.55);cx.beginPath();cx.arc(x,y,p.r*d,0,7);cx.fillStyle="rgba(255,248,225,"+al+")";cx.fill();if(p.r>1.6){cx.strokeStyle="rgba(255,248,225,"+al*.5+")";cx.lineWidth=d*.6;cx.beginPath();cx.moveTo(x-p.r*3*d,y);cx.lineTo(x+p.r*3*d,y);cx.moveTo(x,y-p.r*3*d);cx.lineTo(x,y+p.r*3*d);cx.stroke();}});
+if(!shoot&&Math.random()<.006)shoot={x:Math.random()*W*.6+W*.4,y:Math.random()*H*.3,l:0};
+if(shoot){shoot.l+=1;const sx=shoot.x-shoot.l*9*d,sy=shoot.y+shoot.l*4*d;const g=cx.createLinearGradient(sx,sy,sx+70*d,sy-31*d);g.addColorStop(0,"rgba(255,248,225,.9)");g.addColorStop(1,"rgba(255,248,225,0)");cx.strokeStyle=g;cx.lineWidth=1.6*d;cx.beginPath();cx.moveTo(sx,sy);cx.lineTo(sx+70*d,sy-31*d);cx.stroke();if(shoot.l>45)shoot=null;}
 burst=burst.filter(b=>b.l>0);burst.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=.12*d;b.l-=1;cx.save();cx.translate(b.x,b.y);cx.rotate(b.l/8);cx.fillStyle=b.c;cx.globalAlpha=Math.min(1,b.l/30);cx.fillRect(-b.w/2,-b.w/4,b.w,b.w/2);cx.restore();});
 requestAnimationFrame(loop);})();
 function doBurst(){const r=document.getElementById("seal").getBoundingClientRect(),d=devicePixelRatio,X=(r.left+r.width/2)*d,Y=(r.top+r.height/2)*d,C=["#C9A04E","#E2711D","#F3D28B","#B4471C","#FFE9C2"];
@@ -301,20 +313,22 @@ envEl.onclick=function(){
 document.querySelectorAll("#s-letter .card > *").forEach((el,i)=>el.style.animationDelay=(i*0.28)+"s");
 
 const rolesEl=document.getElementById("roles");
-ROLES.forEach(([k,t],i)=>{const d=document.createElement("div");d.className="role"+(i===ROLES.length-1?" wide":"");d.textContent=t;d.onclick=()=>{document.querySelectorAll(".role").forEach(x=>x.classList.remove("sel"));d.classList.add("sel");role=k;document.getElementById("roleNext").disabled=false;};rolesEl.appendChild(d);});
+ROLES.forEach(([k,t],i)=>{const d=document.createElement("div");d.className="role";d.textContent=t;d.onclick=()=>{document.querySelectorAll(".role").forEach(x=>x.classList.remove("sel"));d.classList.add("sel");role=k;document.getElementById("roleNext").disabled=false;};rolesEl.appendChild(d);});
 
 function startQs(){
   steps=[]; const S="دعم النائبة الأكاديمية";
-  COMMON.forEach(q=>steps.push({t:"rate",q,sec:S,scale:AGREE}));
-  const own = role==="coord"?COORD: role==="teacher"?TEACH: SUPP;
-  const ownName = role==="coord"?"أسئلة المنسقات": role==="teacher"?"أسئلة المعلمات":"أسئلة خاصة بمهامكِ";
+  COMMON.forEach((q,i)=>{ if(role==="admin"&&ADMIN_SKIP.includes(i))return; steps.push({t:"rate",q,sec:S,scale:AGREE}); });
+  const own = role==="coord"?COORD: role==="teacher"?TEACH: role==="admin"?ADMIN: SUPP;
+  const ownName = role==="coord"?"أسئلة المنسقات": role==="teacher"?"أسئلة المعلمات": role==="admin"?"أسئلة الإشراف الإداري":"أسئلة خاصة بمهامكِ";
   own.forEach(q=>steps.push({t:"rate",q,sec:ownName,scale:AGREE}));
-  const P="منصتا الميزان وسبع سنابل";
-  if(SUPPORT.includes(role)) steps.push({t:"gate",sec:P});
-  steps.push({t:"intro",sec:P,plat:1});
-  PLAT.forEach(q=>steps.push({t:"rate",q,sec:P,scale:AGREE,plat:1}));
-  steps.push({t:"list",q:"أكثر ما أعجبني في المنصتين:",sec:P,plat:1});
-  steps.push({t:"list",q:"ما أقترح تغييره أو تحسينه في المنصتين:",sec:P,plat:1});
+  if(role!=="admin"){
+    const P="منصتا الميزان وسبع سنابل";
+    if(SUPPORT.includes(role)) steps.push({t:"gate",sec:P});
+    steps.push({t:"intro",sec:P,plat:1});
+    PLAT.forEach(q=>steps.push({t:"rate",q,sec:P,scale:AGREE,plat:1}));
+    steps.push({t:"list",q:"أكثر ما أعجبني في المنصتين:",sec:P,plat:1});
+    steps.push({t:"list",q:"ما أقترح تغييره أو تحسينه في المنصتين:",sec:P,plat:1});
+  }
   const E="الختام";
   steps.push({t:"rate",q:"بشكل عام، ما مدى رضاكِ عن الدعم الذي تقدّمه النائبة الأكاديمية؟",sec:E,scale:SATIS});
   steps.push({t:"text",q:"أبرز ما يميز دعم النائبة الأكاديمية لكِ:",sec:E});

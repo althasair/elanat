@@ -126,6 +126,15 @@ textarea:focus,input.box:focus{border-color:var(--gold)}
 .face.sel img{transform:scale(1.2) rotate(-6deg)}
 .face:hover img{transform:scale(1.1)}
 .done-ic img{width:70px;animation:float 3s ease-in-out infinite}
+
+/* glossy cards like reference */
+.faces{gap:7px}
+.face{position:relative;background:linear-gradient(180deg,#FFFDF8 0%,#F7EEE1 100%);border:2px solid #EADCC6;border-radius:20px;padding:12px 3px 12px;box-shadow:0 8px 16px -8px rgba(122,74,46,.35),0 2px 3px rgba(122,74,46,.08),inset 0 2px 0 #fff,inset 0 -3px 6px rgba(201,160,78,.12);overflow:hidden}
+.face:before{content:"";position:absolute;top:4px;left:8%;right:8%;height:38%;border-radius:16px 16px 40% 40%;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0));pointer-events:none}
+.face img{width:52px;height:52px;position:relative;filter:drop-shadow(0 6px 6px rgba(150,90,20,.28))}
+.face span{position:relative;font-size:13px;font-weight:800;color:#5A2E12;margin-top:8px;line-height:1.35}
+.face.sel{border:2.5px solid #F07A1E;background:linear-gradient(180deg,#FFF1E3 0%,#FBDDC2 100%);box-shadow:0 0 0 3px rgba(240,122,30,.18),0 0 18px rgba(240,122,30,.45),inset 0 2px 0 #fff}
+.face.sel img{transform:scale(1.12)}
 </style>
 </head>
 <body>
@@ -198,7 +207,7 @@ textarea:focus,input.box:focus{border-color:var(--gold)}
 <div id="upd"><span>يتوفر تحديث للصفحة، يرجى التحديث</span><button onclick="location.reload()">تحديث</button></div>
 
 <script>
-const VERSION = "2026-12-14-c";
+const VERSION = "2026-12-14-d";
 /* ضعي هنا رابط Web App من Google Apps Script */
 const SCRIPT_URL = "PASTE_WEB_APP_URL_HERE";
 

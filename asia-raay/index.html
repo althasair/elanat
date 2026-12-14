@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>رسالة إليكِ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#FBF6EC;--paper:#FFFDF8;--brown:#4A2C1D;--brown2:#7A4A2E;--orange:#E2711D;--gold:#C9A04E;--muted:#8B7765;--line:#E9DCC6}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:Tajawal,sans-serif;background:radial-gradient(ellipse at top,#FFF8EC 0%,#F3E7D3 70%,#EADBC2 100%);color:var(--brown);min-height:100vh;overflow-x:hidden}
+.screen{display:none;min-height:100vh;padding:28px 18px 40px;flex-direction:column;align-items:center;justify-content:center}
+.screen.on{display:flex;animation:fade .6s ease}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.wrap{width:100%;max-width:520px}
+/* envelope */
+.env-hint{font-size:15px;color:var(--muted);margin-top:26px;letter-spacing:.3px;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.env-to{font-family:'Aref Ruqaa',serif;font-size:30px;color:var(--brown2);margin-bottom:26px}
+.envelope{position:relative;width:300px;height:200px;cursor:pointer;perspective:900px;filter:drop-shadow(0 22px 26px rgba(74,44,29,.28)) drop-shadow(0 4px 6px rgba(74,44,29,.18))}
+.env-back{position:absolute;inset:0;background:linear-gradient(160deg,#F7EBD5,#E8D3AE);border-radius:10px;border:1px solid #D9C092}
+.env-letter{position:absolute;left:18px;right:18px;top:16px;height:160px;background:var(--paper);border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.12);transition:transform 1s cubic-bezier(.3,.8,.3,1) .55s;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-family:Amiri,serif;font-size:17px;color:var(--brown);line-height:1.8}
+.env-front{position:absolute;inset:0;border-radius:10px;overflow:hidden;pointer-events:none}
+.env-front:before{content:"";position:absolute;left:0;bottom:0;width:0;height:0;border-left:150px solid #EAD6B2;border-top:100px solid transparent;border-bottom:100px solid #E4CDA4}
+.env-front:after{content:"";position:absolute;right:0;bottom:0;width:0;height:0;border-right:150px solid #EAD6B2;border-top:100px solid transparent;border-bottom:100px solid #E4CDA4}
+.env-flap{position:absolute;top:0;left:0;width:100%;height:120px;transform-origin:top;transition:transform .7s ease;z-index:3}
+.env-flap:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#EFDDBB,#DFC596);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:10px 10px 0 0}
+.seal{position:absolute;left:50%;top:92px;width:64px;height:64px;margin-left:-32px;border-radius:50%;z-index:4;background:radial-gradient(circle at 35% 30%,#E7834A 0%,#B4471C 45%,#7E2A0E 100%);box-shadow:0 4px 10px rgba(80,20,0,.45),inset 0 -4px 8px rgba(0,0,0,.35),inset 0 3px 6px rgba(255,200,160,.4);display:flex;align-items:center;justify-content:center;transition:opacity .4s,transform .4s}
+.seal span{font-family:'Aref Ruqaa',serif;font-size:30px;color:#FFE2C7;text-shadow:0 -1px 0 rgba(0,0,0,.4),0 1px 0 rgba(255,220,190,.35)}
+.seal:after{content:"";position:absolute;inset:6px;border-radius:50%;border:1.5px dashed rgba(255,215,180,.45)}
+.envelope.open .seal{opacity:0;transform:scale(.6)}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .env-letter{transform:translateY(-110px);z-index:2}
+.env-front{z-index:3}
+/* card */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px 22px;box-shadow:0 18px 40px -18px rgba(74,44,29,.35),0 2px 6px rgba(74,44,29,.08);position:relative}
+.card:before{content:"";position:absolute;inset:7px;border:1px solid #F0E4CE;border-radius:16px;pointer-events:none}
+.saying{font-family:Amiri,serif;font-size:22px;text-align:center;color:var(--orange);margin-bottom:16px;font-weight:700}
+.letter p{font-size:15.5px;line-height:2;text-align:justify;margin-bottom:8px}
+.ayah{font-family:Amiri,serif;font-size:21px;text-align:center;color:var(--brown2);margin:12px 0;font-weight:700}
+.ayah small{display:block;font-family:Tajawal;font-size:12px;color:var(--muted);font-weight:400}
+.lock{background:#F7EFE1;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.8;color:var(--brown2);margin-top:14px;border-right:3px solid var(--gold)}
+.sign{text-align:left;margin-top:14px;font-family:'Aref Ruqaa',serif;font-size:26px;color:var(--brown2)}
+.month{display:inline-block;font-size:12px;color:var(--muted);background:#F5EBDA;border-radius:20px;padding:4px 12px;margin-bottom:12px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-family:Tajawal;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(180deg,#E9812F,#C85F14);box-shadow:0 6px 14px -4px rgba(200,95,20,.55),inset 0 1px 0 rgba(255,255,255,.25);cursor:pointer;margin-top:18px}
+.btn:disabled{opacity:.45}
+.btn.ghost{background:none;color:var(--muted);box-shadow:none;font-weight:500;font-size:14px;margin-top:6px;padding:8px}
+h2{font-size:20px;text-align:center;margin-bottom:6px}
+.sub{font-size:14px;color:var(--muted);text-align:center;margin-bottom:16px;line-height:1.8}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.role{border:1.5px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center;font-size:14.5px;font-weight:500;background:#fff;cursor:pointer;transition:.2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.role.sel{border-color:var(--orange);background:#FFF3E8;color:#B4510F;font-weight:700;box-shadow:0 4px 10px -4px rgba(226,113,29,.4)}
+.role.wide{grid-column:1/-1}
+/* question */
+.topbar{width:100%;max-width:520px;margin-bottom:14px}
+.prog{height:7px;background:#EADBC2;border-radius:10px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--orange));width:0;transition:width .5s}
+.sec{font-size:12.5px;color:var(--muted);margin-top:8px;display:flex;justify-content:space-between}
+.qtext{font-size:18.5px;font-weight:700;line-height:1.8;text-align:center;min-height:70px;display:flex;align-items:center;justify-content:center;margin:4px 0 20px}
+.faces{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.face{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 2px 10px;text-align:center;cursor:pointer;transition:transform .15s,border-color .2s}
+.face b{display:block;font-size:34px;line-height:1.2;transition:transform .2s}
+.face span{display:block;font-size:11.5px;color:var(--brown2);margin-top:6px;line-height:1.4}
+.face:active{transform:scale(.94)}
+.face.sel{border-color:var(--orange);background:#FFF3E8}
+.face.sel b{transform:scale(1.18)}
+.react{min-height:64px;margin-top:16px;text-align:center;font-family:'Aref Ruqaa',serif;font-size:21px;line-height:1.7;color:var(--brown2);opacity:0;transition:opacity .4s}
+.react.on{opacity:1}
+.nav{display:flex;gap:10px;margin-top:6px}
+.nav .btn{margin-top:8px}
+.nav .back{flex:0 0 90px;background:#fff;color:var(--brown2);border:1.5px solid var(--line);box-shadow:none;font-weight:500}
+.intro-sec{font-size:15.5px;line-height:2;text-align:justify}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+textarea,input.box{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-family:Tajawal;font-size:15px;color:var(--brown);background:#fff;resize:none;outline:none}
+textarea:focus,input.box:focus{border-color:var(--gold)}
+.boxes{display:flex;flex-direction:column;gap:8px}
+.brow{display:flex;align-items:center;gap:8px}
+.brow em{font-style:normal;flex:0 0 26px;height:26px;border-radius:50%;background:#F5EBDA;color:var(--brown2);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.add{align-self:center;margin-top:6px;width:44px;height:44px;border-radius:50%;border:1.5px dashed var(--gold);background:#FFFBF2;color:var(--orange);font-size:24px;cursor:pointer}
+.opt{font-size:12.5px;color:var(--muted);text-align:center;margin-top:-12px;margin-bottom:14px}
+.done-ic{font-size:54px;text-align:center;margin-bottom:8px}
+.sigbox{position:relative;text-align:left;margin-top:18px;height:70px}
+.sigbox span{position:absolute;left:0;bottom:6px;font-family:'Aref Ruqaa',serif;font-size:28px;color:var(--brown2)}
+#upd{position:fixed;bottom:0;left:0;right:0;background:var(--brown);color:#fff;padding:12px 16px;display:none;align-items:center;justify-content:space-between;font-size:14px;z-index:9}
+#upd button{background:var(--orange);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-family:Tajawal;font-weight:700}
+.err{color:#B3261E;font-size:13.5px;text-align:center;margin-top:10px;display:none}
+</style>
+</head>
+<body>
+
+<!-- 1. الظرف -->
+<section class="screen on" id="s-env">
+  <div class="env-to">رسالة إليكِ</div>
+  <div class="envelope" id="envelope">
+    <div class="env-back"></div>
+    <div class="env-letter">رحم الله امرأً<br>أهدى إليّ عيوبي</div>
+    <div class="env-front"></div>
+    <div class="env-flap"></div>
+    <div class="seal"><span>ش</span></div>
+  </div>
+  <div class="env-hint">اضغطي على الختم لفتح الرسالة</div>
+</section>
+
+<!-- 2. الرسالة -->
+<section class="screen" id="s-letter">
+  <div class="wrap"><div class="card letter">
+    <div style="text-align:center"><span class="month" data-month></span></div>
+    <div class="saying">«رحم الله امرأً أهدى إليّ عيوبي»</div>
+    <p>انقضى فصلٌ دراسيٌّ بفضل الله، فللّه الحمد والشكر.</p>
+    <p>سعدتُ بالعمل معكنّ، وأعتذر لكل من ضايقتُها يومًا، وأسألكنّ براءة الذمة والعفو عند المقدرة.</p>
+    <p>كلّ ابن آدم خطّاء، وقد تفوتني أمور لا أراها، واستجابتكنّ وقفةُ تأمّلٍ أُقوِّم بها نفسي وأطوّر دعمي لكنّ؛ لنوقف ما يُرهقكنّ ونستمر فيما ينفعكنّ.</p>
+    <div class="ayah">﴿بَلِ الْإِنسَانُ عَلَىٰ نَفْسِهِ بَصِيرَةٌ﴾<small>سورة القيامة: 14</small></div>
+    <p style="text-align:center">وأسأل الله ألّا أرى نفسي، ولا أتكبّر على أحد.</p>
+    <div class="lock">🔒 الاستطلاع بلا اسم، ولا يمكنني معرفة صاحبة أي استجابة؛ بياناتكنّ سرية ومحل تقدير.</div>
+    <div class="sign">آسيا الذبياني</div>
+    <button class="btn" onclick="go('s-role')">ابدئي</button>
+  </div></div>
+</section>
+
+<!-- 3. المسمى -->
+<section class="screen" id="s-role">
+  <div class="wrap"><div class="card">
+    <h2>مسمّاكِ الوظيفي</h2>
+    <div class="sub">اختاري مسمّاكِ لتظهر لكِ الأسئلة الخاصة بكِ فقط</div>
+    <div class="roles" id="roles"></div>
+    <button class="btn" id="roleNext" disabled onclick="startQs()">التالي</button>
+  </div></div>
+</section>
+
+<!-- 4. السؤال -->
+<section class="screen" id="s-q" style="justify-content:flex-start;padding-top:22px">
+  <div class="topbar"><div class="prog"><i id="prog"></i></div><div class="sec"><span id="secName"></span><span id="qCount"></span></div></div>
+  <div class="wrap"><div class="card" id="qCard"></div></div>
+</section>
+
+<!-- 5. الشكر -->
+<section class="screen" id="s-done">
+  <div class="wrap"><div class="card" style="text-align:center">
+    <div class="done-ic">🤍</div>
+    <h2 id="doneTitle">وصل رأيكِ، وهو أمانة عندي</h2>
+    <p class="sub" id="doneText" style="margin-top:8px">شكرًا لأنكِ أهديتِني ما لا أراه. جزاكِ الله خيرًا، وبارك في عملكِ ووقتكِ.</p>
+    <div class="ayah" style="font-size:19px">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾<small>سورة طه: 114</small></div>
+    <div class="sigbox"><span>آسيا الذبياني</span></div>
+  </div></div>
+</section>
+
+<div id="upd"><span>يتوفر تحديث للصفحة، يرجى التحديث</span><button onclick="location.reload()">تحديث</button></div>
+
+<script>
+const VERSION = "2026-12-14-a";
+/* ضعي هنا رابط Web App من Google Apps Script */
+const SCRIPT_URL = "PASTE_WEB_APP_URL_HERE";
+
+const MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const now=new Date(); const MONTH_LABEL=MONTHS[now.getMonth()]+" "+now.getFullYear();
+document.querySelectorAll("[data-month]").forEach(e=>e.textContent="شهر التنفيذ: "+MONTH_LABEL);
+
+const AGREE=[["😍","موافقة بشدة",4],["🙂","موافقة",3],["😕","غير موافقة",2],["😞","غير موافقة بشدة",1]];
+const SATIS=[["😍","راضية جدًا",4],["🙂","راضية",3],["😕","غير راضية",2],["😞","غير راضية إطلاقًا",1]];
+
+const ROLES=[["coord","منسقة"],["teacher","معلمة"],["elearn","منسقة التعليم الإلكتروني"],["lrc","مسؤولة مصادر التعلم"],["lab","محضرة مختبر"],["counsel","مرشدة أكاديمية"],["activ","أخصائية أنشطة"]];
+const SUPPORT=["elearn","lrc","lab","counsel","activ"];
+
+const COMMON=["أشعر بالارتياح عند مناقشة النائبة الأكاديمية في أمور العمل.","تتعامل النائبة الأكاديمية مع الجميع باحترام وعدالة.","يسهل الوصول إلى النائبة الأكاديمية عند الحاجة.","تستمع النائبة الأكاديمية إلى الآراء والمقترحات وتأخذها بعين الاعتبار.","تقدّم النائبة الأكاديمية تغذية راجعة واضحة تساعدني على تطوير أدائي.","تُبرز النائبة الأكاديمية نقاط القوة في عملي قبل جوانب التطوير.","أجد دعمًا فعليًا من النائبة الأكاديمية عند مواجهة مشكلة في العمل.","يتم تقدير إنجازاتي والإشادة بها.","تحرص النائبة الأكاديمية على نشر التعاميم والسياسات بصورة واضحة وفي وقتها.","الاجتماعات التي تعقدها النائبة الأكاديمية هادفة ومثمرة.","أدوات المتابعة والمنصات المستخدمة تسهّل عملي ولا تزيد العبء عليّ."];
+const COORD=["تتابع النائبة الأكاديمية تنفيذ الخطة السنوية للقسم متابعة داعمة.","ملاحظات النائبة الأكاديمية على تقارير القسم دقيقة ومبنية على أدلة.","تساعدني قراءة النتائج مع النائبة الأكاديمية على وضع إجراءات لرفع التحصيل.","ساعدني الدعم المقدَّم على تطوير مهاراتي القيادية في إدارة القسم.","تتابع النائبة الأكاديمية تنفيذ توصيات الموجهين التربويين بما يخدم القسم.","تتم إجراءات الرخص المهنية للمنسقات والمعلمات بوضوح وتنظيم."];
+const TEACH=["ساعدتني الزيارات الصفية للنائبة الأكاديمية على تحسين ممارساتي التدريسية.","التوصيات التي تقدّمها بعد الزيارة واقعية وقابلة للتطبيق.","تلبي برامج التطوير المهني في المدرسة احتياجاتي الفعلية.","أتلقى دعمًا في تنفيذ إجراءات رفع التحصيل لطالباتي.","أجد تشجيعًا على دمج التكنولوجيا في التعليم.","تتم إجراءات الرخص المهنية بوضوح وتنظيم."];
+const SUPP=["مهامي الوظيفية واضحة لي ومحددة.","استمارة متابعة أدائي عادلة وتعكس عملي الفعلي.","تقدّم النائبة الأكاديمية الدعم والإمكانات اللازمة لأداء مهامي.","يتم إشراكي في البرامج والأنشطة الأكاديمية في المدرسة.","أشعر أن دوري مقدَّر ضمن الفريق الأكاديمي."];
+const PLAT=["ساعدتني المنصتان على تنظيم عملي وتوثيقه في مكان واحد.","التعامل مع المنصتين سهل، والجهد المبذول في التوثيق مناسب وغير مرهق.","ساعدتني سبع سنابل على فهم إجراءات رفع التحصيل وتطبيقها مع طالباتي (التعزيز، التواصل مع أولياء الأمور، التغذية الراجعة، الحصص الإثرائية).","كانت المنصتان داعمتين لعملي، وأبرزتا جهدي وإنجازاتي بشكل عادل.","أرغب في الاستمرار في استخدام المنصتين في الفصل الدراسي الثاني."];
+const PLAT_INTRO="زميلتي العزيزة، رأيكِ في منصتي الميزان وسبع سنابل يحدد قرارنا للفصل الثاني: هل نستمر، أم نعدّل، أم نتوقف. نرجو أن تجيبي بصدق، فملاحظاتكِ هي التي ستطوّر العمل.";
+
+const R={
+4:["غاليةٌ إجابتكِ على قلبي.","وصلت كلماتكِ إلى قلبي قبل أن تصل إلى صندوق الاستجابات.","شهادتكِ وسامٌ أعتزّ به.","أسعدتِني، جزاكِ الله خيرًا.","ثقتكِ أمانةٌ أحملها بكل اعتزاز.","دمتِ سندًا وعونًا.","كلمتكِ تمنحني دافعًا للمزيد.","ممتنّةٌ لكِ من القلب.","يشرّفني أن أكون عند حسن ظنّكِ.","بارك الله فيكِ، أسعدني ردّكِ.","لطفكِ يضيء الطريق.","هذا من جميل ظنّكِ وطيب أصلكِ.","رأيكِ وسامٌ على صدري.","أدام الله بيننا هذا الودّ.","كلماتكِ بلسمٌ لتعب الأيام.","شكرًا لأنكِ ترين الجميل وتقولينه.","يسعدني أن جهدي وصلكِ.","أنتِ ممن يُعتزّ بالعمل معهم.","فرحتُ بإجابتكِ فرحًا صادقًا.","جزاكِ الله عنّي خير الجزاء.","بكِ وبأمثالكِ يحلو العمل.","إجابتكِ زادتني عزمًا.","ما أجمل أن يُقابَل الجهد بالتقدير.","رفع الله قدركِ كما رفعتِ معنوياتي."],
+3:["شكرًا لصدقكِ، وسأسعى أن أكون عند حسن ظنكِ أكثر.","يسعدني رضاكِ، وما زال في الطموح متّسع.","جميلٌ أن نتفق، وسنمضي معًا نحو الأفضل.","شكرًا لكِ، وأعدكِ بالمزيد.","إجابتكِ محل تقدير، وسأبني عليها.","ممتنّةٌ لكِ، والقادم أجمل بإذن الله.","شكرًا لأمانتكِ في الرأي.","رأيكِ يدفعني لأقدّم الأفضل.","يسعدني ذلك، وسأحرص على الاستمرار.","شكرًا لإنصافكِ، وسأكمل بإذن الله.","خطوةٌ طيبة، ونطمح معًا إلى ما هو أجمل.","سأجعل من رأيكِ دافعًا للأحسن.","أقدّر رأيكِ، وسأحافظ على ما أرضاكِ.","طموحي أن تختاري الأعلى في المرة القادمة.","شكرًا لكِ، فرأيكِ بوصلتي.","حفظكِ الله، وسنرتقي معًا.","أسعدني رأيكِ، والكمال لله وحده.","رأيكِ يطمئنني ويحفّزني."],
+2:["ملاحظتكِ وصلت، وهي محل اهتمامي.","شكرًا لصراحتكِ، فهي أول طريق التحسين.","أقدّر صدقكِ، وسأراجع هذا الجانب.","سأتوقف عند هذه النقطة وأعمل عليها.","رأيكِ هديةٌ أتعلّم منها.","هذا ما أحتاج أن أعرفه، فشكرًا لكِ.","أعدكِ أن أضع ملاحظتكِ موضع العمل.","صراحتكِ تعينني على أن أرى ما لا أراه.","سأجتهد لأكون أفضل في هذا.","أهديتِني عيبًا لم أره، فجزاكِ الله خيرًا.","ملاحظتكِ ستكون في خطتي للفصل الثاني.","أشكر شجاعتكِ في الرأي، وسأعمل عليه.","سأراجع نفسي في هذا بصدق.","رأيكِ يستحق أن أقف عنده طويلًا."],
+1:["أعتذر إن خيّبتُ ظنكِ، وبإذن الله سأكون لكِ العون والسند.","حقّكِ عليّ، وسأعمل على تدارك ذلك.","آسفةٌ إن قصّرتُ، فبابي مفتوحٌ لكِ دائمًا.","أعتذر منكِ، وأعدكِ أن يكون القادم أفضل.","سامحيني إن أخطأت، وسأصحّح المسار.","ملاحظتكِ تعنيني بصدق، وسأعمل عليها.","لكِ عليّ أن أكون أقرب وأكثر دعمًا.","أعتذر، ورأيكِ هذا سيكون أولويتي.","يؤسفني ذلك، وسأبذل جهدي لتغييره.","عذرًا منكِ، وأسأل الله أن يعينني على الأفضل.","أعتذر بصدق، وسأعمل على إصلاح ذلك.","لن يمرّ رأيكِ هذا دون عمل، وعذرًا منكِ."]};
+const pools={}; function pick(l){ if(!pools[l]||!pools[l].length){pools[l]=[...R[l]].sort(()=>Math.random()-.5);} return pools[l].pop(); }
+
+let role=null, steps=[], idx=0; const ans={}; const shown={};
+
+function go(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));document.getElementById(id).classList.add("on");window.scrollTo(0,0);}
+
+let doneBefore=false; try{doneBefore=localStorage.getItem("raay_done_"+VERSION.slice(0,7))==="1";}catch(e){}
+document.getElementById("envelope").onclick=function(){
+  if(this.classList.contains("open"))return; this.classList.add("open");
+  setTimeout(()=>{ if(doneBefore){document.getElementById("doneTitle").textContent="سبق أن وصلني رأيكِ";document.getElementById("doneText").textContent="شكرًا لكِ من القلب، فقد استلمتُ استجابتكِ من قبل.";go("s-done");} else go("s-letter"); },1900);
+};
+
+const rolesEl=document.getElementById("roles");
+ROLES.forEach(([k,t],i)=>{const d=document.createElement("div");d.className="role"+(i===ROLES.length-1?" wide":"");d.textContent=t;d.onclick=()=>{document.querySelectorAll(".role").forEach(x=>x.classList.remove("sel"));d.classList.add("sel");role=k;document.getElementById("roleNext").disabled=false;};rolesEl.appendChild(d);});
+
+function startQs(){
+  steps=[]; const S="دعم النائبة الأكاديمية";
+  COMMON.forEach(q=>steps.push({t:"rate",q,sec:S,scale:AGREE}));
+  const own = role==="coord"?COORD: role==="teacher"?TEACH: SUPP;
+  const ownName = role==="coord"?"أسئلة المنسقات": role==="teacher"?"أسئلة المعلمات":"أسئلة الوظائف المساندة";
+  own.forEach(q=>steps.push({t:"rate",q,sec:ownName,scale:AGREE}));
+  const P="منصتا الميزان وسبع سنابل";
+  if(SUPPORT.includes(role)) steps.push({t:"gate",sec:P});
+  steps.push({t:"intro",sec:P,plat:1});
+  PLAT.forEach(q=>steps.push({t:"rate",q,sec:P,scale:AGREE,plat:1}));
+  steps.push({t:"list",q:"أكثر ما أعجبني في المنصتين:",sec:P,plat:1});
+  steps.push({t:"list",q:"ما أقترح تغييره أو تحسينه في المنصتين:",sec:P,plat:1});
+  const E="الختام";
+  steps.push({t:"rate",q:"بشكل عام، ما مدى رضاكِ عن الدعم الذي تقدّمه النائبة الأكاديمية؟",sec:E,scale:SATIS});
+  steps.push({t:"text",q:"أبرز ما يميز دعم النائبة الأكاديمية لكِ:",sec:E});
+  steps.push({t:"text",q:"ما الذي تقترحينه لتطوير الدعم المقدَّم؟",sec:E,last:1});
+  idx=0; go("s-q"); render();
+}
+let skipPlat=false;
+function active(){return steps.filter(s=>!(s.plat&&skipPlat));}
+
+function render(){
+  const list=active(); const s=list[idx]; const card=document.getElementById("qCard");
+  document.getElementById("prog").style.width=Math.round(idx/list.length*100)+"%";
+  document.getElementById("secName").textContent=s.sec;
+  document.getElementById("qCount").textContent=(idx+1)+" / "+list.length;
+  const back = idx>0?'<button class="btn back" onclick="prev()">السابق</button>':'';
+  if(s.t==="rate"){
+    const cur=ans[s.q];
+    card.innerHTML='<div class="qtext">'+s.q+'</div><div class="faces">'+s.scale.map(([e,l,v])=>'<div class="face'+(cur===l?' sel':'')+'" data-l="'+l+'" data-v="'+v+'"><b>'+e+'</b><span>'+l+'</span></div>').join("")+'</div><div class="react'+(shown[s.q]?' on':'')+'" id="react">'+(shown[s.q]||"")+'</div><div class="nav">'+back+'<button class="btn" id="nx" '+(cur?'':'disabled')+' onclick="next()">التالي</button></div>';
+    card.querySelectorAll(".face").forEach(f=>f.onclick=()=>{
+      card.querySelectorAll(".face").forEach(x=>x.classList.remove("sel"));f.classList.add("sel");
+      ans[s.q]=f.dataset.l; const r=document.getElementById("react"); r.classList.remove("on");
+      const m=pick(+f.dataset.v); shown[s.q]=m; setTimeout(()=>{r.textContent=m;r.classList.add("on");},120);
+      document.getElementById("nx").disabled=false;
+    });
+  } else if(s.t==="gate"){
+    card.innerHTML='<div class="qtext">هل استخدمتِ منصة الميزان أو سبع سنابل في الفصل الدراسي الأول؟</div><div class="yn"><div class="face" onclick="gate(1)"><b>✔️</b><span>نعم</span></div><div class="face" onclick="gate(0)"><b>➖</b><span>لا</span></div></div><div class="nav">'+back+'</div>';
+  } else if(s.t==="intro"){
+    card.innerHTML='<h2 style="margin-bottom:14px">منصتا الميزان وسبع سنابل</h2><div class="intro-sec">'+PLAT_INTRO+'</div><div class="nav">'+back+'<button class="btn" onclick="next()">التالي</button></div>';
+  } else if(s.t==="list"){
+    const vals=ans[s.q]||["","","","",""];
+    card.innerHTML='<div class="qtext" style="min-height:40px">'+s.q+'</div><div class="opt">اكتبي ما تشائين، ولو في خانة واحدة</div><div class="boxes" id="bx"></div><div style="display:flex;justify-content:center"><button class="add" onclick="addBox()">+</button></div><div class="nav">'+back+'<button class="btn" onclick="saveList();next()">التالي</button></div>';
+    vals.forEach(v=>addBox(v));
+  } else if(s.t==="text"){
+    card.innerHTML='<div class="qtext" style="min-height:40px">'+s.q+'</div><div class="opt">اختياري</div><textarea id="ta" rows="5"></textarea><div class="err" id="err">تعذّر الإرسال، تأكدي من الاتصال وأعيدي المحاولة.</div><div class="nav">'+back+'<button class="btn" id="nx" onclick="saveText();'+(s.last?'submit()':'next()')+'">'+(s.last?'إرسال':'التالي')+'</button></div>';
+    document.getElementById("ta").value=ans[s.q]||"";
+  }
+}
+function addBox(v){const bx=document.getElementById("bx");const n=bx.children.length+1;const d=document.createElement("div");d.className="brow";d.innerHTML='<em>'+n+'</em><input class="box" type="text">';d.querySelector("input").value=(typeof v==="string")?v:"";bx.appendChild(d);if(typeof v!=="string")d.querySelector("input").focus();}
+function saveList(){const s=active()[idx];ans[s.q]=[...document.querySelectorAll("#bx input")].map(i=>i.value);}
+function saveText(){const s=active()[idx];ans[s.q]=document.getElementById("ta").value;}
+function gate(v){skipPlat=!v;ans["استخدام المنصتين"]=v?"نعم":"لا";next();}
+function next(){if(idx<active().length-1){idx++;render();}}
+function prev(){const s=active()[idx];if(s.t==="list")saveList();if(s.t==="text")saveText();if(idx>0){idx--;render();}}
+
+function submit(){
+  const btn=document.getElementById("nx"); btn.disabled=true; btn.textContent="جارٍ الإرسال…";
+  const out={}; const roleName=ROLES.find(r=>r[0]===role)[1];
+  active().forEach(s=>{ if(s.t==="rate"||s.t==="text") out[s.q]=ans[s.q]||""; if(s.t==="list") out[s.q]=(ans[s.q]||[]).map(x=>x.trim()).filter(Boolean).join(" | "); });
+  if(ans["استخدام المنصتين"]) out["استخدام المنصتين"]=ans["استخدام المنصتين"];
+  const payload={month:MONTH_LABEL,role:roleName,answers:out};
+  fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+   .then(r=>r.json()).then(j=>{ if(!j.ok) throw 0; try{localStorage.setItem("raay_done_"+VERSION.slice(0,7),"1");}catch(e){} document.getElementById("prog").style.width="100%"; go("s-done"); })
+   .catch(()=>{ btn.disabled=false; btn.textContent="إرسال"; document.getElementById("err").style.display="block"; });
+}
+
+setInterval(()=>{fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/const VERSION = "([^"]+)"/);if(m&&m[1]!==VERSION)document.getElementById("upd").style.display="flex";}).catch(()=>{});},90000);
+</script>
+</body>
+</html>

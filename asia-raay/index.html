@@ -159,6 +159,10 @@ textarea:focus,input.box:focus{border-color:var(--gold)}
 .shadow{background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%)}
 .tap{color:#D9C49A}
 .flash{background:radial-gradient(circle,#FFF6E3 0%,rgba(255,246,227,0) 70%)}
+
+.seal{width:84px;height:84px;margin-left:-42px;top:80px;border-radius:52% 48% 50% 46% / 47% 53% 45% 55%}
+.seal span.st{font-family:Tajawal,sans-serif;font-size:11px;font-weight:800;line-height:1.35;text-align:center;letter-spacing:.2px;color:#F3D28B;text-shadow:0 -1px 0 rgba(0,0,0,.45),0 1px 0 rgba(255,220,190,.25)}
+.seal:after{inset:9px;border-radius:50%}
 </style>
 </head>
 <body>
@@ -182,7 +186,7 @@ textarea:focus,input.box:focus{border-color:var(--gold)}
       <div class="env-letter">رحم الله امرأً<br>أهدى إليّ عيوبي</div>
       <div class="env-front"></div>
       <div class="env-flap"></div>
-      <div class="seal" id="seal"><span>ش</span></div>
+      <div class="seal" id="seal"><span class="st">النائبة<br>الأكاديمية</span></div>
     </div>
   </div>
   <div class="shadow x"></div>
@@ -236,7 +240,7 @@ textarea:focus,input.box:focus{border-color:var(--gold)}
 <div id="upd"><span>يتوفر تحديث للصفحة، يرجى التحديث</span><button onclick="location.reload()">تحديث</button></div>
 
 <script>
-const VERSION = "2026-12-14-h";
+const VERSION = "2026-12-14-i";
 /* ضعي هنا رابط Web App من Google Apps Script */
 const SCRIPT_URL = "PASTE_WEB_APP_URL_HERE";
 

@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>رسالة إليكِ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri+Quran&display=swap" rel="stylesheet">
 <style>
 :root{--ivory:#FBF6EC;--paper:#FFFDF8;--brown:#4A2C1D;--brown2:#7A4A2E;--orange:#E2711D;--gold:#C9A04E;--muted:#8B7765;--line:#E9DCC6}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -93,8 +93,8 @@ textarea:focus,input.box:focus{border-color:var(--gold)}
 #s-env>#dust{position:fixed;inset:0;pointer-events:none;z-index:0}
 #s-env>.flash{position:fixed;z-index:5}
 .env-top{transition:opacity .4s}
-#s-env.opened .env-top,#s-env.opened .x{opacity:0;transition:opacity .4s}
-.env-top{text-align:center;margin-bottom:34px}
+#s-env.opened .env-top,#s-env.opened .ayah-top,#s-env.opened .x{opacity:0;transition:opacity .4s}
+.env-top{text-align:center;margin-bottom:30px}
 .env-top img{width:46px;animation:spin 6s ease-in-out infinite}
 @keyframes spin{50%{transform:rotate(14deg) scale(1.12)}}
 .env-to{font-family:Tajawal,sans-serif;font-weight:800;font-size:34px;background:linear-gradient(90deg,#7A4A2E,#E2711D,#C9A04E,#7A4A2E);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;margin:6px 0 8px}
@@ -135,6 +135,30 @@ textarea:focus,input.box:focus{border-color:var(--gold)}
 .face span{position:relative;font-size:13px;font-weight:800;color:#5A2E12;margin-top:8px;line-height:1.35}
 .face.sel{border:2.5px solid #F07A1E;background:linear-gradient(180deg,#FFF1E3 0%,#FBDDC2 100%);box-shadow:0 0 0 3px rgba(240,122,30,.18),0 0 18px rgba(240,122,30,.45),inset 0 2px 0 #fff}
 .face.sel img{transform:scale(1.08)}
+
+/* navy + burgundy first page */
+#s-env{background:radial-gradient(ellipse at 50% 30%,#22325C 0%,#13204A 45%,#0B1533 100%)}
+#s-env:after{content:"";position:fixed;left:50%;top:62%;width:420px;height:320px;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(139,30,52,.45),transparent 70%);pointer-events:none;z-index:0}
+.ayah-top{text-align:center;margin-bottom:22px}
+.ayah-top .orn{display:flex;align-items:center;justify-content:center;gap:10px;color:#C9A04E;font-size:13px}
+.ayah-top .orn:before,.ayah-top .orn:after{content:"";height:1px;width:70px;background:linear-gradient(90deg,transparent,#C9A04E,transparent)}
+.ayah-top .q{font-family:'Amiri Quran',serif;font-size:25px;line-height:2.1;color:#F3D28B;text-shadow:0 2px 10px rgba(201,160,78,.35);margin:6px 0 0}
+.ayah-top small{display:block;font-size:12px;color:#B79A63;margin-bottom:6px}
+.env-to{background:linear-gradient(90deg,#C9A04E,#FFE6A8,#E2B866,#C9A04E);background-size:300% 100%;-webkit-background-clip:text;background-clip:text}
+.env-sub{color:#EADBC2}
+.env-sub:after{color:#E2B866}
+.env-back{background:linear-gradient(160deg,#8E2436,#5E1222);border-color:#6E1A2A}
+.env-front:before{border-left-color:#F4E7CF;border-bottom-color:#EAD8B6}
+.env-front:after{border-right-color:#F4E7CF;border-bottom-color:#EAD8B6}
+.env-flap:before{background:linear-gradient(180deg,#F7ECD8,#E6D1A8)}
+.envelope{filter:drop-shadow(0 26px 30px rgba(0,0,0,.5)) drop-shadow(0 4px 8px rgba(0,0,0,.3))}
+.seal{background:radial-gradient(circle at 35% 30%,#B8394F 0%,#7E1A2E 48%,#4A0A17 100%);box-shadow:0 5px 12px rgba(40,0,10,.6),inset 0 -4px 8px rgba(0,0,0,.4),inset 0 3px 6px rgba(255,180,190,.35)}
+.seal span{color:#F3D28B}
+.seal:after{border-color:rgba(243,210,139,.55)}
+.seal:before{border-color:rgba(243,210,139,.6)}
+.shadow{background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%)}
+.tap{color:#D9C49A}
+.flash{background:radial-gradient(circle,#FFF6E3 0%,rgba(255,246,227,0) 70%)}
 </style>
 </head>
 <body>
@@ -142,8 +166,13 @@ textarea:focus,input.box:focus{border-color:var(--gold)}
 <!-- 1. الظرف -->
 <section class="screen on" id="s-env">
   <canvas id="dust"></canvas>
+  <div class="ayah-top">
+    <div class="orn">✦</div>
+    <div class="q">﴿إِنْ أُرِيدُ إِلَّا ٱلْإِصْلَٰحَ مَا ٱسْتَطَعْتُ ۚ وَمَا تَوْفِيقِىٓ إِلَّا بِٱللَّهِ﴾</div>
+    <small>سورة هود: 88</small>
+    <div class="orn">✦</div>
+  </div>
   <div class="env-top">
-    <img src="e/spark.png" alt="">
     <div class="env-to">رسالة إليكِ</div>
     <div class="env-sub" id="typer"></div>
   </div>
@@ -207,7 +236,7 @@ textarea:focus,input.box:focus{border-color:var(--gold)}
 <div id="upd"><span>يتوفر تحديث للصفحة، يرجى التحديث</span><button onclick="location.reload()">تحديث</button></div>
 
 <script>
-const VERSION = "2026-12-14-g";
+const VERSION = "2026-12-14-h";
 /* ضعي هنا رابط Web App من Google Apps Script */
 const SCRIPT_URL = "PASTE_WEB_APP_URL_HERE";
 
@@ -249,7 +278,7 @@ rs();addEventListener("resize",rs);
 for(let i=0;i<46;i++)parts.push({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.6,s:Math.random()*.0007+.0002,a:Math.random()*Math.PI*2});
 let running=true;
 (function loop(){if(!running)return;cx.clearRect(0,0,W,H);const d=devicePixelRatio;
-parts.forEach(p=>{p.y-=p.s;p.a+=.02;if(p.y<-.02){p.y=1.02;p.x=Math.random();}const x=(p.x+Math.sin(p.a)*.01)*W,y=p.y*H;cx.beginPath();cx.arc(x,y,p.r*d,0,7);cx.fillStyle="rgba(201,160,78,"+(.35+.35*Math.sin(p.a))+")";cx.fill();});
+parts.forEach(p=>{p.y-=p.s;p.a+=.02;if(p.y<-.02){p.y=1.02;p.x=Math.random();}const x=(p.x+Math.sin(p.a)*.01)*W,y=p.y*H;cx.beginPath();cx.arc(x,y,p.r*d,0,7);cx.fillStyle="rgba(243,210,139,"+(.45+.4*Math.sin(p.a))+")";cx.fill();});
 burst=burst.filter(b=>b.l>0);burst.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=.12*d;b.l-=1;cx.save();cx.translate(b.x,b.y);cx.rotate(b.l/8);cx.fillStyle=b.c;cx.globalAlpha=Math.min(1,b.l/30);cx.fillRect(-b.w/2,-b.w/4,b.w,b.w/2);cx.restore();});
 requestAnimationFrame(loop);})();
 function doBurst(){const r=document.getElementById("seal").getBoundingClientRect(),d=devicePixelRatio,X=(r.left+r.width/2)*d,Y=(r.top+r.height/2)*d,C=["#C9A04E","#E2711D","#F3D28B","#B4471C","#FFE9C2"];

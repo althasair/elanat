@@ -239,7 +239,7 @@ body:before{content:"";position:fixed;inset:10px;border:1px solid rgba(214,177,1
     <div class="q">﴿إِنْ أُرِيدُ إِلَّا ٱلْإِصْلَٰحَ مَا ٱسْتَطَعْتُ ۚ وَمَا تَوْفِيقِىٓ إِلَّا بِٱللَّهِ﴾</div>
     <small>سورة هود: 88</small>
     <button class="listen" id="listenBtn" type="button"><span id="lIc">▶</span> استمعي إلى الآية</button>
-    <audio id="ayahAudio" preload="none" src="https://everyayah.com/data/Alafasy_128kbps/011088.mp3"></audio>
+    <audio id="ayahAudio" preload="auto" src="https://verses.quran.com/Alafasy/mp3/011088.mp3"></audio>
     <div class="orn">✦</div>
   </div>
   <div class="env-top">
@@ -324,7 +324,7 @@ body:before{content:"";position:fixed;inset:10px;border:1px solid rgba(214,177,1
 <div id="upd"><span>يتوفر تحديث للصفحة، يرجى التحديث</span><button onclick="location.reload()">تحديث</button></div>
 
 <script>
-const VERSION = "2026-12-15-d";
+const VERSION = "2026-12-15-e";
 /* ضعي هنا رابط Web App من Google Apps Script */
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwWFqWSXJ6kkCiAKWWjC-eK7d3vzLG8OCiKEDNwK4aCsc1brlX0qd_geaicupK3dBw/exec";
 
@@ -359,10 +359,18 @@ let role=null, steps=[], idx=0; const ans={}; const shown={};
 function go(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));document.getElementById(id).classList.add("on");window.scrollTo(0,0);}
 
 let doneBefore=false; try{doneBefore=localStorage.getItem("raay_done_"+VERSION.slice(0,7))==="1";}catch(e){} if(/(?:^|; )raay_done=1/.test(document.cookie))doneBefore=true;
-/* ayah audio */
+/* ayah audio: only «إن أريد إلا الإصلاح … إلا بالله» (words 22–31 of Hud 88, Alafasy) */
 (function(){const a=document.getElementById("ayahAudio"),b=document.getElementById("listenBtn"),ic=document.getElementById("lIc"),box=document.querySelector(".ayah-top");
-b.onclick=e=>{e.stopPropagation();if(a.paused){a.play().then(()=>{ic.textContent="❚❚";box.classList.add("playing");}).catch(()=>{b.lastChild.textContent=" تعذّر تشغيل التلاوة";});}else{a.pause();}};
-a.onpause=a.onended=()=>{ic.textContent="▶";box.classList.remove("playing");};})();
+const T0=23.22,T1=36.30;let raf=0,started=false;
+a.addEventListener("error",()=>{if(!a.dataset.alt){a.dataset.alt=1;a.src="https://verses.quran.foundation/Alafasy/mp3/011088.mp3";}},true);
+function watch(){if(a.paused)return;const t=a.currentTime;if(t>=T1-0.35)a.volume=Math.max(0,(T1-t)/0.35);if(t>=T1){a.pause();a.volume=1;return;}raf=requestAnimationFrame(watch);}
+function playClip(){a.volume=1;try{a.currentTime=T0;}catch(e){}return a.play().then(()=>{started=true;ic.textContent="❚❚";box.classList.add("playing");cancelAnimationFrame(raf);watch();});}
+a.addEventListener("loadedmetadata",()=>{if(a.paused&&!started)try{a.currentTime=T0;}catch(e){}});
+a.onpause=()=>{ic.textContent="▶";box.classList.remove("playing");cancelAnimationFrame(raf);};
+b.onclick=e=>{e.stopPropagation();if(a.paused)playClip().catch(()=>{b.lastChild.textContent=" تعذّر تشغيل التلاوة";});else a.pause();};
+/* autoplay; if the browser blocks it, start on the first touch anywhere */
+playClip().catch(()=>{const go1=(ev)=>{if(ev&&ev.target.closest&&ev.target.closest("#listenBtn"))return;document.removeEventListener("pointerdown",go1,true);if(!started)playClip().catch(()=>{});};document.addEventListener("pointerdown",go1,true);});
+})();
 /* typewriter */
 (function(){const t="في ختام الفصل الدراسي الأول… كلماتٌ من القلب إليكِ";const el=document.getElementById("typer");let i=0;(function step(){if(i<=t.length){el.textContent=t.slice(0,i++);setTimeout(step,i<3?400:70);}})();})();
 /* gold dust */
@@ -384,7 +392,7 @@ for(let i=0;i<90;i++){const a=Math.random()*Math.PI*2,v=(Math.random()*7+3)*d;bu
 const envEl=document.getElementById("envelope");
 addEventListener("pointermove",e=>{if(envEl.classList.contains("open"))return;const rx=(e.clientY/innerHeight-.5)*-14,ry=(e.clientX/innerWidth-.5)*18;envEl.style.transform="rotateX("+rx+"deg) rotateY("+ry+"deg)";});
 envEl.onclick=function(){
-  if(this.classList.contains("open"))return; try{const au=document.getElementById("ayahAudio");au.pause();}catch(e){} this.style.transform=""; document.getElementById("s-env").classList.add("opened"); doBurst(); this.classList.add("open");
+  if(this.classList.contains("open"))return; this.style.transform=""; document.getElementById("s-env").classList.add("opened"); doBurst(); this.classList.add("open");
   if(navigator.vibrate)try{navigator.vibrate(30);}catch(e){}
   setTimeout(()=>document.getElementById("flash").classList.add("on"),1700);
   setTimeout(()=>{ running=false; cv.style.display="none"; document.getElementById("flash").classList.remove("on");

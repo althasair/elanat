@@ -281,7 +281,6 @@ body:before{content:"";position:fixed;inset:10px;border:1px solid rgba(214,177,1
   </div>
   <div class="shadow x"></div>
   <div class="tap x" id="tapHint"><span class="tl"></span>اضغطي على الختم لفتح الرسالة<span class="tl"></span></div>
-  <button class="openbtn" id="openBtn" type="button" onclick="enterLetter()">اقرئي الرسالة</button>
   <div class="flash" id="flash"></div>
 </section>
 
@@ -331,7 +330,7 @@ body:before{content:"";position:fixed;inset:10px;border:1px solid rgba(214,177,1
 <div id="upd"><span>يتوفر تحديث للصفحة، يرجى التحديث</span><button onclick="location.reload()">تحديث</button></div>
 
 <script>
-const VERSION = "2026-12-15-j";
+const VERSION = "2026-12-15-k";
 /* ضعي هنا رابط Web App من Google Apps Script */
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwWFqWSXJ6kkCiAKWWjC-eK7d3vzLG8OCiKEDNwK4aCsc1brlX0qd_geaicupK3dBw/exec";
 
@@ -402,9 +401,10 @@ addEventListener("pointermove",e=>{if(envEl.classList.contains("open"))return;co
 envEl.onclick=function(){
   if(this.classList.contains("open"))return; this.style.transform=""; document.getElementById("s-env").classList.add("opened"); doBurst(); this.classList.add("open");
   if(navigator.vibrate)try{navigator.vibrate(30);}catch(e){}
-  setTimeout(()=>{document.getElementById("openBtn").classList.add("on");},1500);
+  setTimeout(enterLetter,1600);
 };
-function enterLetter(){ running=false; cv.style.display="none";
+let entered=false;
+function enterLetter(){ if(entered)return; entered=true; running=false; cv.style.display="none";
   if(doneBefore){document.getElementById("doneTitle").textContent="سبق أن وصلني رأيكِ";document.getElementById("doneText").textContent="شكرًا لكِ من القلب، فقد استلمتُ استجابتكِ من قبل.";go("s-done");} else go("s-letter"); }
 document.querySelector(".env-letter").addEventListener("click",e=>{if(envEl.classList.contains("open")){e.stopPropagation();enterLetter();}});
 /* stagger letter */

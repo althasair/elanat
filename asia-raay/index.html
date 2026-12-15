@@ -227,6 +227,12 @@ body:before{content:"";position:fixed;inset:10px;border:1px solid rgba(214,177,1
 .rgroup .roles{grid-template-columns:1fr 1fr}
 .rgroup .role{font-size:14px;padding:12px 6px}
 .rgroup .roles .role:nth-child(3){grid-column:1/-1}
+
+.openbtn{position:relative;z-index:2;margin-top:6px;padding:13px 34px;border-radius:30px;border:1px solid #D6B16A;background:linear-gradient(180deg,#F6E7C8,#E3CB9C);color:#5A0F1F;font-family:Tajawal,sans-serif;font-size:16px;font-weight:800;box-shadow:0 10px 22px -8px rgba(0,0,0,.55),inset 0 1px 0 #fff;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .5s,transform .5s;display:none}
+.openbtn.on{display:block;opacity:1;pointer-events:auto;transform:none;animation:pulseb 2s ease-in-out infinite}
+@keyframes pulseb{50%{box-shadow:0 10px 26px -6px rgba(214,177,106,.75),inset 0 1px 0 #fff}}
+#s-env.opened .shadow{display:none}
+.env-letter{cursor:pointer}
 </style>
 </head>
 <body>
@@ -275,6 +281,7 @@ body:before{content:"";position:fixed;inset:10px;border:1px solid rgba(214,177,1
   </div>
   <div class="shadow x"></div>
   <div class="tap x" id="tapHint"><span class="tl"></span>اضغطي على الختم لفتح الرسالة<span class="tl"></span></div>
+  <button class="openbtn" id="openBtn" type="button" onclick="enterLetter()">اقرئي الرسالة</button>
   <div class="flash" id="flash"></div>
 </section>
 
@@ -324,7 +331,7 @@ body:before{content:"";position:fixed;inset:10px;border:1px solid rgba(214,177,1
 <div id="upd"><span>يتوفر تحديث للصفحة، يرجى التحديث</span><button onclick="location.reload()">تحديث</button></div>
 
 <script>
-const VERSION = "2026-12-15-i";
+const VERSION = "2026-12-15-j";
 /* ضعي هنا رابط Web App من Google Apps Script */
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwWFqWSXJ6kkCiAKWWjC-eK7d3vzLG8OCiKEDNwK4aCsc1brlX0qd_geaicupK3dBw/exec";
 
@@ -395,10 +402,11 @@ addEventListener("pointermove",e=>{if(envEl.classList.contains("open"))return;co
 envEl.onclick=function(){
   if(this.classList.contains("open"))return; this.style.transform=""; document.getElementById("s-env").classList.add("opened"); doBurst(); this.classList.add("open");
   if(navigator.vibrate)try{navigator.vibrate(30);}catch(e){}
-  setTimeout(()=>document.getElementById("flash").classList.add("on"),1700);
-  setTimeout(()=>{ running=false; cv.style.display="none"; document.getElementById("flash").classList.remove("on");
-    if(doneBefore){document.getElementById("doneTitle").textContent="سبق أن وصلني رأيكِ";document.getElementById("doneText").textContent="شكرًا لكِ من القلب، فقد استلمتُ استجابتكِ من قبل.";go("s-done");} else go("s-letter"); },2300);
+  setTimeout(()=>{document.getElementById("openBtn").classList.add("on");},1500);
 };
+function enterLetter(){ running=false; cv.style.display="none";
+  if(doneBefore){document.getElementById("doneTitle").textContent="سبق أن وصلني رأيكِ";document.getElementById("doneText").textContent="شكرًا لكِ من القلب، فقد استلمتُ استجابتكِ من قبل.";go("s-done");} else go("s-letter"); }
+document.querySelector(".env-letter").addEventListener("click",e=>{if(envEl.classList.contains("open")){e.stopPropagation();enterLetter();}});
 /* stagger letter */
 document.querySelectorAll("#s-letter .card > *").forEach((el,i)=>el.style.animationDelay=(i*0.28)+"s");
 

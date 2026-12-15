@@ -221,6 +221,12 @@ body:before{content:"";position:fixed;inset:10px;border:1px solid rgba(214,177,1
 .listen span{font-size:10px}
 .ayah-top.playing .q{animation:glowq 2s ease-in-out infinite}
 @keyframes glowq{50%{text-shadow:0 0 18px rgba(246,223,164,.85)}}
+
+.rgroup{border:1px solid #E2CFAE;border-radius:16px;padding:12px 10px 10px;margin-bottom:12px;background:rgba(255,251,242,.6)}
+.rgt{font-size:14px;font-weight:800;color:#7A1529;margin-bottom:10px;text-align:right}
+.rgroup .roles{grid-template-columns:1fr 1fr}
+.rgroup .role{font-size:14px;padding:12px 6px}
+.rgroup .roles .role:nth-child(3){grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -293,7 +299,7 @@ body:before{content:"";position:fixed;inset:10px;border:1px solid rgba(214,177,1
   <div class="wrap"><div class="card">
     <h2>مسمّاكِ الوظيفي</h2>
     <div class="sub">اختاري مسمّاكِ لتظهر لكِ الأسئلة الخاصة بكِ فقط</div>
-    <div class="roles" id="roles"></div>
+    <div id="roles"></div>
     <button class="btn" id="roleNext" disabled onclick="startQs()">التالي</button>
   </div></div>
 </section>
@@ -318,7 +324,7 @@ body:before{content:"";position:fixed;inset:10px;border:1px solid rgba(214,177,1
 <div id="upd"><span>يتوفر تحديث للصفحة، يرجى التحديث</span><button onclick="location.reload()">تحديث</button></div>
 
 <script>
-const VERSION = "2026-12-15-c";
+const VERSION = "2026-12-15-d";
 /* ضعي هنا رابط Web App من Google Apps Script */
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwWFqWSXJ6kkCiAKWWjC-eK7d3vzLG8OCiKEDNwK4aCsc1brlX0qd_geaicupK3dBw/exec";
 
@@ -329,7 +335,7 @@ document.querySelectorAll("[data-month]").forEach(e=>e.textContent="شهر ال�
 const AGREE=[["4","موافقة بشدة",4],["3","موافقة",3],["2","غير موافقة",2],["1","غير موافقة بشدة",1]];
 const SATIS=[["4","راضية جدًا",4],["3","راضية",3],["2","غير راضية",2],["1","غير راضية إطلاقًا",1]];
 
-const ROLES=[["teacher","معلمة"],["coord","منسقة"],["admin","مشرفة"],["other","أخرى"]];
+const ROLES=[["teacher","معلمة","الكادر الأكاديمي"],["coord","منسقة","الكادر الأكاديمي"],["other","مسمى أكاديمي آخر","الكادر الأكاديمي"],["admin","مشرفة","الكادر الإداري"],["admin2","مسمى إداري آخر","الكادر الإداري"]];
 const SUPPORT=["other"];
 
 const COMMON=["أشعر بالارتياح عند مناقشة النائبة الأكاديمية في أمور العمل.","الاحترام عند النائبة الأكاديمية خطٌّ أحمر لا يُتجاوز، وحقٌّ مستحق للجميع، تلتزم به في تعاملها مع كل فرد في الفريق.","يسهل الوصول إلى النائبة الأكاديمية عند الحاجة.","تستمع النائبة الأكاديمية إلى الآراء والمقترحات وتأخذها بعين الاعتبار.","تقدّم النائبة الأكاديمية تغذية راجعة واضحة تساعدني على تطوير أدائي.","تُبرز النائبة الأكاديمية نقاط القوة في عملي قبل جوانب التطوير.","أجد دعمًا فعليًا من النائبة الأكاديمية عند مواجهة مشكلة في العمل.","يتم تقدير إنجازاتي والإشادة بها.","تحرص النائبة الأكاديمية على نشر التعاميم والسياسات بصورة واضحة وفي وقتها.","الاجتماعات التي تعقدها النائبة الأكاديمية هادفة ومثمرة.","أدوات المتابعة والمنصات المستخدمة تسهّل عملي ولا تزيد العبء عليّ."];
@@ -388,15 +394,15 @@ envEl.onclick=function(){
 document.querySelectorAll("#s-letter .card > *").forEach((el,i)=>el.style.animationDelay=(i*0.28)+"s");
 
 const rolesEl=document.getElementById("roles");
-ROLES.forEach(([k,t],i)=>{const d=document.createElement("div");d.className="role";d.textContent=t;d.onclick=()=>{document.querySelectorAll(".role").forEach(x=>x.classList.remove("sel"));d.classList.add("sel");role=k;document.getElementById("roleNext").disabled=false;};rolesEl.appendChild(d);});
+["الكادر الأكاديمي","الكادر الإداري"].forEach(g=>{const box=document.createElement("div");box.className="rgroup";box.innerHTML='<div class="rgt">'+g+'</div><div class="roles"></div>';rolesEl.appendChild(box);const inner=box.querySelector(".roles");ROLES.filter(r=>r[2]===g).forEach(([k,t])=>{const d=document.createElement("div");d.className="role";d.textContent=t;d.onclick=()=>{document.querySelectorAll(".role").forEach(x=>x.classList.remove("sel"));d.classList.add("sel");role=k;document.getElementById("roleNext").disabled=false;};inner.appendChild(d);});});
 
 function startQs(){
   steps=[]; const S="دعم النائبة الأكاديمية";
-  COMMON.forEach((q,i)=>{ if(role==="admin"&&ADMIN_SKIP.includes(i))return; steps.push({t:"rate",q,sec:S,scale:AGREE}); });
-  const own = role==="coord"?COORD: role==="teacher"?TEACH: role==="admin"?ADMIN: SUPP;
-  const ownName = role==="coord"?"أسئلة المنسقات": role==="teacher"?"أسئلة المعلمات": role==="admin"?"أسئلة المشرفات":"أسئلة خاصة بمهامكِ";
+  COMMON.forEach((q,i)=>{ if((role==="admin"||role==="admin2")&&ADMIN_SKIP.includes(i))return; steps.push({t:"rate",q,sec:S,scale:AGREE}); });
+  const own = role==="coord"?COORD: role==="teacher"?TEACH: (role==="admin"||role==="admin2")?ADMIN: SUPP;
+  const ownName = role==="coord"?"أسئلة المنسقات": role==="teacher"?"أسئلة المعلمات": role==="admin"?"أسئلة المشرفات": role==="admin2"?"أسئلة الكادر الإداري":"أسئلة خاصة بمهامكِ";
   own.forEach(q=>steps.push({t:"rate",q,sec:ownName,scale:AGREE}));
-  if(role!=="admin"){
+  if(role!=="admin"&&role!=="admin2"){
     const P="منصتا الميزان وسبع سنابل";
     if(SUPPORT.includes(role)) steps.push({t:"gate",sec:P});
     steps.push({t:"intro",sec:P,plat:1});
@@ -450,7 +456,7 @@ function prev(){const s=active()[idx];if(s.t==="list")saveList();if(s.t==="text"
 
 function submit(){
   const btn=document.getElementById("nx"); btn.disabled=true; btn.textContent="جارٍ الإرسال…";
-  const out={}; const roleName=ROLES.find(r=>r[0]===role)[1];
+  const out={}; const rr=ROLES.find(r=>r[0]===role); const roleName=rr[2]+' — '+rr[1];
   active().forEach(s=>{ if(s.t==="rate"||s.t==="text") out[s.q]=ans[s.q]||""; if(s.t==="list") out[s.q]=(ans[s.q]||[]).map(x=>x.trim()).filter(Boolean).join(" | "); });
   if(ans["استخدام المنصتين"]) out["استخدام المنصتين"]=ans["استخدام المنصتين"];
   const payload={month:MONTH_LABEL,role:roleName,answers:out};

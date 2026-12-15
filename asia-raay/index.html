@@ -169,6 +169,53 @@ textarea:focus,input.box:focus{border-color:var(--gold)}
 #s-env:after{top:auto;bottom:-170px;transform:translateX(-50%);width:140%;height:340px;background:radial-gradient(ellipse at 50% 100%,rgba(255,196,150,.45),rgba(176,122,134,.15) 50%,transparent 70%)}
 .moon{position:absolute;top:16px;left:20px;width:36px;height:36px;border-radius:50%;box-shadow:10px -3px 0 0 #FCE9B8;filter:drop-shadow(0 0 10px rgba(252,233,184,.7));transform:rotate(-20deg);z-index:1}
 .shadow{background:radial-gradient(ellipse,rgba(20,20,60,.45),transparent 70%)}
+
+/* ===== LUXE BURGUNDY THEME ===== */
+body{background:radial-gradient(ellipse at 50% 20%,#7A1A2C 0%,#5A0F1F 45%,#3A0813 100%) fixed}
+body:before{content:"";position:fixed;inset:10px;border:1px solid rgba(214,177,106,.55);border-radius:4px;pointer-events:none;z-index:8;box-shadow:inset 0 0 0 4px rgba(58,8,19,.0),inset 0 0 0 5px rgba(214,177,106,.25)}
+#s-env{background:none}
+#s-env:after{top:58%;bottom:auto;width:460px;height:360px;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(214,177,106,.22),transparent 65%)}
+.ayah-top .q{color:#E9C98B;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.ayah-top small{color:#C9A46A}
+.ayah-top .orn{color:#D6B16A}
+.env-to{font-size:38px;background:linear-gradient(100deg,#B8893E 0%,#F6DFA4 30%,#C99A4C 50%,#FFF0C4 65%,#B8893E 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.env-from{font-size:12px;letter-spacing:.5px;color:#D9BF93;margin-bottom:10px}
+.env-sub{color:#F2E3C8}
+.envelope{width:304px;height:204px;filter:drop-shadow(0 30px 34px rgba(0,0,0,.55)) drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.env-back{background:linear-gradient(160deg,#4A0A16,#2E050D);border:1px solid #C9A04E}
+.env-back:after{content:"";position:absolute;inset:8px;border:1px solid rgba(214,177,106,.35);border-radius:6px}
+.env-front:before{border-left:152px solid #EADBC0;border-top:102px solid transparent;border-bottom:102px solid #E2CFAE}
+.env-front:after{border-right:152px solid #EEE0C6;border-top:102px solid transparent;border-bottom:102px solid #E2CFAE}
+.env-front{box-shadow:inset 0 0 0 1px rgba(201,160,78,.6)}
+.env-flap:before{background:linear-gradient(180deg,#F3E7D0 0%,#E4D2B0 100%)}
+.env-flap:after{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,transparent 0 96%,rgba(201,160,78,.7) 96%);pointer-events:none}
+.env-letter{background:linear-gradient(180deg,#FFFBF2,#F6ECD9);color:#5A0F1F;font-weight:700}
+.seal{width:98px;height:98px;margin-left:-49px;top:72px;background:none!important;box-shadow:none!important;border-radius:0!important;filter:drop-shadow(0 6px 6px rgba(40,0,8,.55)) drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.seal:after{display:none}
+.seal:before{inset:4px;border-color:rgba(246,223,164,.65)}
+.seal svg{display:block}
+.shadow{background:radial-gradient(ellipse,rgba(0,0,0,.5),transparent 70%)}
+.tap{flex-direction:row;gap:10px;color:#E3C892;font-size:14px;letter-spacing:.3px;margin-top:4px}
+.tap .tl{width:28px;height:1px;background:linear-gradient(90deg,transparent,#D6B16A,transparent)}
+.flash{background:radial-gradient(circle,#FFF3DA 0%,rgba(255,243,218,0) 70%)}
+/* beige cards on burgundy for all screens */
+.card{background:linear-gradient(180deg,#FBF4E6 0%,#F3E7D1 100%);border:1px solid #D9BE8C;box-shadow:0 26px 50px -20px rgba(0,0,0,.6),0 3px 8px rgba(0,0,0,.25)}
+.card:before{border-color:rgba(201,160,78,.45)}
+.sec{color:#E3CFA8}
+.prog{background:rgba(255,240,210,.18)}
+.env-hint{color:#E3C892}
+#s-letter .month{background:#EADBC0;color:#5A0F1F}
+.saying{color:#8E1E33}
+.btn{background:linear-gradient(180deg,#8E1E33,#5E0F20);box-shadow:0 8px 16px -6px rgba(94,15,32,.7),inset 0 1px 0 rgba(255,255,255,.18);border:1px solid #C9A04E}
+.nav .back{background:#FFFBF2;color:#5A0F1F;border:1px solid #D9BE8C}
+.role{background:#FFFBF2;border-color:#E2CFAE}
+.role.sel{border-color:#8E1E33;background:#F7E3E3;color:#7A1529;box-shadow:0 4px 10px -4px rgba(142,30,51,.45)}
+.face.sel{border-color:#8E1E33;background:linear-gradient(180deg,#FFF4EE,#F5DADA);box-shadow:0 0 0 3px rgba(142,30,51,.15),0 0 16px rgba(142,30,51,.35),inset 0 2px 0 #fff}
+.react{color:#7A1529}
+.add{border-color:#C9A04E;color:#8E1E33}
+.lock{border-right-color:#8E1E33;background:#F3E3CC}
+#upd{background:#3A0813;border-top:1px solid #C9A04E}
+#upd button{background:#C9A04E;color:#3A0813}
 </style>
 </head>
 <body>
@@ -176,7 +223,6 @@ textarea:focus,input.box:focus{border-color:var(--gold)}
 <!-- 1. الظرف -->
 <section class="screen on" id="s-env">
   <canvas id="dust"></canvas>
-  <div class="moon"></div>
   <div class="ayah-top">
     <div class="orn">✦</div>
     <div class="q">﴿إِنْ أُرِيدُ إِلَّا ٱلْإِصْلَٰحَ مَا ٱسْتَطَعْتُ ۚ وَمَا تَوْفِيقِىٓ إِلَّا بِٱللَّهِ﴾</div>
@@ -185,6 +231,7 @@ textarea:focus,input.box:focus{border-color:var(--gold)}
   </div>
   <div class="env-top">
     <div class="env-to">رسالة إليكِ</div>
+    <div class="env-from">من النائبة الأكاديمية · مدرسة الشيماء الثانوية للبنات</div>
     <div class="env-sub" id="typer"></div>
   </div>
   <div class="stage">
@@ -193,11 +240,28 @@ textarea:focus,input.box:focus{border-color:var(--gold)}
       <div class="env-letter">رحم الله امرأً<br>أهدى إليّ عيوبي</div>
       <div class="env-front"></div>
       <div class="env-flap"></div>
-      <div class="seal" id="seal"><span class="st">النائبة<br>الأكاديمية</span></div>
+      <div class="seal" id="seal"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-label="ختم النائبة الأكاديمية">
+<defs>
+<radialGradient id="wx" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#D9545F"/><stop offset=".35" stop-color="#A8202F"/><stop offset=".75" stop-color="#7A111F"/><stop offset="1" stop-color="#4E0812"/></radialGradient>
+<radialGradient id="wx2" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#B72A39"/><stop offset="1" stop-color="#7E1322"/></radialGradient>
+<filter id="emb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation=".6" result="b"/><feOffset in="b" dx="-.5" dy="-.6" result="l"/><feOffset in="b" dx=".6" dy=".8" result="d"/><feFlood flood-color="#FFD7C2" flood-opacity=".55"/><feComposite in2="l" operator="in" result="lc"/><feFlood flood-color="#2B0006" flood-opacity=".75"/><feComposite in2="d" operator="in" result="dc"/><feMerge><feMergeNode in="dc"/><feMergeNode in="lc"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path d="M96.9,50.0 97.4,54.7 95.0,59.0 91.6,62.6 89.6,66.4 89.1,70.9 87.8,75.3 84.2,78.1 79.4,79.4 78.6,84.9 75.7,88.5 70.5,88.4 67.3,91.7 63.3,93.9 59.1,95.8 54.6,97.0 50.0,96.2 45.7,93.4 41.9,90.7 37.9,89.9 33.3,90.4 29.0,89.3 26.0,85.9 23.8,81.9 20.7,79.3 13.6,79.8 11.2,75.9 8.2,72.3 7.0,67.8 6.2,63.3 6.0,58.8 7.0,54.2 8.9,50.0 9.8,46.0 8.7,41.8 7.4,37.1 8.3,32.7 11.5,29.4 14.6,26.4 16.2,22.2 13.6,13.6 16.5,9.1 24.0,11.2 29.1,10.8 33.6,10.4 37.8,9.7 41.9,9.5 46.0,9.4 50.0,8.2 54.4,5.8 59.1,4.4 63.4,5.7 67.0,9.1 70.5,11.7 74.9,12.7 79.7,13.8 82.9,17.1 84.0,22.1 84.4,27.0 85.9,30.8 88.3,34.2 90.4,37.7 92.3,41.6 94.5,45.6Z" fill="url(#wx)"/>
+<circle cx="50" cy="50" r="34" fill="url(#wx2)" filter="url(#emb)"/>
+<circle cx="50" cy="50" r="31" fill="none" stroke="#5E0B17" stroke-width="1" stroke-dasharray="1.2 2.2" opacity=".8"/>
+<circle cx="50" cy="50" r="27.5" fill="none" stroke="#E9B98B" stroke-width=".5" opacity=".55"/>
+<g filter="url(#emb)" fill="#F1C99A" font-family="Tajawal, sans-serif" font-weight="800" text-anchor="middle">
+<text x="50" y="35" font-size="5.5">✦</text>
+<text x="50" y="49" font-size="9.5">النائبة</text>
+<text x="50" y="60.5" font-size="9.5">الأكاديمية</text>
+<text x="50" y="70" font-size="5.5">✦</text>
+</g>
+<ellipse cx="36" cy="27" rx="13" ry="6" fill="#fff" opacity=".22" transform="rotate(-28 36 27)"/>
+</svg></div>
     </div>
   </div>
   <div class="shadow x"></div>
-  <div class="tap x" id="tapHint"><img src="e/tap.png" alt="">اضغطي على الختم لفتح الرسالة</div>
+  <div class="tap x" id="tapHint"><span class="tl"></span>اضغطي على الختم لفتح الرسالة<span class="tl"></span></div>
   <div class="flash" id="flash"></div>
 </section>
 
@@ -247,7 +311,7 @@ textarea:focus,input.box:focus{border-color:var(--gold)}
 <div id="upd"><span>يتوفر تحديث للصفحة، يرجى التحديث</span><button onclick="location.reload()">تحديث</button></div>
 
 <script>
-const VERSION = "2026-12-14-m";
+const VERSION = "2026-12-15-a";
 /* ضعي هنا رابط Web App من Google Apps Script */
 const SCRIPT_URL = "PASTE_WEB_APP_URL_HERE";
 
@@ -292,8 +356,8 @@ for(let i=0;i<110;i++){const y=Math.pow(Math.random(),1.6);parts.push({x:Math.ra
 let shoot=null;
 let running=true;
 (function loop(){if(!running)return;cx.clearRect(0,0,W,H);const d=devicePixelRatio;
-parts.forEach(p=>{p.a+=p.sp;const x=p.x*W,y=p.y*H,al=(.35+.6*Math.abs(Math.sin(p.a)))*(1-p.y*.55);cx.beginPath();cx.arc(x,y,p.r*d,0,7);cx.fillStyle="rgba(255,248,225,"+al+")";cx.fill();if(p.r>1.6){cx.strokeStyle="rgba(255,248,225,"+al*.5+")";cx.lineWidth=d*.6;cx.beginPath();cx.moveTo(x-p.r*3*d,y);cx.lineTo(x+p.r*3*d,y);cx.moveTo(x,y-p.r*3*d);cx.lineTo(x,y+p.r*3*d);cx.stroke();}});
-if(!shoot&&Math.random()<.006)shoot={x:Math.random()*W*.6+W*.4,y:Math.random()*H*.3,l:0};
+parts.forEach(p=>{p.a+=p.sp;const x=p.x*W,y=p.y*H,al=(.35+.6*Math.abs(Math.sin(p.a)))*(1-p.y*.55);cx.beginPath();cx.arc(x,y,p.r*d,0,7);cx.fillStyle="rgba(240,205,140,"+al*.8+")";cx.fill();if(p.r>1.6){cx.strokeStyle="rgba(240,205,140,"+al*.4+")";cx.lineWidth=d*.6;cx.beginPath();cx.moveTo(x-p.r*3*d,y);cx.lineTo(x+p.r*3*d,y);cx.moveTo(x,y-p.r*3*d);cx.lineTo(x,y+p.r*3*d);cx.stroke();}});
+if(false)shoot={x:Math.random()*W*.6+W*.4,y:Math.random()*H*.3,l:0};
 if(shoot){shoot.l+=1;const sx=shoot.x-shoot.l*9*d,sy=shoot.y+shoot.l*4*d;const g=cx.createLinearGradient(sx,sy,sx+70*d,sy-31*d);g.addColorStop(0,"rgba(255,248,225,.9)");g.addColorStop(1,"rgba(255,248,225,0)");cx.strokeStyle=g;cx.lineWidth=1.6*d;cx.beginPath();cx.moveTo(sx,sy);cx.lineTo(sx+70*d,sy-31*d);cx.stroke();if(shoot.l>45)shoot=null;}
 burst=burst.filter(b=>b.l>0);burst.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=.12*d;b.l-=1;cx.save();cx.translate(b.x,b.y);cx.rotate(b.l/8);cx.fillStyle=b.c;cx.globalAlpha=Math.min(1,b.l/30);cx.fillRect(-b.w/2,-b.w/4,b.w,b.w/2);cx.restore();});
 requestAnimationFrame(loop);})();

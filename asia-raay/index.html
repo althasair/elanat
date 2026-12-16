@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>رسالة إليكِ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri+Quran&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Noto+Kufi+Arabic:wght@600;700&family=Amiri+Quran&display=swap" rel="stylesheet">
 <style>
 :root{--ivory:#FBF6EC;--paper:#FFFDF8;--brown:#4A2C1D;--brown2:#7A4A2E;--orange:#E2711D;--gold:#C9A04E;--muted:#8B7765;--line:#E9DCC6}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -243,6 +243,7 @@ body:before{content:"";position:fixed;inset:10px;border:1px solid rgba(214,177,1
 .na.sel{border-style:solid;border-color:#8E1E33;background:#F7E3E3;color:#7A1529}
 .cond{display:block;font-size:12.5px;font-weight:500;color:#9A7A5A;margin-bottom:6px}
 .qtext:has(.cond){flex-direction:column}
+.tw{font-family:'Noto Kufi Arabic',Tajawal,sans-serif}
 </style>
 </head>
 <body>
@@ -266,7 +267,7 @@ body:before{content:"";position:fixed;inset:10px;border:1px solid rgba(214,177,1
   <div class="stage">
     <div class="envelope" id="envelope">
       <div class="env-back"></div>
-      <div class="env-letter">رحم الله امرأً<br>أهدى إليّ عيوبي</div>
+      <div class="env-letter">رحم الله <span class="tw">امرأً</span><br>أهدى إليّ عيوبي</div>
       <div class="env-front"></div>
       <div class="env-flap"></div>
       <div class="seal" id="seal"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-label="ختم النائبة الأكاديمية">
@@ -298,7 +299,7 @@ body:before{content:"";position:fixed;inset:10px;border:1px solid rgba(214,177,1
 <section class="screen" id="s-letter">
   <div class="wrap"><div class="card letter">
     <div style="text-align:center"><span class="month" data-month></span></div>
-    <div class="saying">«رحم الله امرأً أهدى إليّ عيوبي»</div>
+    <div class="saying">«رحم الله <span class="tw">امرأً</span> أهدى إليّ عيوبي»</div>
     <p>انقضى فصلٌ دراسيٌّ بفضل الله، فللّه الحمد والشكر.</p>
     <p>سعدتُ بالعمل معكنّ، وأعتذر لكل من ضايقتُها يومًا، وأسألكنّ براءة الذمة والعفو عند المقدرة.</p>
     <p>كلّ ابن آدم خطّاء، وقد تفوتني أمور لا أراها، واستجابتكنّ وقفةُ تأمّلٍ أُقوِّم بها نفسي وأطوّر دعمي لكنّ؛ لنوقف ما يُرهقكنّ ونستمر فيما ينفعكنّ.</p>
@@ -340,7 +341,7 @@ body:before{content:"";position:fixed;inset:10px;border:1px solid rgba(214,177,1
 <div id="upd"><span>يتوفر تحديث للصفحة، يرجى التحديث</span><button onclick="location.reload()">تحديث</button></div>
 
 <script>
-const VERSION = "2026-12-16-c";
+const VERSION = "2026-12-16-d";
 /* ضعي هنا رابط Web App من Google Apps Script */
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwWFqWSXJ6kkCiAKWWjC-eK7d3vzLG8OCiKEDNwK4aCsc1brlX0qd_geaicupK3dBw/exec";
 

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحليل استطلاع رسالة إليكِ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bur:#6E1529;--bur2:#8E1E33;--gold:#C9A04E;--beige:#FBF4E6;--beige2:#F3E7D1;--ink:#4A2C1D;--muted:#8B7765;--g:#2E7D4F;--l:#7CA33B;--a:#D9961A;--r:#B83A2E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tajawal,sans-serif;background:radial-gradient(ellipse at 50% 0%,#7A1A2C 0%,#5A0F1F 50%,#3A0813 100%) fixed;color:var(--ink);min-height:100vh;padding:18px 12px 60px}
+.wrap{max-width:980px;margin:0 auto}
+.head{text-align:center;color:#F6E7C8;margin:10px 0 18px}
+.head h1{font-size:26px;font-weight:800;background:linear-gradient(100deg,#C99A4C,#FFF0C4,#C99A4C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.head .m{display:inline-block;margin-top:8px;background:rgba(246,231,200,.15);border:1px solid rgba(214,177,106,.5);border-radius:20px;padding:4px 14px;font-size:13px}
+.head p{font-size:13.5px;color:#E3CFA8;margin-top:8px}
+.tools{display:flex;gap:8px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+.tools button{font-family:Tajawal;font-weight:700;font-size:14px;border-radius:12px;padding:9px 16px;border:1px solid var(--gold);background:linear-gradient(180deg,#F6E7C8,#E3CB9C);color:var(--bur);cursor:pointer}
+.card{background:linear-gradient(180deg,var(--beige),var(--beige2));border:1px solid #D9BE8C;border-radius:18px;padding:18px 16px;margin-bottom:16px;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)}
+.card h2{font-size:18px;color:var(--bur);margin-bottom:12px;text-align:right;border-right:4px solid var(--gold);padding-right:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:#fff;border:1px solid #EADCC6;border-radius:14px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:28px;color:var(--bur)}
+.kpi span{font-size:12.5px;color:var(--muted)}
+.ring{--p:0;--c:var(--g);width:92px;height:92px;border-radius:50%;margin:0 auto 6px;background:conic-gradient(var(--c) calc(var(--p)*1%),#EDE2CF 0);display:flex;align-items:center;justify-content:center;position:relative}
+.ring:after{content:"";position:absolute;inset:11px;border-radius:50%;background:#fff}
+.ring i{position:relative;z-index:1;font-style:normal;font-weight:800;font-size:19px}
+.big .ring{width:130px;height:130px}.big .ring i{font-size:26px}.big .ring:after{inset:15px}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.q{background:#fff;border:1px solid #EADCC6;border-radius:14px;padding:12px 10px;text-align:center;break-inside:avoid}
+.q p{font-size:13px;line-height:1.7;min-height:66px;margin-bottom:6px}
+@media (max-width:520px){.q p{min-height:0}}
+.dist{display:flex;justify-content:center;gap:6px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.dist em{font-style:normal;display:inline-flex;align-items:center;gap:3px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.n{font-size:11px;color:var(--muted);margin-top:4px}
+.legend{display:flex;gap:12px;justify-content:center;font-size:12px;color:var(--muted);margin:-4px 0 12px;flex-wrap:wrap}
+.desc{font-size:15px;line-height:2.1;text-align:justify}
+.desc b{color:var(--bur)}
+.quotes{display:flex;flex-direction:column;gap:8px}
+.quote{background:#fff;border-right:3px solid var(--gold);border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.9;white-space:pre-line}
+.quote small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.sub{font-size:15px;color:var(--bur2);margin:14px 0 8px;font-weight:800}
+textarea,input{width:100%;border:1.5px solid #E2CFAE;border-radius:12px;padding:10px;font-family:Tajawal;font-size:15px;background:#fff;color:var(--ink)}
+.btn{margin-top:8px;font-family:Tajawal;font-weight:800;font-size:15px;border:1px solid var(--gold);border-radius:12px;padding:10px 18px;color:#fff;background:linear-gradient(180deg,var(--bur2),#5E0F20);cursor:pointer}
+.note{background:#fff;border:1px solid #EADCC6;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14.5px;line-height:1.9;white-space:pre-line}
+.note small{display:block;color:var(--muted);font-size:11.5px}
+#login{max-width:380px;margin:60px auto;text-align:center}
+#login p{font-size:14px;color:var(--muted);margin-bottom:10px}
+.err{color:var(--r);font-size:13.5px;margin-top:8px;display:none}
+.decision{display:flex;align-items:center;gap:16px;justify-content:center;flex-wrap:wrap}
+.decision .txt{max-width:420px;font-size:15px;line-height:2}
+.sign{text-align:left;margin-top:16px;font-size:14px;color:var(--ink)}
+.sign b{display:block;font-size:16px}
+#app{display:none}
+@media print{
+ body{background:#fff;padding:0}
+ .tools,#login,.noprint,textarea,input,.btn{display:none!important}
+ .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid;page-break-inside:avoid}
+ .head{color:var(--ink)} .head h1{color:var(--bur);-webkit-text-fill-color:var(--bur);background:none}
+ .head .m{color:var(--ink);border-color:#ccc}
+ .head p{color:var(--muted)}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>تحليل استطلاع «رسالة إليكِ»</h1>
+    <div class="m" id="month">شهر التنفيذ: —</div>
+    <p>قراءة آراء الكادرين الأكاديمي والإداري في دعم النائبة الأكاديمية ومنصتي الميزان وسبع سنابل — تتحدّث تلقائيًا مع كل استجابة جديدة</p>
+  </div>
+
+  <div class="card" id="login">
+    <h2 style="border:0;padding:0;text-align:center">صفحة خاصة بالنائبة الأكاديمية</h2>
+    <p>أدخلي رمز الدخول لعرض التحليل</p>
+    <input id="key" type="password" placeholder="رمز الدخول">
+    <button class="btn" onclick="enter()">عرض التحليل</button>
+    <div class="err" id="lerr">الرمز غير صحيح، أو لم يُحدَّث كود Apps Script بعد.</div>
+  </div>
+
+  <div id="app">
+    <div class="tools noprint">
+      <button onclick="load()">↻ تحديث البيانات</button>
+      <button onclick="window.print()">🖨 طباعة التحليل</button>
+    </div>
+
+    <div class="card"><h2>أولًا: المؤشرات الرقمية</h2>
+      <div class="kpis" id="kpis"></div>
+    </div>
+
+    <div class="card big"><h2>الرضا العام عن دعم النائبة الأكاديمية</h2>
+      <div class="decision" id="sat"></div>
+    </div>
+
+    <div class="card big"><h2>مؤشر القرار: الاستمرار في منصتي الميزان وسبع سنابل</h2>
+      <div class="decision" id="decide"></div>
+    </div>
+
+    <div id="sections"></div>
+
+    <div class="card"><h2>ثانيًا: القراءة الوصفية والدلالات</h2>
+      <div class="desc" id="desc"></div>
+    </div>
+
+    <div class="card"><h2>ثالثًا: أصوات الفريق (الإجابات المفتوحة)</h2>
+      <div id="open"></div>
+    </div>
+
+    <div class="card"><h2>رابعًا: رأي النائبة الأكاديمية</h2>
+      <div id="vpNotes"></div>
+      <div class="noprint">
+        <textarea id="vpText" rows="4" placeholder="اكتبي رأيكِ وقراءتكِ للنتائج والإجراءات القادمة"></textarea>
+        <button class="btn" onclick="saveNote('رأي النائبة','آسيا الذبياني','vpText')">حفظ الرأي</button>
+      </div>
+      <div class="sub">تعليقات أخرى</div>
+      <div id="otherNotes"></div>
+      <div class="noprint">
+        <input id="oName" placeholder="الاسم" style="margin-bottom:6px">
+        <textarea id="oText" rows="3" placeholder="التعليق"></textarea>
+        <button class="btn" onclick="saveNote('تعليق',document.getElementById('oName').value,'oText')">➕ إضافة تعليق</button>
+      </div>
+      <div class="sign"><b>أ. آسيا الذبياني</b>النائبة الأكاديمية</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SECS=[["دعم النائبة الأكاديمية (للجميع)", ["أشعر بالارتياح عند مناقشة النائبة الأكاديمية في أمور العمل.", "الاحترام عند النائبة الأكاديمية خطٌّ أحمر لا يُتجاوز، وحقٌّ مستحق للجميع، تلتزم به في تعاملها مع كل فرد في الفريق.", "يسهل الوصول إلى النائبة الأكاديمية عند الحاجة.", "تستمع النائبة الأكاديمية إلى الآراء والمقترحات وتأخذها بعين الاعتبار.", "تقدّم النائبة الأكاديمية تغذية راجعة واضحة تساعدني على تطوير أدائي.", "أجد دعمًا فعليًا من النائبة الأكاديمية عند مواجهة مشكلة في العمل.", "يتم تقدير إنجازاتي والإشادة بها.", "تحرص النائبة الأكاديمية على نشر التعاميم والسياسات بصورة واضحة وفي وقتها.", "الاجتماعات التي تعقدها النائبة الأكاديمية هادفة ومثمرة."]], ["أسئلة المنسقات", ["تساعدني النائبة الأكاديمية على اتخاذ القرارات المناسبة في قسمي.", "أجد من النائبة الأكاديمية إنصاتًا واهتمامًا حين أعرض مشكلات قسمي.", "تمنحني النائبة الأكاديمية الثقة والمساحة لإدارة قسمي.", "تساندني النائبة الأكاديمية في التعامل مع المواقف الصعبة داخل القسم.", "ملاحظات النائبة الأكاديمية على خطط القسم وتقاريره دقيقة ومبنية على أدلة.", "تساعدني قراءة النتائج مع النائبة الأكاديمية على وضع إجراءات لرفع التحصيل.", "ساعدني الدعم المقدَّم على تطوير مهاراتي القيادية."]], ["أسئلة المعلمات", ["تلبي برامج التطوير المهني في المدرسة احتياجاتي الفعلية.", "أتلقى دعمًا في تنفيذ إجراءات رفع التحصيل لطالباتي.", "أجد تشجيعًا على دمج التكنولوجيا في التعليم.", "إن كنتِ من الحاصلات على الرخصة المهنية هذا العام أو العام السابق: كانت النائبة الأكاديمية داعمةً لي، فسارت إجراءات حصولي على الرخصة بوضوح ودون تخبّط.", "شجّعتني أصداء زميلاتي عن تجربتهن مع الرخصة المهنية على الرغبة في الالتحاق بها في أقرب وقت."]], ["أسئلة المسميات الأكاديمية الأخرى", ["مهامي الوظيفية واضحة لي ومحددة.", "استمارة متابعة أدائي عادلة وتعكس عملي الفعلي.", "تقدّم النائبة الأكاديمية الدعم والإمكانات اللازمة لأداء مهامي.", "يتم إشراكي في البرامج والأنشطة الأكاديمية في المدرسة.", "أشعر أن دوري مقدَّر ضمن الفريق الأكاديمي."]], ["أسئلة الكادر الإداري", ["يتم التنسيق معي بوضوح وفي وقت مناسب في الأمور الأكاديمية التي تخص عملي (الاختبارات، الجداول، الاحتياط).", "يسود التعاون بين النائبة الأكاديمية والإشراف الإداري بما يسهّل عملي."]], ["منصتا الميزان وسبع سنابل", ["ساعدتني المنصتان على تنظيم عملي وتوثيقه في مكان واحد.", "التعامل مع المنصتين سهل، والجهد المبذول في التوثيق مناسب وغير مرهق.", "ساعدتني سبع سنابل على فهم إجراءات رفع التحصيل وتطبيقها مع طالباتي (التعزيز، التواصل مع أولياء الأمور، التغذية الراجعة، الحصص الإثرائية).", "كانت المنصتان داعمتين لعملي، وأبرزتا جهدي وإنجازاتي بشكل عادل.", "أرغب في الاستمرار في استخدام المنصتين في الفصل الدراسي الثاني."]]];
+const SAT="بشكل عام، ما مدى رضاكِ عن الدعم الذي تقدّمه النائبة الأكاديمية؟";
+const OPEN=["أكثر ما أعجبني في المنصتين:", "ما أقترح تغييره أو تحسينه في المنصتين:", "أبرز ما يميز دعم النائبة الأكاديمية لكِ:", "ما الذي تقترحينه لتطوير الدعم المقدَّم؟"];
+
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbwWFqWSXJ6kkCiAKWWjC-eK7d3vzLG8OCiKEDNwK4aCsc1brlX0qd_geaicupK3dBw/exec";
+const START=new Date("2026-12-16T07:00:00Z"); // ما قبل إرسال الرابط للموظفات = تجارب، لا تُحسب
+const POS={"موافقة بشدة":4,"موافقة":3,"غير موافقة":2,"غير موافقة بشدة":1,"راضية جدًا":4,"راضية":3,"غير راضية":2,"غير راضية إطلاقًا":1};
+const COL={4:"#2E7D4F",3:"#7CA33B",2:"#D9961A",1:"#B83A2E"};
+let KEYV=""; try{KEYV=localStorage.getItem("raay_key")||"";}catch(e){}
+function esc(t){return String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+function colorFor(p){return p>=85?"var(--g)":p>=70?"var(--l)":p>=55?"var(--a)":"var(--r)";}
+function ring(p,label){return '<div class="ring" style="--p:'+p+';--c:'+colorFor(p)+'"><i style="color:'+colorFor(p)+'">'+p+'%</i></div>'+(label||"");}
+function enter(){KEYV=document.getElementById("key").value.trim();load();}
+async function load(){
+  try{
+    const r=await fetch(SCRIPT_URL+"?key="+encodeURIComponent(KEYV)+"&t="+Date.now());
+    const j=await r.json(); if(!j.ok) throw 0;
+    try{localStorage.setItem("raay_key",KEYV);}catch(e){}
+    document.getElementById("login").style.display="none"; document.getElementById("app").style.display="block";
+    render(j);
+  }catch(e){document.getElementById("login").style.display="block";document.getElementById("app").style.display="none";if(KEYV)document.getElementById("lerr").style.display="block";}
+}
+function stat(rows,q){const c={1:0,2:0,3:0,4:0};let n=0;rows.forEach(r=>{const v=POS[r[q]];if(v){c[v]++;n++;}});const p=n?Math.round((c[3]+c[4])/n*100):0;return {c,n,p};}
+function render(j){
+  const H=j.rows[0]||[], data=j.rows.slice(1).map(a=>{const o={};H.forEach((h,i)=>o[h]=a[i]);return o;}).filter(o=>o["التاريخ"]&&new Date(o["التاريخ"])>=START);
+  const months=[...new Set(data.map(o=>o["شهر التنفيذ"]).filter(Boolean))]; document.getElementById("month").textContent="شهر التنفيذ: "+(months.join("، ")||"—");
+  const role=o=>String(o["المسمى الوظيفي"]||""); const cnt=f=>data.filter(f).length;
+  const roles=[["معلمة","— معلمة"],["منسقة","— منسقة"],["مسمى أكاديمي آخر","مسمى أكاديمي آخر"],["مشرفة","— مشرفة"],["مسمى إداري آخر","مسمى إداري آخر"]];
+  const ac=cnt(o=>role(o).includes("الأكاديمي")), ad=cnt(o=>role(o).includes("الإداري"));
+  document.getElementById("kpis").innerHTML='<div class="kpi"><b>'+data.length+'</b><span>إجمالي المشاركات</span></div><div class="kpi"><b>'+ac+'</b><span>الكادر الأكاديمي</span></div><div class="kpi"><b>'+ad+'</b><span>الكادر الإداري</span></div>'+roles.map(([t,k])=>'<div class="kpi"><b>'+cnt(o=>role(o).includes(k))+'</b><span>'+t+'</span></div>').join("");
+  const s=stat(data,SAT);
+  document.getElementById("sat").innerHTML='<div>'+ring(s.p)+'</div><div class="txt">نسبة الراضيات <b>'+s.p+'%</b> من '+s.n+' مشاركة: '+s.c[4]+' «راضية جدًا»، و'+s.c[3]+' «راضية»، و'+s.c[2]+' «غير راضية»، و'+s.c[1]+' «غير راضية إطلاقًا».</div>';
+  const DQ="أرغب في الاستمرار في استخدام المنصتين في الفصل الدراسي الثاني."; const d=stat(data,DQ);
+  document.getElementById("decide").innerHTML='<div>'+ring(d.p)+'</div><div class="txt"><b>'+d.p+'%</b> من '+d.n+' مستخدمة للمنصتين يرغبن في الاستمرار ('+(d.c[4]+d.c[3])+' مقابل '+(d.c[2]+d.c[1])+').<br>'+(d.p>=70?"الدلالة: الاستمرار مع التطوير بناءً على المقترحات.":d.p>=50?"الدلالة: الاستمرار مشروط بتعديلات جوهرية.":"الدلالة: مراجعة شاملة قبل الفصل الثاني.")+'</div>';
+  let all=[], html="";
+  SECS.forEach(([name,qs],si)=>{const items=qs.map(q=>({q,...stat(data,q)})).filter(x=>x.n>0); if(!items.length)return; all=all.concat(items);
+    html+='<div class="card"><h2>'+name+'</h2><div class="legend"><span><i class="dot" style="background:#2E7D4F"></i> موافقة بشدة</span><span><i class="dot" style="background:#7CA33B"></i> موافقة</span><span><i class="dot" style="background:#D9961A"></i> غير موافقة</span><span><i class="dot" style="background:#B83A2E"></i> غير موافقة بشدة</span></div><div class="qs">'+items.map(x=>'<div class="q"><p>'+esc(x.q)+'</p>'+ring(x.p)+'<div class="dist">'+[4,3,2,1].map(v=>'<em><i class="dot" style="background:'+COL[v]+'"></i>'+x.c[v]+'</em>').join("")+'</div><div class="n">'+x.n+' إجابة</div></div>').join("")+'</div></div>';});
+  document.getElementById("sections").innerHTML=html;
+  const sorted=[...all].sort((a,b)=>b.p-a.p), top=sorted.slice(0,3), low=sorted.filter(x=>x.p<85).slice(-3).reverse();
+  const avg=all.length?Math.round(all.reduce((a,x)=>a+x.p,0)/all.length):0;
+  let t='شارك في الاستطلاع <b>'+data.length+'</b> من الكادرين: <b>'+ac+'</b> من الكادر الأكاديمي و<b>'+ad+'</b> من الكادر الإداري. ';
+  t+='بلغ متوسط الموافقة على جميع البنود <b>'+avg+'%</b>، وبلغت نسبة الرضا العام <b>'+s.p+'%</b>، وهذا يدل على '+(avg>=85?"ثقة عالية بالدعم المقدَّم وعلاقة مهنية إيجابية.":avg>=70?"رضا جيد مع جوانب تحتاج إلى تطوير.":"حاجة واضحة إلى مراجعة أساليب الدعم.")+'<br>';
+  t+='<b>أعلى البنود:</b> '+top.map(x=>'«'+esc(x.q)+'» ('+x.p+'%)').join("، ")+'.<br>';
+  if(low.length) t+='<b>بنود تحتاج إلى اهتمام:</b> '+low.map(x=>'«'+esc(x.q)+'» ('+x.p+'%)').join("، ")+'.';
+  document.getElementById("desc").innerHTML=t;
+  const junk=v=>{const x=String(v||"").replace(/[\s\-.|💕❤️🤍]/g,"");return !x||/^(لا|لايوجد|لا يوجد|لاشي|لاشيء|لا شيء)$/.test(x);};
+  document.getElementById("open").innerHTML=OPEN.map(q=>{const qs=[];data.forEach(o=>{String(o[q]||"").split(" | ").forEach(p=>{if(!junk(p))qs.push({t:p.trim(),r:role(o).split("— ")[1]||""});});});
+    return '<div class="sub">'+esc(q)+' <span style="font-weight:500;font-size:12px;color:var(--muted)">('+qs.length+')</span></div><div class="quotes">'+(qs.map(x=>'<div class="quote">'+esc(x.t)+'<small>'+esc(x.r)+'</small></div>').join("")||'<div class="n">لا توجد إجابات بعد</div>')+'</div>';}).join("");
+  const nt=j.notes||[]; const show=(arr)=>arr.map(n=>'<div class="note">'+esc(n[3])+'<small>'+esc(n[2]||"")+' · '+new Date(n[0]).toLocaleDateString("ar-QA")+'</small></div>').join("");
+  document.getElementById("vpNotes").innerHTML=show(nt.filter(n=>n[1]==="رأي النائبة"))||'<div class="n">لم يُكتب رأي بعد</div>';
+  document.getElementById("otherNotes").innerHTML=show(nt.filter(n=>n[1]!=="رأي النائبة"))||'<div class="n">لا توجد تعليقات بعد</div>';
+}
+async function saveNote(kind,name,id){const el=document.getElementById(id);const text=el.value.trim();if(!text)return;
+  try{await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"note",key:KEYV,kind,name,text})});el.value="";load();}catch(e){alert("تعذّر الحفظ");}}
+if(KEYV) load();
+</script>
+</body>
+</html>

@@ -138,6 +138,7 @@ const START=new Date("2026-12-16T07:00:00Z"); // ما قبل إرسال الرا
 const POS={"موافقة بشدة":4,"موافقة":3,"غير موافقة":2,"غير موافقة بشدة":1,"راضية جدًا":4,"راضية":3,"غير راضية":2,"غير راضية إطلاقًا":1};
 const COL={4:"#2E7D4F",3:"#7CA33B",2:"#D9961A",1:"#B83A2E"};
 let KEYV=""; try{KEYV=localStorage.getItem("raay_key")||"";}catch(e){}
+const hk=(location.hash.match(/k=([^&]+)/)||[])[1]; if(hk){KEYV=decodeURIComponent(hk); try{history.replaceState(null,"",location.pathname);}catch(e){}}
 function esc(t){return String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
 function colorFor(p){return p>=85?"var(--g)":p>=70?"var(--l)":p>=55?"var(--a)":"var(--r)";}
 function ring(p,label){return '<div class="ring" style="--p:'+p+';--c:'+colorFor(p)+'"><i style="color:'+colorFor(p)+'">'+p+'%</i></div>'+(label||"");}

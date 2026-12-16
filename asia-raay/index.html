@@ -245,6 +245,11 @@ body:before{content:"";position:fixed;inset:10px;border:1px solid rgba(214,177,1
 .qtext:has(.cond){flex-direction:column}
 .tw{font-family:'Noto Kufi Arabic',Tajawal,sans-serif}
 .saying{display:block}.saying .who{display:block;text-align:left;font-family:Tajawal,sans-serif;font-size:10px;font-weight:500;color:#A88B6A;margin:2px 6px 0 0}
+.faces.five{grid-template-columns:repeat(5,1fr);gap:5px}
+.faces.five .face img{height:58px}
+.faces.five .face span{font-size:11.5px}
+.na5 img{height:40px!important;margin:9px auto!important;opacity:.85}
+.nahint{font-size:12.5px;color:#9A7A5A;text-align:center;margin:-12px 0 14px}
 </style>
 </head>
 <body>
@@ -342,7 +347,7 @@ body:before{content:"";position:fixed;inset:10px;border:1px solid rgba(214,177,1
 <div id="upd"><span>يتوفر تحديث للصفحة، يرجى التحديث</span><button onclick="location.reload()">تحديث</button></div>
 
 <script>
-const VERSION = "2026-12-16-f";
+const VERSION = "2026-12-16-h";
 /* ضعي هنا رابط Web App من Google Apps Script */
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwWFqWSXJ6kkCiAKWWjC-eK7d3vzLG8OCiKEDNwK4aCsc1brlX0qd_geaicupK3dBw/exec";
 
@@ -464,15 +469,13 @@ function render(){
   if(s.t==="rate"){
     const cur=ans[s.q];
     const qh=(s.na&&s.q.indexOf(": ")>-1)?('<span class="cond">'+s.q.split(": ")[0]+'</span>'+s.q.split(": ").slice(1).join(": ")):s.q;
-    card.innerHTML='<div class="qtext">'+qh+'</div><div class="faces">'+s.scale.map(([e,l,v])=>'<div class="face'+(cur===l?' sel':'')+'" data-l="'+l+'" data-v="'+v+'"><img src="e/g'+e+'.png" alt=""><span>'+l+'</span></div>').join("")+'</div>'+(s.na?'<div class="na'+(cur==="لا ينطبق"?' sel':'')+'" id="naBtn">لا ينطبق</div>':'')+'<div class="react'+(shown[s.q]?' on':'')+'" id="react">'+(shown[s.q]||"")+'</div><div class="nav">'+back+'<button class="btn" id="nx" '+(cur?'':'disabled')+' onclick="next()">التالي</button></div>';
+    card.innerHTML='<div class="qtext">'+qh+'</div>'+(s.q.indexOf("أصداء زميلاتي")>-1?'<div class="nahint">إذا كنتِ حاصلةً على الرخصة المهنية، فاختاري «لا ينطبق»</div>':'')+'<div class="faces'+(s.na?' five':'')+'">'+s.scale.map(([e,l,v])=>'<div class="face'+(cur===l?' sel':'')+'" data-l="'+l+'" data-v="'+v+'"><img src="e/g'+e+'.png" alt=""><span>'+l+'</span></div>').join("")+(s.na?'<div class="face na5'+(cur==="لا ينطبق"?' sel':'')+'" data-l="لا ينطبق" data-v="0"><img src="e/no.png" alt=""><span>لا ينطبق</span></div>':'')+'</div><div class="react'+(shown[s.q]?' on':'')+'" id="react">'+(shown[s.q]||"")+'</div><div class="nav">'+back+'<button class="btn" id="nx" '+(cur?'':'disabled')+' onclick="next()">التالي</button></div>';
     card.querySelectorAll(".face").forEach(f=>f.onclick=()=>{
       card.querySelectorAll(".face").forEach(x=>x.classList.remove("sel"));f.classList.add("sel");
       ans[s.q]=f.dataset.l; const r=document.getElementById("react"); r.classList.remove("on");
-      const m=QR[s.q]?QR[s.q][4-(+f.dataset.v)]:pick(+f.dataset.v); shown[s.q]=m; setTimeout(()=>{r.textContent=m;r.classList.add("on");},120);
-      document.getElementById("nx").disabled=false; const nb=document.getElementById("naBtn"); if(nb)nb.classList.remove("sel");
+      const vv=+f.dataset.v; const m=vv===0?'شكرًا لكِ، ننتقل إلى السؤال التالي.':(QR[s.q]?QR[s.q][4-vv]:pick(vv)); shown[s.q]=m; setTimeout(()=>{r.textContent=m;r.classList.add("on");},120);
+      document.getElementById("nx").disabled=false;
     });
-    const nb=document.getElementById("naBtn");
-    if(nb) nb.onclick=()=>{card.querySelectorAll(".face").forEach(x=>x.classList.remove("sel"));nb.classList.add("sel");ans[s.q]="لا ينطبق";const r=document.getElementById("react");shown[s.q]="شكرًا لكِ، ننتقل إلى السؤال التالي.";r.textContent=shown[s.q];r.classList.add("on");document.getElementById("nx").disabled=false;};
   } else if(s.t==="gate"){
     card.innerHTML='<div class="qtext">هل استخدمتِ منصة الميزان أو سبع سنابل في الفصل الدراسي الأول؟</div><div class="yn"><div class="face" onclick="gate(1)"><img src="e/yes.png" alt=""><span>نعم</span></div><div class="face" onclick="gate(0)"><img src="e/no.png" alt=""><span>لا</span></div></div><div class="nav">'+back+'</div>';
   } else if(s.t==="gate2"){
